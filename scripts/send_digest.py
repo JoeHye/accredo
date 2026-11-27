@@ -93,7 +93,7 @@ def main():
                     continue
 
                 # StandardPack details
-                pack = StandardPack.query.get(app_record.standard_pack_id)
+                pack = db.session.get(StandardPack, app_record.standard_pack_id)
                 accrediting_body = pack.accrediting_body if pack else "Accreditation"
                 app_type = pack.application_type.capitalize() if pack and pack.application_type else "Application"
 

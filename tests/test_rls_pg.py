@@ -54,15 +54,16 @@ def migrated(pg):
                           "VALUES ('pk', 'ACCSC', 'initial', '2026-01-01')"))
         crit = ("INSERT INTO criteria (id, standard_pack_id, section_code, section_name, item_number, question_text, "
                 "answer_type, required, sort_order, table_columns) VALUES (:id, 'pk', 'I', 'S', :id, 'Q', :t, true, 0, "
-                ":cols)")
-        c.execute(sa.text(crit + "::jsonb"), {"id": "tbl", "t": "table_rows", "cols": '[{"key": "year"}]'})
-        c.execute(sa.text(crit + "::jsonb"), {"id": "legacy-null", "t": "narrative", "cols": "null"})
-        c.execute(sa.text(crit + "::jsonb"), {"id": "legacy-empty", "t": "table_rows", "cols": '""'})
+                "CAST(:cols AS jsonb))")  # ":cols::jsonb" would hide the bind from sa.text()
+        c.execute(sa.text(crit), {"id": "tbl", "t": "table_rows", "cols": '[{"key": "year"}]'})
+        c.execute(sa.text(crit), {"id": "legacy-null", "t": "narrative", "cols": "null"})
+        c.execute(sa.text(crit), {"id": "legacy-empty", "t": "table_rows", "cols": '""'})
         for pid, owner in ((10, 1), (20, 2)):
             c.execute(sa.text("INSERT INTO portfolios (id, owner_user_id, name) VALUES (:p, :o, 'P')"),
                       {"p": pid, "o": owner})
-            c.execute(sa.text("INSERT INTO applications (id, portfolio_id, standard_pack_id, status, enforce_assignments) "
-                              "VALUES (:a, :p, 'pk', 'draft', false)"), {"a": pid * 10, "p": pid})
+            # created_at is filled by the ORM's Python-side default, which raw SQL doesn't run.
+            c.execute(sa.text("INSERT INTO applications (id, portfolio_id, standard_pack_id, status, enforce_assignments, "
+                              "created_at) VALUES (:a, :p, 'pk', 'draft', false, now())"), {"a": pid * 10, "p": pid})
             c.execute(sa.text("INSERT INTO responses (id, application_id, criterion_id, not_applicable) "
                               "VALUES (:r, :a, 'tbl', false)"), {"r": pid * 100, "a": pid * 10})
             c.execute(sa.text("INSERT INTO table_row_data (response_id, row_index, row_data) VALUES (:r, 0, :d)"),
@@ -158,13 +159,18 @@ def test_app_sets_tenant_per_request(migrated, monkeypatch):
     monkeypatch.setenv("SECRET_KEY", "test-only")
     for var in ("GCS_BUCKET_NAME", "K_SERVICE"):
         monkeypatch.delenv(var, raising=False)
-    from app import create_app
+    from app import create_app, db, tenancy
     app = create_app()                    # schema check passes: database is at head
-    client = app.test_client()
-    assert client.post("/api/auth/login", json={"email": "member@example.edu", "password": PW}).status_code == 200
-    resp = client.get("/api/applications")
-    assert resp.status_code == 200, resp.get_json()
-    assert [a["id"] for a in resp.get_json()] == [100]
+    try:
+        client = app.test_client()
+        assert client.post("/api/auth/login", json={"email": "member@example.edu", "password": PW}).status_code == 200
+        resp = client.get("/api/applications")
+        assert resp.status_code == 200, resp.get_json()
+        assert [a["id"] for a in resp.get_json()] == [100]
+    finally:
+        # init_tenancy listens on the process-wide db.session; don't leave it for later SQLite tests.
+        if sa.event.contains(db.session, "after_begin", tenancy._after_begin):
+            sa.event.remove(db.session, "after_begin", tenancy._after_begin)
 
 
 def test_app_refuses_unmigrated_postgres(pg, monkeypatch, tmp_path):

@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8.3
+# Self-contained PostgreSQL for tests/test_rls_pg.py and tests/test_backfill_table_columns_pg.py,
+# which are skipped when it isn't installed (RLS and JSONB checks then go unverified).
+pgserver>=0.1.4

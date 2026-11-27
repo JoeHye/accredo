@@ -4,6 +4,7 @@ import io
 import json
 import os
 import sqlite3
+import sys
 from datetime import datetime, timedelta
 
 import pytest
@@ -172,8 +173,9 @@ class _FakeConn:
         self._conn.close()
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX 0o600 file mode permissions are not enforced on Windows")
 def test_main_end_to_end_writes_owner_only_file(db_path, tmp_path, monkeypatch):
-    import sys, types
+    import types
     log = []
     fake_mod = types.ModuleType("google.cloud.sql.connector")
     class Connector:

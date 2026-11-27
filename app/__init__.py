@@ -46,7 +46,7 @@ def create_app(skip_schema_check=False):
     def load_user(user_id):
         from app.models import Users
         try:
-            user = Users.query.get(int(user_id))
+            user = db.session.get(Users, int(user_id))
             if user is not None:
                 tenancy.set_tenant(db.session, user.id)
             return user

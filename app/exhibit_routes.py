@@ -210,7 +210,7 @@ def _load_exhibit_criterion(application_id, criterion_id, require_edit):
     app_record, err_resp, err_code = verify_application_ownership(application_id)
     if err_resp:
         return None, (err_resp, err_code)
-    criterion = Criterion.query.get(criterion_id)
+    criterion = db.session.get(Criterion, criterion_id)
     if not criterion:
         return None, error_response(404, "criterion_not_found", f"Criterion {criterion_id} was not found.")
     if require_edit:

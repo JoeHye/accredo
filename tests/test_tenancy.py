@@ -79,3 +79,15 @@ def test_system_context_sets_rls_system_and_restores(app):
 
 def test_sqlite_registers_no_hook(app):
     assert not event.contains(db.session, "after_begin", tenancy._after_begin)
+
+
+def test_in_transaction_accepts_flask_sqlalchemy_scoped_session(app):
+    """db.session is a scoped_session, which has no in_transaction(); calling it directly made every
+    PostgreSQL login answer 500 (set_tenant runs on login; caught by tests/test_rls_pg.py)."""
+    with app.app_context():
+        assert not hasattr(db.session, "in_transaction")
+        assert tenancy._in_transaction(db.session) is False
+        db.session.get(Users, 1)  # begins a transaction
+        assert tenancy._in_transaction(db.session) is True
+        assert tenancy._in_transaction(db.session()) is True  # a plain Session works too
+        db.session.rollback()

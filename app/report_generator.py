@@ -36,15 +36,15 @@ def generate_report(application_id: int) -> str:
     stage = "initialization"
     try:
         stage = "loading_application_data"
-        app_record = Application.query.get(application_id)
+        app_record = db.session.get(Application, application_id)
         if not app_record:
             raise ValueError(f"Application with ID {application_id} not found.")
 
-        pack = StandardPack.query.get(app_record.standard_pack_id)
+        pack = db.session.get(StandardPack, app_record.standard_pack_id)
         if not pack:
             raise ValueError(f"StandardPack {app_record.standard_pack_id} not found for application {application_id}.")
 
-        portfolio = Portfolio.query.get(app_record.portfolio_id)
+        portfolio = db.session.get(Portfolio, app_record.portfolio_id)
         portfolio_name = portfolio.name if portfolio else "Unknown Portfolio"
 
         criteria = Criterion.query.filter_by(standard_pack_id=pack.id).order_by(Criterion.sort_order).all()

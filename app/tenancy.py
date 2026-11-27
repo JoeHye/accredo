@@ -46,7 +46,18 @@ def _apply(connection):
 
 
 def _after_begin(session, transaction, connection):
+    # The hook sits on the process-wide db.session; a transaction on another database (a second
+    # app, or tests that mix SQLite and PostgreSQL in one run) must not get set_config().
+    if connection.dialect.name != "postgresql":
+        return
     _apply(connection)
+
+
+def _in_transaction(session):
+    """Session.in_transaction() for a plain Session or Flask-SQLAlchemy's scoped_session (db.session),
+    which doesn't proxy in_transaction(): calling it there raises AttributeError."""
+    target = session() if hasattr(session, "registry") else session
+    return target.in_transaction()
 
 
 def set_tenant(session, user_id):
@@ -59,7 +70,7 @@ def set_tenant(session, user_id):
     setattr(g, _G_TENANT, int(user_id))
     if session.get_bind().dialect.name != "postgresql":
         return
-    if session.in_transaction():
+    if _in_transaction(session):
         _apply(session.connection())
 
 
@@ -74,7 +85,7 @@ def system_context(session):
     previous = g.get(_G_SYSTEM)
     setattr(g, _G_SYSTEM, True)
     try:
-        if session.get_bind().dialect.name == "postgresql" and session.in_transaction():
+        if session.get_bind().dialect.name == "postgresql" and _in_transaction(session):
             _apply(session.connection())
         yield
     finally:
