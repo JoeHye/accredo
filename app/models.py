@@ -1,12 +1,14 @@
 # app/models.py
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from app import db
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy.dialects.sqlite import JSON as SQLiteJSON
 from sqlalchemy.dialects.postgresql import JSONB
 
-JSONType = JSONB().with_variant(SQLiteJSON(), "sqlite")
+# none_as_null: Python None is stored as SQL NULL, not the JSON literal null. The PostgreSQL CHECK
+# constraints from migration 0002 (jsonb_typeof(...) = 'array' / 'object') accept SQL NULL only.
+JSONType = JSONB(none_as_null=True).with_variant(SQLiteJSON(none_as_null=True), "sqlite")
 
 class Users(db.Model, UserMixin):
     __tablename__ = "users"
@@ -160,3 +162,27 @@ class StatusHistory(db.Model):
     new_status = db.Column(db.String(50), nullable=False)
     changed_at = db.Column(db.DateTime, default=datetime.utcnow)
     note = db.Column(db.Text, nullable=True)
+
+
+def _utcnow():
+    return datetime.now(timezone.utc)
+
+
+class ComplianceEvent(db.Model):
+    """Statutory events pushed by Reg2Brief over Pub/Sub. message_id is the idempotency key."""
+    __tablename__ = "compliance_events"
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    message_id = db.Column(db.String(255), nullable=False)
+    subscription = db.Column(db.String(255), nullable=True)
+    publish_time = db.Column(db.DateTime(timezone=True), nullable=True)
+    event_type = db.Column(db.String(100), nullable=False)
+    document_number = db.Column(db.String(64), nullable=False)
+    occurred_at = db.Column(db.DateTime(timezone=True), nullable=False)
+    payload = db.Column(JSONType, nullable=False)
+    attributes = db.Column(JSONType, nullable=True)
+    received_at = db.Column(db.DateTime(timezone=True), nullable=False, default=_utcnow)
+
+    __table_args__ = (
+        db.UniqueConstraint("message_id", name="uq_compliance_events_message_id"),
+    )

@@ -1,0 +1,37 @@
+Accredo schema migrations (Alembic, also driven by Flask-Migrate).
+
+Database: DATABASE_URL from the environment; unset = instance/accredo_local.db (SQLite).
+
+  alembic heads                      # from the repo root (uses ./alembic.ini)
+  alembic upgrade head
+  alembic check                      # models vs. a database at head
+  flask --app "app:create_app(skip_schema_check=True)" db upgrade   # same thing via Flask-Migrate
+
+Revisions
+  0001_baseline            the schema create_all() built before migrations existed.
+  0002_jsonb_checks_rls    PostgreSQL only: JSONB shape CHECKs, tenant RLS (ENABLE + FORCE).
+  0003_compliance_events   Pub/Sub statutory-event inbox (unique message_id).
+
+Existing databases (built by db.create_all() at startup)
+  0001 adopts them: if every baseline table already exists it creates nothing and Alembic
+  records 0001, which is the same as `alembic stamp 0001_baseline`. If only some exist it
+  stops with an error instead of guessing. 0002 and 0003 then run normally. No manual stamp.
+
+PostgreSQL: the schema is owned by migrations. create_app() no longer runs create_all() there;
+it refuses to start unless the database is at the Alembic head, so a rollout must run
+`alembic upgrade head` (for example as a Cloud Run job) before the new revision serves.
+SQLite (local runs, tests): create_app() still runs create_all(), and the Postgres-only DDL in
+0002 is skipped.
+
+Row-level security (0002)
+  Tenant key: there is no tenant/organization column. Ownership is portfolios.owner_user_id,
+  plus application_members for invited users, so app.current_tenant_id is the signed-in user's
+  users.id. The app sets it per transaction (app/tenancy.py). With FORCE and no setting, the
+  protected tables return no rows.
+  Protected: applications, subsection_assignments, responses, table_row_data,
+  evidence_documents, status_histories.
+  Not protected: users, portfolios, application_members (the access-control data the policies
+  read; protecting them would make the policies recursive), standard_packs and criteria
+  (shared reference data), compliance_events (system feed).
+  Batch jobs that must read every tenant (scripts/send_digest.py) enter app.tenancy.system_context(),
+  which sets app.rls_system = 'on' for their transaction.

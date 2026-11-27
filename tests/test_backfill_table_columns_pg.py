@@ -31,6 +31,7 @@ def pg(pg_uri, monkeypatch):
     """Fresh schema with the initial pack loaded through the real app, then table columns emptied
     in each form production can contain."""
     import psycopg2
+    import sqlalchemy as sa
     from app import create_app, db
     from app.loader import load_standard_pack
     from app.models import Criterion
@@ -39,14 +40,17 @@ def pg(pg_uri, monkeypatch):
     monkeypatch.setenv("SECRET_KEY", "test-only")
     for var in ("GCS_BUCKET_NAME", "K_SERVICE"):
         monkeypatch.delenv(var, raising=False)
-    app = create_app()
+    # A pre-migration production database (create_all schema, no 0002 CHECKs), which is what the
+    # backfill runs against; the app's Alembic-head check is skipped for that reason.
+    app = create_app(skip_schema_check=True)
     with app.app_context():
         db.drop_all()
         db.create_all()
         load_standard_pack(INITIAL)
         # Production state: the pack was loaded before the JSON fix, so the ORM wrote None -> JSON null.
+        # (JSONType now has none_as_null=True, so JSON null must be written explicitly.)
         for cid in FIVE:
-            db.session.get(Criterion, cid).table_columns = None
+            db.session.get(Criterion, cid).table_columns = sa.JSON.NULL
         db.session.commit()
         db.engine.dispose()
     conn = psycopg2.connect(pg_uri)

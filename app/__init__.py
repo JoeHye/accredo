@@ -3,23 +3,24 @@ import logging
 from flask import Flask, jsonify, redirect, url_for, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
-from flask_login import LoginManager
+from flask_login import LoginManager, user_logged_in
 from sqlalchemy.exc import SQLAlchemyError
 db = SQLAlchemy()
 migrate = Migrate()
 login_manager = LoginManager()
-def create_app():
+def create_app(skip_schema_check=False):
+    """skip_schema_check: only for migration commands run through Flask-Migrate
+    (`flask --app "app:create_app(skip_schema_check=True)" db upgrade`), which must load the app
+    before the database is at the Alembic head."""
+    from app.database import resolve_database_url, is_sqlite
+
     app = Flask(__name__)
 
     logging.basicConfig(level=logging.INFO)
     logger = logging.getLogger(__name__)
-    db_url = os.environ.get("DATABASE_URL")
-    if not db_url:
-        base_dir = os.path.abspath(os.path.dirname(__file__))
-        db_path = os.path.join(base_dir, "..", "instance", "accredo_local.db")
-        os.makedirs(os.path.dirname(db_path), exist_ok=True)
-        db_url = f"sqlite:///{db_path}"
-        logger.info(f"No DATABASE_URL found. Falling back to local SQLite at absolute path: {db_path}")
+    db_url, is_fallback = resolve_database_url()
+    if is_fallback:
+        logger.info(f"No DATABASE_URL found. Falling back to local SQLite: {db_url}")
     app.config["SQLALCHEMY_DATABASE_URI"] = db_url
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     # Hard cap on any request body (exhibit uploads included); larger requests get 413 before parsing.
@@ -39,35 +40,57 @@ def create_app():
     migrate.init_app(app, db)
     login_manager.init_app(app)
     login_manager.login_view = "auth.login_page"
+    from app import tenancy
+
     @login_manager.user_loader
     def load_user(user_id):
         from app.models import Users
         try:
-            return Users.query.get(int(user_id))
+            user = Users.query.get(int(user_id))
+            if user is not None:
+                tenancy.set_tenant(db.session, user.id)
+            return user
         except Exception as e:
             logger.error(f"Error loading user {user_id}: {str(e)}", exc_info=True)
             return None
+
+    @user_logged_in.connect_via(app)
+    def _tenant_on_login(sender, user, **extra):
+        tenancy.set_tenant(db.session, user.id)
     @login_manager.unauthorized_handler
     def unauthorized():
         if request.path.startswith("/api/"):
             return jsonify({"error": "Unauthorized", "message": "Authentication required"}), 401
         return redirect(url_for("auth.login_page"))
     with app.app_context():
-        from app.models import (
-            Users, StandardPack, Criterion, Portfolio,
-            Application, Response, EvidenceDocument, StatusHistory
-        )
-        try:
-            db.create_all()
-            logger.info("Database tables initialized successfully.")
-        except Exception as e:
-            logger.error(f"Failed to initialize database tables: {str(e)}", exc_info=True)
-            raise
+        from app import models as _models  # noqa: F401  (registers every model on db.metadata)
+        if is_sqlite(db_url):
+            # Local runs and tests: create_all() stays the schema path (no RLS on SQLite).
+            try:
+                db.create_all()
+                logger.info("Database tables initialized successfully (SQLite create_all).")
+            except Exception as e:
+                logger.error(f"Failed to initialize database tables: {str(e)}", exc_info=True)
+                raise
+        elif skip_schema_check:
+            logger.warning("Schema check skipped (migration command); not serving requests.")
+        else:
+            # PostgreSQL: migrations own the schema (RLS, CHECKs); refuse to run unmigrated.
+            from app.schema_check import assert_schema_at_head
+            try:
+                revision = assert_schema_at_head(db.engine)
+            except Exception as e:
+                logger.error(f"Database schema check failed: {e}")
+                raise
+            logger.info(f"Database schema at Alembic head {sorted(revision)}.")
+    tenancy.init_tenancy(app, db)
     from app.wizard_routes import wizard_bp
     from app.exhibit_routes import exhibit_bp
     from app.auth_routes import auth_bp
+    from app.compliance_routes import compliance_bp
 
     app.register_blueprint(wizard_bp)
+    app.register_blueprint(compliance_bp)
     app.register_blueprint(exhibit_bp)
     app.register_blueprint(auth_bp)
     @app.errorhandler(413)
