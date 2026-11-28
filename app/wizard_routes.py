@@ -46,7 +46,7 @@ def get_report_output_dir():
 
 def verify_application_ownership(application_id):
     try:
-        app_record = Application.query.get(application_id)
+        app_record = db.session.get(Application, application_id)
         if not app_record:
             return None, jsonify({"error": "Application not found"}), 404
         is_owner = app_record.portfolio and app_record.portfolio.owner_user_id == current_user.id
@@ -64,7 +64,7 @@ def check_edit_permission(application_id, section_code, subsection_code):
     # Call AFTER verify_application_ownership already succeeded.
     # Returns (True, None, None) if editing is allowed, or 
     # (False, error_response, status_code) if blocked.
-    app_record = Application.query.get(application_id)
+    app_record = db.session.get(Application, application_id)
     if not app_record.enforce_assignments:
         return True, None, None
     if app_record.portfolio.owner_user_id == current_user.id:
@@ -169,7 +169,7 @@ def table_has_data(response_id, criterion):
 
 
 def calculate_completeness(application_id):
-    app_record = Application.query.get(application_id)
+    app_record = db.session.get(Application, application_id)
     if not app_record:
         raise ValueError("Application not found")
 
@@ -281,7 +281,7 @@ def get_user_applications():
 
 
 def _mark_subsection_not_applicable(application_id, section_code, subsection_code, not_applicable_val=True):
-    app_record = Application.query.get(application_id)
+    app_record = db.session.get(Application, application_id)
     if not app_record:
         raise ValueError("Application not found")
     pack_id = app_record.standard_pack_id
@@ -336,7 +336,7 @@ def create_application():
 
     try:
         if requested_pack_id:
-            pack = StandardPack.query.get(requested_pack_id)
+            pack = db.session.get(StandardPack, requested_pack_id)
             if not pack:
                 return jsonify({
                     "error": "StandardPack not found",
@@ -486,7 +486,7 @@ def get_subsections(application_id):
         if err_resp:
             return err_resp, err_code
 
-        pack = StandardPack.query.get(app_record.standard_pack_id)
+        pack = db.session.get(StandardPack, app_record.standard_pack_id)
         if not pack:
             return jsonify({"error": "StandardPack not found for application"}), 404
 
@@ -620,7 +620,7 @@ def upsert_response(application_id, criterion_id):
         if err_resp:
             return err_resp, err_code
 
-        criterion = Criterion.query.get(criterion_id)
+        criterion = db.session.get(Criterion, criterion_id)
         if not criterion:
             return jsonify({"error": "Criterion not found"}), 404
 
@@ -679,7 +679,7 @@ def get_table_rows(application_id, criterion_id):
         if err_resp:
             return err_resp, err_code
 
-        criterion = Criterion.query.get(criterion_id)
+        criterion = db.session.get(Criterion, criterion_id)
         if not criterion:
             return jsonify({"error": "Criterion not found"}), 404
 
@@ -723,7 +723,7 @@ def save_table_rows(application_id, criterion_id):
         if err_resp:
             return err_resp, err_code
 
-        criterion = Criterion.query.get(criterion_id)
+        criterion = db.session.get(Criterion, criterion_id)
         if not criterion:
             return jsonify({"error": "Criterion not found"}), 404
 
@@ -830,7 +830,7 @@ def draft_narrative_response(application_id, criterion_id):
         if err_resp:
             return err_resp, err_code
 
-        criterion = Criterion.query.get(criterion_id)
+        criterion = db.session.get(Criterion, criterion_id)
         if not criterion:
             return jsonify({"error": "Criterion not found"}), 404
 
@@ -855,7 +855,7 @@ def draft_narrative_response(application_id, criterion_id):
             }), 503
 
         # 1. Ground in onboarding data from portfolio
-        portfolio = Portfolio.query.get(app_record.portfolio_id)
+        portfolio = db.session.get(Portfolio, app_record.portfolio_id)
         known_facts_lines = []
         if portfolio:
             if portfolio.institution_name:
@@ -1137,7 +1137,7 @@ def clone_from_application(target_application_id, source_application_id):
 @login_required
 def share_application(application_id):
     try:
-        app_record = Application.query.get(application_id)
+        app_record = db.session.get(Application, application_id)
         if not app_record:
             return jsonify({"error": "Application not found"}), 404
         if not app_record.portfolio or app_record.portfolio.owner_user_id != current_user.id:
@@ -1219,7 +1219,7 @@ def get_application_members(application_id):
 @login_required
 def remove_application_member(application_id, user_id):
     try:
-        app_record = Application.query.get(application_id)
+        app_record = db.session.get(Application, application_id)
         if not app_record:
             return jsonify({"error": "Application not found"}), 404
         if not app_record.portfolio or app_record.portfolio.owner_user_id != current_user.id:
@@ -1254,7 +1254,7 @@ def remove_application_member(application_id, user_id):
 @login_required
 def upsert_assignment(application_id):
     try:
-        app_record = Application.query.get(application_id)
+        app_record = db.session.get(Application, application_id)
         if not app_record:
             return jsonify({"error": "Application not found"}), 404
         if not app_record.portfolio or app_record.portfolio.owner_user_id != current_user.id:
@@ -1351,7 +1351,7 @@ def get_assignments(application_id):
 @login_required
 def delete_assignment(application_id, assignment_id):
     try:
-        app_record = Application.query.get(application_id)
+        app_record = db.session.get(Application, application_id)
         if not app_record:
             return jsonify({"error": "Application not found"}), 404
         if not app_record.portfolio or app_record.portfolio.owner_user_id != current_user.id:
@@ -1383,7 +1383,7 @@ def delete_assignment(application_id, assignment_id):
 @login_required
 def update_assignment_mode(application_id):
     try:
-        app_record = Application.query.get(application_id)
+        app_record = db.session.get(Application, application_id)
         if not app_record:
             return jsonify({"error": "Application not found"}), 404
         if not app_record.portfolio or app_record.portfolio.owner_user_id != current_user.id:

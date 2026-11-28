@@ -12,7 +12,7 @@ if project_root not in sys.path:
 from sendgrid import SendGridAPIClient
 from sendgrid.helpers.mail import Mail
 
-from app import create_app, db
+from app import create_app, db, tenancy
 from app.models import Application, ApplicationMember, Portfolio, Users, StandardPack
 from app.wizard_routes import calculate_completeness
 
@@ -50,7 +50,9 @@ def main():
     sends_failed_count = 0
     users_skipped_count = 0
 
-    with app.app_context():
+    with app.app_context(), tenancy.system_context(db.session):
+        # Cross-tenant job: with PostgreSQL FORCE ROW LEVEL SECURITY (migration 0002) and no
+        # tenant set, Application.query.all() would return no rows and send no digests.
         try:
             applications = Application.query.all()
             
@@ -91,7 +93,7 @@ def main():
                     continue
 
                 # StandardPack details
-                pack = StandardPack.query.get(app_record.standard_pack_id)
+                pack = db.session.get(StandardPack, app_record.standard_pack_id)
                 accrediting_body = pack.accrediting_body if pack else "Accreditation"
                 app_type = pack.application_type.capitalize() if pack and pack.application_type else "Application"
 
