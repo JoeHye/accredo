@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Accredo - Set up your account</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 420px; box-sizing: border-box; }
+        h2 { margin-top: 0; color: #1e293b; text-align: center; }
+        p { color: #475569; font-size: 14px; line-height: 1.5; }
+        .meta { color: #64748b; font-size: 13px; text-align: center; margin-top: -8px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #475569; font-size: 13px; }
+        input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        input[readonly] { background: #f1f5f9; color: #334155; }
+        button { width: 100%; padding: 10px; background: #3b82f6; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        button:hover { background: #2563eb; }
+        button:disabled { background: #94a3b8; cursor: default; }
+        .hint { color: #64748b; font-size: 12px; margin-top: 4px; }
+        .error-msg { color: #dc2626; font-size: 13px; margin-bottom: 15px; text-align: center; }
+        a { color: #2563eb; }
+        .foot { text-align: center; font-size: 13px; margin-top: 18px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+    {% if state == "ready" %}
+        <h2>Set up your Accredo account</h2>
+        <p class="meta">This link works once and expires {{ expires }}.</p>
+        <div id="error-alert" class="error-msg" style="display:none"></div>
+        <form id="invite-form" data-token="{{ token }}">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" value="{{ email }}" readonly autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="password">Choose a password</label>
+                <input type="password" id="password" required minlength="12" autocomplete="new-password">
+                <div class="hint">At least 12 characters. Only you will know it.</div>
+            </div>
+            <div class="form-group">
+                <label for="password_confirm">Repeat it</label>
+                <input type="password" id="password_confirm" required minlength="12" autocomplete="new-password">
+            </div>
+            <button type="submit" id="submit-btn">Set password and continue</button>
+        </form>
+    {% elif state == "help" %}
+        <h2>Joining Accredo?</h2>
+        <p>Accredo accounts are set up from a personal invite link, sent to you by your Accredo contact.
+           Open that link to choose your password; it takes you straight to your workspace.</p>
+        <p>If your link has expired or was already used, ask your Accredo contact for a new one.</p>
+    {% else %}
+        <h2>Invite link unavailable</h2>
+        <p class="error-msg">{{ error }}</p>
+        <p>Ask your Accredo contact for a new invite link. If you already set your password, log in instead.</p>
+    {% endif %}
+        <div class="foot"><a href="/login">Back to log in</a></div>
+    </div>
+    {% if state == "ready" %}
+    <script>
+        document.getElementById("invite-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const password = document.getElementById("password").value;
+            const passwordConfirm = document.getElementById("password_confirm").value;
+            const errorAlert = document.getElementById("error-alert");
+            const button = document.getElementById("submit-btn");
+            errorAlert.style.display = "none";
+            if (password !== passwordConfirm) {
+                errorAlert.textContent = "The passwords do not match";
+                errorAlert.style.display = "block";
+                return;
+            }
+            button.disabled = true;
+            try {
+                const response = await fetch("/api/auth/accept-invite", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ token: form.dataset.token, password: password, password_confirm: passwordConfirm })
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Could not set the password");
+                }
+                window.location.href = result.redirect || "/wizard";
+            } catch (err) {
+                errorAlert.textContent = err.message;
+                errorAlert.style.display = "block";
+                button.disabled = false;
+            }
+        });
+    </script>
+    {% endif %}
+</body>
+</html>

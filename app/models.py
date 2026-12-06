@@ -186,3 +186,19 @@ class ComplianceEvent(db.Model):
     __table_args__ = (
         db.UniqueConstraint("message_id", name="uq_compliance_events_message_id"),
     )
+
+
+class InviteToken(db.Model):
+    """Single-use password-setup link (app/invites.py). Only the SHA-256 of the token is stored."""
+    __tablename__ = "invite_tokens"
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    token_hash = db.Column(db.String(64), nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=_utcnow)
+    expires_at = db.Column(db.DateTime(timezone=True), nullable=False)
+    used_at = db.Column(db.DateTime(timezone=True), nullable=True)
+
+    __table_args__ = (
+        db.UniqueConstraint("token_hash", name="uq_invite_tokens_token_hash"),
+    )

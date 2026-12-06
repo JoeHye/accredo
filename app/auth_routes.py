@@ -1,9 +1,10 @@
 import logging
-from flask import Blueprint, jsonify, request, render_template, redirect, url_for
+from flask import Blueprint, jsonify, make_response, request, render_template, redirect, url_for
 from flask_login import login_user, logout_user, login_required, current_user
 from sqlalchemy.exc import SQLAlchemyError
 from app import db
 from app.models import Users
+from app.invites import InviteError, accept_invite, find_invite
 logger = logging.getLogger(__name__)
 auth_bp = Blueprint("auth", __name__, template_folder="templates")
 @auth_bp.route("/login", methods=["GET"])
@@ -75,3 +76,56 @@ def me():
         "id": current_user.id,
         "email": current_user.email
     }), 200
+
+
+# ---------- invite / password setup (app/invites.py) ----------
+
+_INVITE_STATUS = {"invalid_token": 404, "used": 410, "expired": 410, "weak_password": 400}
+
+
+def _private(resp):
+    # The token is in the URL: keep it out of caches and Referer headers.
+    resp.headers["Cache-Control"] = "no-store"
+    resp.headers["Referrer-Policy"] = "no-referrer"
+    return resp
+
+
+@auth_bp.route("/invite", methods=["GET"])
+def invite_help():
+    return _private(make_response(render_template("invite.html", state="help")))
+
+
+@auth_bp.route("/invite/<token>", methods=["GET"])
+def invite_page(token):
+    try:
+        invite = find_invite(token)
+    except InviteError as e:
+        return _private(make_response(render_template("invite.html", state=e.code, error=e.message),
+                                      _INVITE_STATUS[e.code]))
+    user = db.session.get(Users, invite.user_id)
+    return _private(make_response(render_template(
+        "invite.html", state="ready", email=user.email, token=token,
+        expires=invite.expires_at.strftime("%Y-%m-%d %H:%M UTC"))))
+
+
+@auth_bp.route("/api/auth/accept-invite", methods=["POST"])
+def accept_invite_api():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return _private(jsonify({"error": "Send JSON {\"token\": ..., \"password\": ...}", "code": "bad_request"})), 400
+    password, confirm = data.get("password"), data.get("password_confirm")
+    if confirm is not None and confirm != password:
+        return _private(jsonify({"error": "The passwords do not match", "code": "mismatch"})), 400
+    try:
+        user = accept_invite(data.get("token"), password)
+    except InviteError as e:
+        return _private(jsonify({"error": e.message, "code": e.code})), _INVITE_STATUS[e.code]
+    except SQLAlchemyError as e:
+        db.session.rollback()
+        logger.error(f"Database error while accepting an invite: {e}", exc_info=True)
+        return _private(jsonify({"error": "Could not set the password. Please try again.", "code": "database_error"})), 500
+    if current_user.is_authenticated:
+        logout_user()
+    login_user(user)
+    return _private(jsonify({"message": "Password set", "redirect": "/wizard",
+                             "user": {"id": user.id, "email": user.email}})), 200
