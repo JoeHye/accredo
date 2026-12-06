@@ -88,9 +88,11 @@ def create_app(skip_schema_check=False):
     from app.exhibit_routes import exhibit_bp
     from app.auth_routes import auth_bp
     from app.compliance_routes import compliance_bp
+    from app.citation_routes import citation_bp
 
     app.register_blueprint(wizard_bp)
     app.register_blueprint(compliance_bp)
+    app.register_blueprint(citation_bp)
     app.register_blueprint(exhibit_bp)
     app.register_blueprint(auth_bp)
     @app.errorhandler(413)

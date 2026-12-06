@@ -14,6 +14,7 @@ from app.report_generator import generate_report
 
 import httpx
 from google import genai
+from app.guidance import check_citations
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
@@ -1003,11 +1004,19 @@ def draft_narrative_response(application_id, criterion_id):
 
             generated_at = datetime.utcnow().isoformat()
 
+            # Post-process: flag any guidance rescinded by 91 FR 79690 the model cited anyway.
+            citation_warnings = check_citations(draft_text)["rescinded"]
+            if citation_warnings:
+                logger.warning(f"AI draft for app {application_id}, criterion {criterion_id} cites "
+                               f"{len(citation_warnings)} rescinded guidance document(s): "
+                               f"{sorted({w['guidance_id'] for w in citation_warnings})}")
+
             logger.info(f"Successfully generated AI draft for app {application_id}, criterion {criterion_id} (Guidance mode: {is_guidance_mode})")
             return jsonify({
                 "criterion_id": criterion_id,
                 "draft_text": draft_text,
-                "generated_at": generated_at
+                "generated_at": generated_at,
+                "citation_warnings": citation_warnings
             }), 200
 
         except genai_errors.APIError as g_err:

@@ -1,0 +1,1468 @@
+<html>
+<head>
+<title>Federal Register, Volume 91 Issue 232 (Friday, December 4, 2026)</title>
+</head>
+<body><pre>
+[Federal Register Volume 91, Number 232 (Friday, December 4, 2026)]
+[Notices]
+[Pages 79690-79702]
+From the Federal Register Online via the Government Publishing Office [<a href="http://www.gpo.gov">www.gpo.gov</a>]
+[FR Doc No: 2026-24677]
+
+
+=======================================================================
+-----------------------------------------------------------------------
+
+DEPARTMENT OF EDUCATION
+
+
+Notice of the Rescission of Guidance Documents
+
+AGENCY: Office of the Secretary, Department of Education.
+
+ACTION: Notice.
+
+-----------------------------------------------------------------------
+
+SUMMARY: The Department of Education (Department) announces the 
+rescission of the following 118 guidance documents because they are 
+outdated or conflict with the law and presidential priorities.
+
+DATES: December 4, 2026.
+
+FOR FURTHER INFORMATION CONTACT: Gabriella Slowey, Department of 
+Education, 400 Maryland Avenue SW, Washington, DC 20202. Email: 
+<a href="/cdn-cgi/l/email-protection#387c5d4a5d5f4d54594c515756785d5c165f574e"><span class="__cf_email__" data-cfemail="91d5f4e3f4f6e4fdf0e5f8feffd1f4f5bff6fee7">[email&#160;protected]</span></a>.
+
+SUPPLEMENTARY INFORMATION: On January 31, 2025, the President issued 
+Executive Order (E.O.) 14192, titled ``Unleashing Prosperity Through 
+Deregulation,'' to promote prudent financial management and alleviate 
+unnecessary regulatory burdens. 90 FR 9065. Section 3(a) of the E.O. 
+requires the Department to ``identify at least 10 existing regulations 
+to be repealed'' whenever the Department ``publicly proposes for notice 
+and comment or otherwise promulgates a new regulation.'' This notice 
+notifies the public, including the Department's stakeholders, of the 
+118 guidance documents the Department has rescinded since January 20, 
+2025, or guidance that the Department is now rescinding in this notice. 
+The rescinded guidance documents may no longer reflect current agency 
+positions, conflict with Administration policy, or are outdated due to 
+statutory, regulatory, programmatic, or judicial changes.
+    In addition, on February 19, 2025, the President issued E.O. 14219 
+titled ``Ensuring Lawful Governance and Implementing the President's 
+`Department of Government Efficiency' Deregulatory Initiative.'' 90 FR 
+10583. The E.O. states that it is the policy of the President's 
+Administration to review regulations for consistency with the law and 
+Administration policy. The rescissions identified in this notice 
+support the Administration's E.O. 14219 priorities and is therefore an 
+E.O. 14219 action.
+    Guidance documents lack the force of law but may be used by 
+agencies to inform the public of the Department's position on an issue. 
+The Department will no longer rely on these documents as statements of 
+its current interpretation, policy, or enforcement position.
+
+Guidance Rescinded Prior to December 4, 2026
+
+    Table 1 includes guidance documents that were rescinded prior to 
+December 4, 2026. The table includes the office within the Department 
+that issued the guidance, the title of the guidance document the 
+Department has rescinded, and a link to the document announcing the 
+rescission.
+
+[[Page 79691]]
+
+
+
+          Table 1--Guidance Rescinded Prior to December 4, 2026
+------------------------------------------------------------------------
+        Guidance title                   Reason for rescission
+------------------------------------------------------------------------
+                      Office for Civil Rights (OCR)
+------------------------------------------------------------------------
+Fact Sheet: Ensuring Equal     The NIL guidance is burdensome and lacks
+ Opportunity Based on Sex in    credible legal justification, arguing
+ School Athletic Programs in    that NIL agreements between schools and
+ the Context of Name, Image,    athletes are similar to financial aid
+ and Likeness (NIL)             and must be proportionally distributed
+ Activities.\1\                 to male and female athletes under Title
+                                IX of the Education Amendments of 1972
+                                (Title IX). 20 U.S.C. 1681. Notably,
+                                Title IX does not discuss how revenue-
+                                generating athletics programs should
+                                allocate compensation, and therefore
+                                this guidance is inconsistent with Title
+                                IX. The Department has considered the
+                                reliance interests of some students who
+                                may benefit from the guidance but has
+                                determined that the reliance interests
+                                do not overcome the lack of a legally
+                                defensible basis for issuance of the
+                                guidance. See OCR's Press Release.\2\
+------------------------------------------------------------------------
+            Office of Career and Technical Education (OCTAE)
+------------------------------------------------------------------------
+Program Memo 23-2: Dear        This memorandum contains language that is
+ Colleague Letter on            inconsistent with Administration
+ Strengthening the Pipeline     policies because it encourages treating
+ for Career and Technical       grant beneficiaries differently on the
+ Education Teachers and Other   basis of their race. This was previously
+ Educators.\3\                  rescinded by OCTAE memorandum 25-4.\4\
+Program Memo 24-3: Use of      This memorandum discusses the usage of
+ Adult Education and Family     AEFLA funds towards child and dependent
+ Literacy Act Funds for         care and transportation for adult
+ Participant Child and          learners. The statute and final rule for
+ Dependent Care and             WIOA outline that these activities are
+ Transportation Costs.\5\       Permissible; however, the Department
+                                prefers funds to be spent directly on
+                                program activities rather than
+                                participant support. This was previously
+                                rescinded by OCTAE memorandum 25-4.\6\
+Program Memo 24-5: Dear        This memorandum contains language that is
+ Colleague Letter: Renewing     inconsistent with Administration
+ Our Efforts to Advance         policies because it distracts from the
+ Gender Equity in Career and    primary goal of Career and Technical
+ Technical Education.\7\        Education (CTE) programs, which is to
+                                provide quality educational
+                                opportunities to students of both sexes,
+                                even if some programs have a higher
+                                proportion of male or female enrollment.
+                                This was previously rescinded by OCTAE
+                                memorandum 25-4.\8\
+Program Memo 24-6: Supporting  This memorandum discusses Pell Grant
+ Investments in Correctional    eligibility for confined or incarcerated
+ Education through Adult,       individuals. The activities discussed
+ Career, Technical              are currently permissible under statute,
+ Education.\9\                  but the guidance encourages race-
+                                conscious decision-making under the
+                                mantle of DEI. This was previously
+                                rescinded by OCTAE memorandum 25-4.\10\
+------------------------------------------------------------------------
+                   Office of the Under Secretary (OUS)
+------------------------------------------------------------------------
+2025 Waiver Provisions of      The Department previously revoked waivers
+ Article VIII allowing          to California and Oregon colleges and
+ illegal aliens to              universities using federal funding to
+ participate in TRIO program    provide services to illegal aliens under
+ funds in Oregon and            the P3 Program, because the waiver is
+ California.                    inconsistent with administration
+                                policy.\11\
+GEN-22-05 Requirements for     Dear Colleague Letter Gen-25-05 \13\
+ Distribution of Voter          rescinded Dear Colleague Letter Gen-22-
+ Registration Forms.\12\        05 because the prior Dear Colleague
+                                Letter allowed federal work study (FWS)
+                                funds to be used to pay students working
+                                on nonpartisan voter registration
+                                activities and other voter activities.
+                                The current Dear Colleague Letter (Gen-
+                                25-05) explains why that is not
+                                permitted in certain circumstances and
+                                clarifies the minimum institutional
+                                obligations regarding the HEA's
+                                requirement to distribute voter
+                                registration forms.
+GEN-22-10 Guidance for         Dear Colleague Letter Gen-25-03 \15\
+ Institutions Seeking to        supersedes and rescinds Gen-22-10, as it
+ Change or Add Accrediting      applies the provisions of 34 CFR Sec.
+ Agencies.\14\                  600.11 to colleges or universities
+                                seeking to change their accrediting
+                                agency, thus providing guidance on
+                                changing accrediting agencies.
+GEN-22-11 Procedures for       Dear Colleague Letter Gen-25-03 \17\
+ Institutions Seeking           supersedes and rescinds Gen-22-11, as it
+ Approval of a Request to       applies the provisions of 34 CFR Sec.
+ Change or Add Accrediting      600.11 to colleges or universities
+ Agencies.\16\                  seeking to change their accrediting
+                                agency, thus superseding prior guidance
+                                on procedures for requesting to change
+                                or add accrediting agencies.
+GEN-24-03 Use of Federal Work- Dear Colleague Letter Gen-25-05 \19\
+ Study Funds for Voter          rescinded Gen-24-03, as the prior
+ Registration.\18\              guidance allowed FWS funds to be used to
+                                pay students working on nonpartisan
+                                voter registration activities and other
+                                voter activities. The current Dear
+                                Colleague Letter (Gen-25-05) clarifies
+                                the minimum institutional obligations
+                                regarding the HEA's requirement to
+                                distribute voter registration forms.
+------------------------------------------------------------------------
+\1\ U.S. Dep't of Educ., Fact Sheet, Ensuring Equal Opportunity Based on
+  Sex in School Athletic Programs in the Context of Name, Image, and
+  Likeness (NIL) Activities (Jan. 2025), <a href="https://www.ed.gov/media/document/fact-sheet-ensuring-equal-opportunity-based-sex-school-athletic-programs-context-of-name-image-and-likeness-nil-activities-january-2025-rescinded-113966.pdf">https://www.ed.gov/media/document/fact-sheet-ensuring-equal-opportunity-based-sex-school-athletic-programs-context-of-name-image-and-likeness-nil-activities-january-2025-rescinded-113966.pdf</a>.
+\2\ Press Release, U.S. Dep't of Educ., Ensuring Equal Opportunity Based
+  on Sex in School Athletic Programs in the Context of Name, Image, and
+  Likeness (NIL) Activities (Feb. 12, 2025), <a href="https://www.ed.gov/about/news/press-release/us-department-of-education-rescinds-biden-11th-hour-guidance-nil-compensation">https://www.ed.gov/about/news/press-release/us-department-of-education-rescinds-biden-11th-hour-guidance-nil-compensation</a>.
+\3\ U.S. Dep't of Educ., OCTAE Program Memorandum 23-2 (Mar. 15, 2023),
+  <a href="https://www.ed.gov/media/document/dear-colleague-letter-strengthening-pipeline-career-and-technical-education-teachers-and-other-educators-march-15-2023-rescinded-112285.pdf">https://www.ed.gov/media/document/dear-colleague-letter-strengthening-pipeline-career-and-technical-education-teachers-and-other-educators-march-15-2023-rescinded-112285.pdf</a>.
+\4\ U.S. Dep't of Educ., OCTAE Program Memorandum 25-4 (Aug. 13, 2025),
+  <a href="https://s3.amazonaws.com/PCRN/docs/Rescission+Memo_8-13-2025.pdf">https://s3.amazonaws.com/PCRN/docs/Rescission+Memo_8-13-2025.pdf</a>.
+\5\ U.S. Dep't of Educ. OCTAE Program Memorandum 24-3 (Jan. 31, 2024),
+  <a href="https://www.ed.gov/media/document/faqs-use-of-adult-education-and-family-literacy-act-funds-participant-child-and-dependent-care-and-transportation-costs-2024-36974.pdf">https://www.ed.gov/media/document/faqs-use-of-adult-education-and-family-literacy-act-funds-participant-child-and-dependent-care-and-transportation-costs-2024-36974.pdf</a>.
+\6\ U.S. Dep't of Educ. OCTAE Program Memorandum 25-4 (Aug. 13, 2025),
+  <a href="https://s3.amazonaws.com/PCRN/docs/Rescission+Memo_8-13-2025.pdf">https://s3.amazonaws.com/PCRN/docs/Rescission+Memo_8-13-2025.pdf</a>.
+\7\ U.S. Dep't of Educ. Letter, OCTAE Program Memorandum 24-5 (Mar. 27,
+  2024), <a href="https://www.ed.gov/media/document/dear-colleague-letter-renewing-efforts-advance-gender-equity-career-and-technical-education-march-27-2024-rescinded-112248.pdf">https://www.ed.gov/media/document/dear-colleague-letter-renewing-efforts-advance-gender-equity-career-and-technical-education-march-27-2024-rescinded-112248.pdf</a>.
+
+[[Page 79692]]
+
+ 
+\8\ U.S. Dep't of Educ. OCTAE Program Memorandum 25-4 (Aug. 13, 2025),
+  <a href="https://s3.amazonaws.com/PCRN/docs/Rescission+Memo_8-13-2025.pdf">https://s3.amazonaws.com/PCRN/docs/Rescission+Memo_8-13-2025.pdf</a>.
+\9\ U.S. Dep't of Educ., OCTAE Program Memorandum 24-6 (May 6, 2024),
+  <a href="https://www.ed.gov/media/document/supporting-investments-correctional-education-through-adult-career-and-technical-education-may-2024-36863.pdf">https://www.ed.gov/media/document/supporting-investments-correctional-education-through-adult-career-and-technical-education-may-2024-36863.pdf</a>.
+\10\ U.S. Dep't of Educ., OCTAE Program Memorandum 25-4 (Aug. 13, 2025,
+  <a href="https://s3.amazonaws.com/PCRN/docs/Rescission+Memo_8-13-2025.pdf">https://s3.amazonaws.com/PCRN/docs/Rescission+Memo_8-13-2025.pdf</a>.
+\11\ Press Release, U.S. Dep't of Educ., U.S. Department of Education
+  Revokes Waivers to California and Oregon Universities Using Federal
+  Funding to Provide Services to Illegal Immigrants (Mar. 27, 2025),
+  <a href="https://www.ed.gov/about/news/press-release/us-department-of-education-revokes-waivers-california-and-oregon-universities-using-federal-funding-provide-services-illegal-immigrants">https://www.ed.gov/about/news/press-release/us-department-of-education-revokes-waivers-california-and-oregon-universities-using-federal-funding-provide-services-illegal-immigrants</a>.
+\12\ U.S. Dep't of Educ., Dear Colleague Letter, Requirements for
+  Distribution of Voter Registration Forms (Apr. 21, 2022), <a href="https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2022-04-21/requirements-distribution-voter-registration-forms">https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2022-04-21/requirements-distribution-voter-registration-forms</a>.
+\13\ U.S. Dep't of Educ., Dear Colleague Letter, OUS Program Memorandum
+  25-05 (Aug. 19, 2025), <a href="https://fsapartners.ed.gov/sites/default/files/2025-08/DearColleagueLtrGEN2505.pdf">https://fsapartners.ed.gov/sites/default/files/2025-08/DearColleagueLtrGEN2505.pdf</a>.
+\14\ U.S. Dep't of Educ., Dear Colleague Letter, Guidance for
+  Institutions Seeking to Change or Add Accrediting Agencies (Jul. 19,
+  2022), <a href="https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2022-07-19/guidance-institutions-seeking-change-or-add-accrediting-agencies">https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2022-07-19/guidance-institutions-seeking-change-or-add-accrediting-agencies</a>.
+\15\ U.S. Dep't of Educ., Dear Colleague Letter, OUS Program Memorandum
+  25-03 (May 01, 2025), <a href="https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2025-04-30/changes-approval-process-changing-accrediting-agencies">https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2025-04-30/changes-approval-process-changing-accrediting-agencies</a>.
+\16\ U.S. Dep't of Educ., Dear Colleague Letter, Procedures for
+  Institutions Seeking Approval of a Request to Change or Add
+  Accrediting Agencies (Updated Sept. 26, 2022), <a href="https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2022-07-19/procedures-institutions-seeking-approval-request-change-or-add-accrediting-agencies-updated-sept-26-2022">https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2022-07-19/procedures-institutions-seeking-approval-request-change-or-add-accrediting-agencies-updated-sept-26-2022</a>.
+\17\ U.S. Dep't of Educ., Dear Colleague Letter, OUS Program Memorandum
+  25-03 (May 01, 2025), <a href="https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2025-04-30/changes-approval-process-changing-accrediting-agencies">https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2025-04-30/changes-approval-process-changing-accrediting-agencies</a>.
+\18\ U.S. Dep't. of Educ., Dear Colleague Letter, Use of Federal Work-
+  Study Funds for Voter Registration (Feb. 26, 2024), available at
+  <a href="https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2024-02-26/use-federal-work-study-funds-voter-registration">https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2024-02-26/use-federal-work-study-funds-voter-registration</a>.
+\19\ U.S. Dep't of Educ., Dear Colleague Letter, OUS Program Memorandum
+  25-05 (Aug. 19, 2025), <a href="https://fsapartners.ed.gov/sites/default/files/2025-08/DearColleagueLtrGEN2505.pdf">https://fsapartners.ed.gov/sites/default/files/2025-08/DearColleagueLtrGEN2505.pdf</a>.
+
+Rescinded Guidance Announced in This Notice
+
+    Table 2 lists additional guidance documents which the Department is 
+rescinding in this notice, the office within the Department that issued 
+the guidance, and the reason for rescission. The Department is 
+rescinding these guidance documents for the reasons listed below and 
+because they are generally outdated or conflict with the law and 
+presidential priorities.
+
+          Table 2--Rescinded Guidance Announced in This Notice
+------------------------------------------------------------------------
+        Guidance title                   Reason for rescission
+------------------------------------------------------------------------
+                      Office for Civil Rights (OCR)
+------------------------------------------------------------------------
+1979 Federal Register Notice:  Issued following Regents of Univ. of
+ Nondiscrimination in           California v. Bakke, 438 U.S. 265
+ Federally Assisted Programs;   (1978), to provide guidance to post-
+ Title VI of the Civil Rights   secondary schools on the use of race,
+ Act of 1964; Policy            color, or national origin in admission
+ Interpretation (44 FR 58509-   standards to increase minority
+ 11).\20\                       enrollment. Such use of race as a basis
+                                for admissions decisions is prohibited
+                                by Students for Fair Admissions v.
+                                President & Fellows of Harvard Coll.,
+                                600 U.S. 181 (2023) (SFFA), and E.O.
+                                14173. The Department has determined
+                                that any reliance interests in this
+                                document are minimal given its age, the
+                                fact that the document no longer informs
+                                enforcement of civil-rights law, and
+                                because it is contrary to current law.
+1991 Memo: Policy Update on    This document purports to interpret and
+ Schools' Obligations Toward    apply Lau v. Nichols, 414 U.S. 563
+ National Origin Minority       (1974) (Lau), but vastly exceeds the
+ Students With Limited-         requirements and reasoning of Lau and
+ English Proficiency [OCR-      imposes an excessively prescriptive
+ 00011].\21\                    enforcement regime without authority
+                                under Lau or Title VI of the Civil
+                                Rights Act of 1964 (Title VI).
+1994 Notice of Final Policy    The use of race or national origin as a
+ Guidance: Nondiscrimination    basis for admission and financial aid in
+ in Federally Assisted          post-secondary schools is prohibited by
+ Programs (59 FR 8756-          SFFA and E.O. 14173. The Department has
+ 64).\22\                       determined that any reliance interests
+                                in this document are minimal given its
+                                age, the fact that the document no
+                                longer informs enforcement of civil-
+                                rights law, and because it is contrary
+                                to current law.
+2001 Dear Colleague Letter:    This document was superseded by the 2014
+ Guidance on Racial and         Dear Colleague Letter: Guidance to
+ Ethnic Disparities in Access   Ensure All Students Have Access to
+ to Educational Resources       Educational Resources [OCR-00075]. The
+ (January 19, 2001) [OCR-       use of race, color, or national origin
+ 00023].\23\                    as criteria for public school resource
+                                distribution was prohibited by Parents
+                                Involved in Cmty. Schs. v. Seattle Sch.
+                                Dist. No. 1, 551 U.S. 701 (2007)
+                                (Parents Involved); see also E.O. 14173.
+                                The Department has determined that any
+                                reliance interests in this document are
+                                minimal given its age, the fact that the
+                                document no longer informs enforcement
+                                of civil-rights law, and because it is
+                                contrary to law.
+2003 Publication: Race-        The advice and information provided by
+ Neutral Approaches in          this document are outdated, and much of
+ Postsecondary Education:       it has been superseded by Parents
+ Innovative Approaches to       Involved and SFFA. The Department has
+ Diversity [OCR-00026].\24\     determined that any reliance interests
+                                in this document are minimal given its
+                                age, the fact that the document was
+                                never intended to inform enforcement of
+                                civil-rights law, and because it is
+                                superseded by current law.
+2008 Dear Colleague Letter:    This document discusses the application
+ Guidance on the use of Race    of strict scrutiny when using race as a
+ in Postsecondary Student       factor in scholarships and admissions
+ Admissions [OCR-00046].\25\    decisions. It has been superseded by
+                                Fisher v. Univ. of Texas At Austin, 579
+                                U.S. 365 (2016), and SFFA, which provide
+                                further clarification on the
+                                ``compelling interests that permit
+                                resort to race-based government
+                                action.'' SFFA, 600 U.S. at 207. The
+                                Department has determined that any
+                                reliance interests in this document are
+                                minimal given its age, the fact that the
+                                document no longer informs enforcement
+                                of civil rights law, and that it is
+                                incomplete given current law.
+
+[[Page 79693]]
+
+ 
+2008 Dear Colleague Letter:    This document encourages the use of
+ Guidance on the Use of Race    proxies for race to achieve racial
+ in Assigning Students to       balancing and is thus contrary to SFFA,
+ Elementary and Secondary       which makes clear that using race is
+ Schools [OCR-00047].\26\       subject to strict scrutiny; moreover,
+                                the document does not explain how the
+                                policy is advancing a compelling
+                                government interest or how it is
+                                narrowly tailored to achieve that
+                                interest. The Department has determined
+                                that any reliance interests in this
+                                document are minimal given its age, the
+                                fact that the document no longer informs
+                                enforcement of civil-rights law, and
+                                because it is inconsistent with current
+                                law.
+2013 Pamphlet: Supporting the  This pamphlet is superseded by the 2022
+ Academic Success of Pregnant   update ``Resource for Students and
+ and Parenting Students Under   Schools on Discrimination Based on
+ Title IX of the Education      Pregnancy and Related Conditions.'' The
+ Amendments of 1972 Guide       Department has determined that any
+ [OCR-00069].\27\               reliance interests in this document are
+                                minimal given its age and the fact that
+                                the pamphlet no longer informs
+                                enforcement of civil-rights law.
+2014 Dear Colleague Letter:    This document utilizes a disparate-impact
+ Guidance to Ensure All         analysis for the allocation of resources
+ Students Have Access to        based on race, color, or national
+ Educational Resources [OCR-    origin. As E.O. 14281 states,
+ 00075].\28\                    ``Disparate-impact liability is wholly
+                                inconsistent with the Constitution and
+                                threatens the commitment to merit and
+                                equality of opportunity that forms the
+                                foundation of the American Dream.'' 90
+                                FR 17537. The disparate-impact analysis
+                                in the Dear Colleague Letter is in
+                                tension with Alexander v. Sandoval, 532
+                                U.S. 275 (2001) (Alexander), and E.O.
+                                14281; see also Ricci v. DeStefano, 557
+                                U.S. 557 (2009). It also raises serious
+                                policy concerns, including the tendency
+                                to expose recipients to civil-rights
+                                enforcement without any prior knowledge
+                                or intent of a possible violation.
+                                Further, the premise of using race,
+                                color, or national origin for the
+                                allocation of resources is inconsistent
+                                with Parents Involved and E.O. 14173.
+                                The Department has determined that any
+                                reliance interests in this document are
+                                minimal given its age, the fact that the
+                                document no longer informs enforcement
+                                of civil-rights law, and because it is
+                                inconsistent with current law.
+2015 Pamphlet: Protecting      This document utilizes a disparate-impact
+ Civil Rights, Advancing        analysis to determine compliance with
+ Equity.\29\                    civil-rights laws. The disparate impact
+                                analysis is in tension with Alexander
+                                and E.O. 14281; see also Ricci, 557 U.S.
+                                557. It also raises serious policy
+                                concerns, including the tendency to
+                                expose recipients to civil-rights
+                                enforcement without any prior knowledge
+                                or intent of a possible violation. The
+                                Department has determined that any
+                                reliance interests in this document are
+                                minimal given its age, the fact that the
+                                document no longer informs enforcement
+                                of civil-rights law, and because it is
+                                inconsistent with current law.
+2016 Dear Colleague Letter:    This document utilizes a disparate-impact
+ Preventing Racial              analysis to expressly assert that a
+ Discrimination in Special      facially neutral policy, adopted for no
+ Education [OCR-00098].\30\     discriminatory purpose, nevertheless
+                                violates Title VI if it adversely
+                                affects students of any particular race
+                                as compared with other races. The
+                                disparate-impact analysis is in tension
+                                with Alexander and E.O. 14281; see also
+                                Ricci, 557 U.S. 557. It also raises
+                                serious policy concerns, including the
+                                tendency to expose recipients to civil-
+                                rights enforcement without any prior
+                                knowledge or intent of a possible
+                                violation. The Department has determined
+                                that any reliance interests in this
+                                document are minimal given its age, the
+                                fact that the document no longer informs
+                                enforcement of civil rights law, and
+                                because it is inconsistent with current
+                                law.
+2021 Supporting Intersex       This document adopts a definition of
+ Students: A Resource for       ``intersex'' that is exceptionally
+ Students, Families, and        overbroad and thus provides inaccurate
+ Educators.\31\                 guidance about both fact and law. Any
+                                reliance interests in this document are
+                                minimal given that, in its overbreadth,
+                                it significantly misrepresents the
+                                requirements of Title IX.
+2021 Federal Register Notice:  This document was vacated by a federal
+ Enforcement of Title IX of     court,\33\ and the Department has been
+ the Education Amendments of    enjoined from enforcing it in several
+ 1972 With Respect to           states.\34\ This document, which
+ Discrimination Based on        purports to enforce Title IX, is in fact
+ Sexual Orientation and         inconsistent with Title IX. It states
+ Gender Identity in Light of    that Title IX protects a classification
+ Bostock v. Clayton County      that, in fact, does not receive any
+ (86 FR 32637-40).\32\          special protection under Title IX. On
+                                its face, Title IX prohibits
+                                discrimination on the basis of ``sex,''
+                                which references an individual's
+                                immutable biological classification as
+                                either male or female. 20 U.S.C.
+                                1681(a); see also E.O. 14168. The
+                                Department has determined that any
+                                reliance interests in this document are
+                                minimal given its illegality and because
+                                the Department has been enjoined from
+                                enforcing it in several states.
+2021 A Back-to-School Message  This statement implies that Title IX
+ for America's Transgender      protects a classification that, in fact,
+ Students.\35\                  does not receive any special protection
+                                under Title IX. On its face, Title IX
+                                prohibits discrimination on the basis of
+                                ``sex,'' which references an
+                                individual's immutable biological
+                                classification as either male or female.
+                                20 U.S.C. 1681(a); see also E.O. 14168.
+                                The statement is thus highly misleading
+                                and is not in accordance with the law.
+                                The Department has determined that any
+                                reliance interests in this document are
+                                minimal because the document is styled
+                                as a greeting, intended to welcome
+                                students back to school, and is merely a
+                                conveyance of previously issued
+                                guidance.
+2021 Education in a Pandemic:  This document utilizes a disparate impact
+ The Disparate Impacts of       analysis to assert violations of Title
+ COVID-19 on America's          VI. As E.O. 14281 states, ``Disparate-
+ Students Guide.\36\            impact liability is wholly inconsistent
+                                with the Constitution and threatens the
+                                commitment to merit and equality of
+                                opportunity that forms the foundation of
+                                the American Dream.'' 90 FR 17537. The
+                                disparate impact analysis in the
+                                document is in tension with Alexander
+                                and E.O. 14281; see also Ricci, 557 U.S.
+                                557. It also raises serious policy
+                                concerns, including the tendency to
+                                expose recipients to civil-rights
+                                enforcement without any prior knowledge
+                                or intent of a possible violation. The
+                                Department has determined that any
+                                reliance interests in this document are
+                                minimal, given the fact that the
+                                document no longer informs enforcement
+                                of civil-rights law, that individuals
+                                who might have benefited from the former
+                                policy likely did not deliberately
+                                decline learning opportunities or other
+                                benefits in reliance on the document,
+                                and because it is inconsistent with the
+                                law.
+
+[[Page 79694]]
+
+ 
+2021 Supporting Transgender    This document implies that Title IX
+ Youth in School.\37\           protects a classification that, in fact,
+                                does not receive any special protection
+                                under Title IX. On its face, Title IX
+                                prohibits discrimination on the basis of
+                                ``sex,'' which references an
+                                individual's immutable biological
+                                classification as either male or female.
+                                20 U.S.C. 1681(a); see also E.O. 14168.
+                                The document is thus highly misleading
+                                and is inconsistent with applicable law.
+                                The Department has determined that any
+                                reliance interests in this document are
+                                minimal given the fact that the document
+                                no longer informs enforcement of civil-
+                                rights law and because it is
+                                inconsistent with the law.
+2021 Next Steps in OCR's       This statement implies that Title IX
+ Comprehensive Review of        protects a classification that, in fact,
+ Title IX Actions: A New Q&A    does not receive any special protection
+ And the Public Hearing         under Title IX. On its face, Title IX
+ Transcript.\38\                prohibits discrimination on the basis of
+                                ``sex,'' which references an
+                                individual's immutable biological
+                                classification as either male or female.
+                                20 U.S.C. 1681(a); see also E.O. 14168.
+                                The statement is thus highly misleading.
+                                The Department has determined that any
+                                reliance interests in this statement are
+                                minimal, given the fact that the
+                                statement no longer informs enforcement
+                                of civil-rights law and because it is
+                                inconsistent with the law.
+2021 Marking the One-Year      The Department's 2024 regulation under
+ Anniversary of Bostock, with   Title IX has been enjoined and is not
+ Pride.\39\                     being enforced.\40\ Therefore, its
+                                implementation is neither required nor
+                                advised. The Department has determined
+                                that there exist no plausible reliance
+                                interests in this document.
+2023 Fact Sheet: Diversity     This document is inconsistent with E.O.
+ and Inclusion Activities       14173. It makes a sweeping statement
+ Under Title VI.\41\            that DEI programs are ``in most factual
+                                circumstances . . . consistent with
+                                Title VI,'' without evidence or careful
+                                analysis. Rather, it advances a
+                                political policy preference in favor of
+                                DEI initiatives under the guise of Title
+                                VI enforcement. The so-called ``fact
+                                sheet'' is thus intentionally
+                                misleading. The Department has
+                                determined that the reliance interests
+                                in this document are minimal given that
+                                it is inconsistent with the law. In any
+                                event, any reliance on this document is
+                                not a valid ground to retain it, given
+                                that its promulgation misled the public.
+2023 Race and School           This document encourages the use of
+ Programming.\42\               proxies for race to achieve racial
+                                balancing and is thus contrary to SFFA,
+                                the very decision it purports to
+                                interpret. SFFA makes clear that using
+                                race is subject to strict scrutiny, and
+                                the document does not explain how it
+                                advances a compelling governmental
+                                interest nor how it is narrowly tailored
+                                to achieve that interest. The Department
+                                has determined that any reliance
+                                interests on this document are minimal
+                                given the fact that the document no
+                                longer informs enforcement of civil-
+                                rights law and because it is
+                                inconsistent with the law.
+2023 Ensuring Meaningful       This document vastly exceeds the
+ Participation in Advanced      requirements and reasoning of Lau and
+ Coursework and Specialized     imposes an excessively prescriptive
+ Programs for Students who      enforcement regime without authority
+ are English Learners.\43\      under Lau or Title VI.
+2023 Resource Collection for   This document is a compilation of
+ Elementary and Secondary       documents, policy positions, and
+ Schools: Supporting            purported interpretations of law found
+ Educational Environments       in several documents that are rescinded
+ Free from                      by this notice. Given the recission of
+ Discrimination.\44\            those documents, this document should be
+                                withdrawn for similar reasons. The
+                                Department has determined that the
+                                reliance interests in this document are
+                                minimal, given that it no longer serves
+                                the purpose for which it was issued.
+2024 Title IX Regulations:     As its title suggests, this document
+ Resource for Drafting          provides technical assistance to
+ Nondiscrimination Policies,    recipients in the implementation of the
+ Notices of                     Department's 2024 regulation under Title
+ Nondiscrimination, and         IX. The 2024 Title IX regulation has
+ Grievance Procedures.\45\      been enjoined and is not being
+                                enforced.\46\ Therefore, its
+                                implementation is neither required nor
+                                advised. The Department has determined
+                                that there are no plausible reliance
+                                interests in this document, which
+                                provides now-obsolete technical
+                                assistance.
+2024 Title IX Regulations:     As its title suggests, this document
+ Pointers for                   provides technical assistance to
+ Implementation.\47\            recipients in the implementation of the
+                                Department's 2024 regulation under Title
+                                IX. The 2024 Title IX regulation has
+                                been enjoined and is not being
+                                enforced.\48\ Therefore, its
+                                implementation is neither required nor
+                                advised. The Department has determined
+                                that there are no plausible reliance
+                                interests in this document, which
+                                provides now-obsolete technical
+                                assistance.
+2024 Title IX Regulations:     As its title suggests, this document
+ Small Entity Compliance        provides technical assistance to
+ Guide.\49\                     recipients in the implementation of the
+                                Department's 2024 regulation under Title
+                                IX. The 2024 Title IX regulation has
+                                been enjoined and is not being
+                                enforced.\50\ Therefore, its
+                                implementation is neither required nor
+                                advised. The Department has determined
+                                that there are no plausible reliance
+                                interests in this document, which
+                                provides now-obsolete technical
+                                assistance.
+2024 Title IX Regulations:     As its title suggests, this document
+ Nondiscrimination Based on     provides technical assistance to
+ Pregnancy or Related           recipients in the implementation of the
+ Conditions & Parental,         Department's 2024 regulation under Title
+ Family, or Marital             IX. The 2024 Title IX regulation has
+ Status.\51\                    been enjoined and is not being
+                                enforced.\52\ Therefore, its
+                                implementation is neither required nor
+                                advised. The Department has determined
+                                that there are no plausible reliance
+                                interests in this document, which
+                                provides now-obsolete technical
+                                assistance.
+2024 Title IX Regulations:     As its title suggests, this document
+ Impact on Title IX             provides technical assistance to
+ Coordinator Duties.\53\        recipients in the implementation of the
+                                Department's 2024 regulation under Title
+                                IX. The 2024 Title IX regulation has
+                                been enjoined and is not being
+                                enforced.\54\ Therefore, its
+                                implementation is neither required nor
+                                advised. The Department has determined
+                                that there are no plausible reliance
+                                interests in this document, which
+                                provides now-obsolete technical
+                                assistance.
+2024 Ensuring Educational      This resource is primarily designed to
+ Opportunities for All          direct the reader to other OCR resources
+ Students on Equal Terms: 70    on several topics, with summaries of the
+ Years After Brown v. Board     resources' content. Because these
+ of Education.\55\              referenced resources are also being
+                                rescinded, this document is no longer
+                                current. The Department has determined
+                                that the reliance interests in this
+                                document are minimal, given that it no
+                                longer serves the purpose for which it
+                                was issued.
+
+[[Page 79695]]
+
+ 
+2024 Guide: Avoiding the       This document was issued pursuant to E.O.
+ Discriminatory Use of          14110, which has been rescinded by E.O.
+ Artificial Intelligence.\56\   14148. The hypotheticals in this
+                                resource are not entirely drawn from
+                                actual OCR case resolutions, are highly
+                                speculative about emerging and rapidly
+                                developing technology, and are informed
+                                by a series of listening sessions with a
+                                very narrow constituency of mostly
+                                agenda-driven activists. The civil-
+                                rights concerns presented in each
+                                hypothetical are not so much about the
+                                use or implementation of Super
+                                Intelligence (SI) technology but,
+                                rather, about the response OCR would
+                                want a school to adopt to the
+                                hypotheticals presented. The
+                                hypotheticals appear to be contrived to
+                                frighten schools away from SI, rather
+                                than to illustrate actual problems that
+                                tend to arise from its everyday use. To
+                                the extent any of the problems imagined
+                                in this document do arise in the future,
+                                OCR is available to provide technical
+                                assistance. The Department has concluded
+                                that the reliance interests in this
+                                document are minimal, given that it is
+                                more likely to create baseless fear than
+                                provide clarity and that it appears to
+                                target a problem that, as far as OCR is
+                                currently aware, does not actually
+                                exist.
+------------------------------------------------------------------------
+            Office of Career and Technical Education (OCTAE)
+------------------------------------------------------------------------
+Invitation to Waive Certain    Information in the document is outdated
+ Fiscal Requirements due to     because the relevant fiscal years have
+ COVID-19 for the 2020-2021     ended, and it contains language that is
+ School Year.\57\               inconsistent with Administration
+                                priorities.
+Program Memo 18-1 Two-Year     Information in the document is outdated
+ Modification Requirements      because the relevant program years have
+ for Workforce Innovation and   ended.
+ Opportunity Act (WIOA)
+ Unified and Combined State
+ Plans.\58\
+Program Memo 18-2 on           Information in the document is outdated
+ Establishing Expected Levels   because the relevant program years have
+ of Performance and             ended.
+ Negotiated Levels of
+ Performance for Program
+ Years 18-19 and 19-20.\59\
+Program Memo 20-1: Technical   Information in the document is outdated
+ Assistance re: the             because the relevant program years have
+ Submission Deadline for the    ended.
+ Unified and Combined State
+ Plans under WIOA for PY20-
+ 23.\60\
+Program Memo 20-3 FAQs Part    Information in the document is outdated
+ 1: Adult Education and         because it relates to the COVID-19
+ Family Literacy Act and        pandemic.
+ COVID-19.\61\
+Program Memo 20-4 FAQs Part    Information in the document is outdated
+ 2: Adult Education and         because it relates to the COVID-19
+ Family Literacy Act and        pandemic.
+ COVID-19.\62\
+Program Memo 20-5 FAQs Part    Information in the document is outdated
+ 3: Adult Education and         because it relates to the COVID-19
+ Family Literacy Act and        national emergency, which has ended.
+ COVID-19.\63\
+Program Memo 22-1: WIOA Core   Information in document is outdated
+ Program Performance            because the assessment has ended.
+ Accountability Assessment
+ for PY20-21.\64\
+Program Memo 22-2:             Information in the document is outdated
+ Modification Requirements      because the relevant program years have
+ for WIOA State Plans for       ended, and it contains language that is
+ PY22-23.\65\                   inconsistent with Administration
+                                priorities.
+Program Memo 23-1: Registered  Perkins CTE funds can be used to develop,
+ Apprenticeship Programs and    improve, coordinate, implement, and
+ CTE.\66\                       support Registered Apprenticeships and
+                                their pre-apprenticeship components;
+                                however, the guidance encourages race-
+                                conscious decision-making that is
+                                inconsistent with Administration
+                                priorities.
+Program Memo 23-3: WIOA Core   Information in the document is outdated
+ Program Performance            because the program cycle has closed.
+ Accountability Assessment
+ for PY22.\67\
+Program Memo: Requirements     Information in the document is outdated
+ and Instructions for the       because the program cycle has closed.
+ Submission of Perkins V
+ State Plan Revisions and
+ Budgets for FY23.\68\
+------------------------------------------------------------------------
+           Office of Elementary and Secondary Education (OESE)
+------------------------------------------------------------------------
+2007 Assessment and            Information in the document is based on
+ accountability for recently    the No Child Left Behind Act of 2001 (No
+ arrived and former limited     Child Left Behind), an outdated
+ English proficient (LEP)       reauthorization of the Elementary and
+ students.\69\                  Secondary Education Act of 1965 (ESEA).
+2009 Family Educational        This document discusses temporary
+ Rights and Privacy Act         measures due to emergency conditions
+ (FERPA) and H1N1.\70\          relating to the H1N1 influenza virus
+                                that are no longer applicable.
+2009 FAQ: Supplemental         Information in the document is based on
+ Educational Services.\71\      the No Child Left Behind, an outdated
+                                reauthorization of the ESEA.
+2009 Guidance on Flexibility   This document discusses temporary
+ and Waivers for SEAs, LEAs,    measures due to emergency conditions
+ Postsecondary Institutions,    relating to the H1N1 influenza virus
+ and Other Grantee and          that are no longer applicable.
+ Program Participants in
+ Responding to Pandemic
+ Influenza (H1N1 Virus).\72\
+
+[[Page 79696]]
+
+ 
+2015 Dear Colleague Letter--   This document is being rescinded because
+ Guidance and Federal           the guidance is outdated and does not
+ Resources on Appropriate and   reflect the current statutory,
+ Effective Oversight of         regulatory, and federal policy framework
+ Public Charter Schools.\73\    governing public charter school
+                                oversight.
+2015 FAQ: Enhanced Assessment  Information in the document is outdated
+ Grants Competition.\74\        because the program is no longer in
+                                operation.
+2015 Letter to Louisiana on    Information in the document is outdated
+ assessment requirements        because it is superseded by the 2015
+ under Title I of NCLB.\75\     reauthorization of the ESEA.
+2016 Examples of Policies and  This document is inconsistent with E.O.
+ Emerging Practices for         14168 and inconsistent with
+ Supporting Transgender         Administration-stated policies and
+ Students Guide.\76\            priorities. This document implies that
+                                Title IX protects a classification that,
+                                in fact, does not receive any special
+                                protection under Title IX. On its face,
+                                Title IX prohibits discrimination on the
+                                basis of ``sex,'' which references an
+                                individual's immutable biological
+                                classification as either male or female.
+                                20 U.S.C. 1681(a); see also E.O. 14168.
+2016 English Learner Toolkit:  This toolkit is inconsistent with E.O.
+ for State and Local            14173, Ending Illegal Discrimination and
+ Education Agencies (SEAs and   Restoring Merit-Based Opportunity
+ LEAs).\77\                     (2025), because, among other reasons, it
+                                recommends that schools take a student's
+                                background and culture into account when
+                                determining placement for gifted and
+                                talented and other honors education
+                                programs instead of merit or academic
+                                progress alone, and because it
+                                encourages schools to develop equity
+                                practices, contrary to the law.
+2017 Charter Schools Program   Information in the document is outdated
+ ESSA Transition                because the program cycle has closed.
+ Flexibilities Webinar.\78\
+2017 ESSA Flexibilities to     Information in the document is outdated
+ CSP Grantees.\79\              because the program cycle has closed.
+2017 FAQ: Charter Schools      Information in the document is outdated
+ Program New Flexibilities      because the program cycle has closed.
+ under the Every Student
+ Succeeds Act.\80\
+2017 Teacher and School        Information in the document is outdated
+ Leader Incentive Program:      because the program cycle has closed.
+ FAQ For the Fiscal Year 2017
+ Competition and Grant
+ Awards.\81\
+2017 Professional Development  Information in the document is outdated
+ For Arts Educators             because the program cycle has closed.
+ Frequently Asked
+ Questions.\82\
+2018 Submitting ESEA State     Information in the document is outdated
+ Plan Amendments.\83\           because it has been superseded by more
+                                recent communication.\84\
+2018 Education for Homeless    Information in the document is outdated
+ Children and Youths (EHCY)     because the funding allocations were
+ Program.\85\                   through FY 2019.
+2018 FAQ: Hurricane Education  This document created temporary measures
+ Recovery Assistance for        due to emergency conditions that are no
+ Homeless Children and Youth    longer applicable.
+ Program.\86\
+2018 FAQ: Immediate Aid to     This document created temporary measures
+ Restart School                 due to emergency conditions that are no
+ Operations.\87\                longer applicable.
+2019 Assistance for Arts       Information in the document is outdated
+ Education Development and      because the program cycle has closed.
+ Dissemination Grantee Report
+ Guidance.\88\
+2019 FAQ: Immediate Aid to     This document created temporary measures
+ Restart School                 due to emergency conditions that are no
+ Operations.\89\                longer applicable.
+2019 FAQ: Teacher Quality      Information in the document is outdated
+ Partnership (TQP)              because the program cycle has closed.
+ Competition.\90\
+2019 FAQ: Temporary Emergency  This document created temporary measures
+ Impact Aid for Displaced       due to emergency conditions that are no
+ Students (Emergency Impact     longer applicable.
+ Aid) Program.\91\
+2019 Professional Development  Information in the document is outdated
+ for Arts Educators             because the program cycle has closed.
+ (PDAE).\92\
+2020 OIE Title VI              This document included emergency
+ Flexibilities.\93\             conditions due to the COVID-19 pandemic,
+                                which are no longer relevant because the
+                                COVID-19 national emergency has ended.
+2020 Fact Sheet for            This document included emergency
+ Repurposing Federal            conditions due to the COVID-19 pandemic,
+ Equipment and Supplies to      which are no longer relevant because the
+ Combat COVID-19.\94\           COVID-19 national emergency has ended.
+2020 Fact Sheet: Addressing    This document included emergency
+ the Risk of COVID-19 While     conditions due to the COVID-19 pandemic,
+ Serving Migratory              which are no longer relevant because the
+ Children.\95\                  COVID-19 national emergency has ended.
+2020 Fact Sheet: Impact of     This document included emergency
+ COVID-19 on Accountability     conditions due to the COVID-19 pandemic,
+ Systems Required under         which are no longer relevant because the
+ ESEA.\96\                      COVID-19 national emergency has ended.
+2020 Frequently Asked          This document included emergency
+ Questions about the            conditions due to the COVID-19 pandemic,
+ Governor's Emergency           which are no longer relevant because the
+ Education Relief Fund (GEER    COVID-19 national emergency has ended.
+ Fund).\97\
+2020 Donation or Loan of       This document included emergency
+ Personal Protective            conditions due to the COVID-19 pandemic,
+ Equipment and Other Medical    which are no longer relevant because the
+ Supplies and Equipment         COVID-19 national emergency has ended.
+ Purchased with Federal
+ Funds.\98\
+2020 FAQ: Teacher Quality      Information in the document is outdated
+ Partnership (TQP)              because the program competition cycle
+ Competition.\99\               has closed.
+2020 Going Beyond Finances in  This document is inconsistent with
+ Resource Allocation            current law and analysis of potential
+ Decisions Webpage.\100\        discrimination under Title VI.
+2020 Letter to State Chiefs:   This document included emergency
+ Invitation to Waive Certain    conditions due to the COVID-19 pandemic,
+ Fiscal Requirements Due to     which are no longer relevant because the
+ COVID-19.\101\                 COVID-19 national emergency has ended.
+
+[[Page 79697]]
+
+ 
+2020 Letter to State Chiefs:   This document included emergency
+ Waiver of ESEA Assessment      conditions due to the COVID-19 pandemic,
+ and Accountability             which are no longer relevant because the
+ Requirements During COVID-     COVID-19 national emergency has ended.
+ 19.\102\
+2020 Optional State Template   This document included emergency
+ for 21st Century Community     conditions due to the COVID-19 pandemic,
+ Learning Center Waiver.\103\   which are no longer relevant because the
+                                COVID-19 national emergency has ended.
+2021 Dear Colleague Letter     This document included emergency
+ Extending the Date to Submit   conditions due to the COVID-19 pandemic,
+ State Plan Addendum.\104\      which are no longer relevant because the
+                                COVID-19 national emergency has ended.
+2021 Dear Colleague Letter on  This document included emergency
+ Accountability, School         conditions due to the COVID-19 pandemic,
+ Improvement, and Assessments   which are no longer relevant because the
+ for School Year 2020-          COVID-19 national emergency has ended.
+ 2021.\105\
+2021 Dear Colleague Letter on  This document included emergency
+ Community Violence             conditions due to the COVID-19 pandemic,
+ Interventions under Title      which are no longer relevant because the
+ IV, Parts A and B.\106\        COVID-19 national emergency has ended.
+                                That said, community violence, school-
+                                safety concerns, and related student-
+                                health and mental-health needs persist.
+                                Accordingly, the rescission of this
+                                guidance should not be interpreted as
+                                eliminating or diminishing the continued
+                                need for, or availability of, Title IV
+                                prevention programs, school-based mental-
+                                health services, or violence-prevention
+                                and intervention initiatives. These
+                                needs and the programs designed to
+                                address them remain relevant independent
+                                of the cessation of the COVID-19
+                                emergency.
+2021 Fact Sheet Addendum:      This document included emergency
+ Providing Services to          conditions due to the COVID-19 pandemic,
+ English Learners During the    which are no longer relevant because the
+ COVID-19 Outbreak.\107\        COVID-19 national emergency has ended.
+2021 FAQ: Impact of COVID-19   This document included emergency
+ on Accountability Systems      conditions due to the COVID-19 pandemic,
+ Required under ESEA.\108\      which are no longer relevant because the
+                                COVID-19 national emergency has ended.
+2021 FAQ: Using American       This document included emergency
+ Rescue Plan Funding to         conditions due to the COVID-19 pandemic,
+ Support Full-Service           which are no longer relevant because the
+ Community Schools & Related    COVID-19 national emergency has ended.
+ Strategies.\109\
+2021 How to use this           This document included emergency
+ guidance: Strategies for       conditions due to the COVID-19 pandemic,
+ Using ARP Funds to Address     which are no longer relevant because the
+ the Impact of Lost             COVID-19 national emergency has ended.
+ Instructional Time
+ (Webpage).\110\
+2021 Statement: Summary        This document included emergency
+ Response: Impact of COVID-19   conditions due to the COVID-19 pandemic,
+ on Accountability Systems      which are no longer relevant because the
+ Required under ESEA.\111\      COVID-19 national emergency has ended.
+2021 Strategies for Using      This document included emergency
+ American Rescue Plan Funding   conditions due to the COVID-19 pandemic,
+ to Address the Impact of       which are no longer relevant because the
+ Lost Instructional             COVID-19 national emergency has ended.
+ Time.\112\
+2021 Template for Addendum to  This document included emergency
+ the ESEA Consolidated State    conditions due to the COVID-19 pandemic,
+ Plan due to the COVID-19       which are no longer relevant because the
+ National Emergency under the   COVID-19 national emergency has ended.
+ Elementary and Secondary
+ Education Act of 1965, as
+ amended by the Every Student
+ Succeeds Act (ESEA).\113\
+2022 Dear Colleague Letter on  This document pertains to emergency
+ Federal K-12 Resources to      conditions due to Afghan resettlement
+ Support Resettled Afghan       and the use of COVID-19 pandemic funds
+ Students.\114\                 that are no longer applicable.
+2022 Fact Sheet: Successfully  This document included emergency
+ implementing State-            conditions due to the COVID-19 pandemic,
+ Administered Programs in the   which are no longer relevant because the
+ ESSA without Complete          COVID-19 national emergency has ended.
+ National School Lunch
+ Program Data.\115\
+2022 Frequently Asked          This document included emergency
+ Questions: Impact of COVID-    conditions due to the COVID-19 pandemic,
+ 19 on 2021-2022                which are no longer relevant because the
+ Accountability Systems         COVID-19 national emergency has ended.
+ Required under the
+ Elementary and Secondary
+ Education Act of 1965
+ (ESEA)\116\
+2022 Letter to States          Information in the document is outdated
+ Regarding Consolidated State   because the program cycle has closed.
+ Plan Amendments for the 2022-
+ 2023 School Year.\117\
+2023 Dear Colleague Letter on  Information in the document is outdated.
+ Kindergarten Sturdy Bridge
+ Learning Community.\118\
+Dear Colleague Letter to       This document included emergency
+ State Chiefs on Average        conditions due to the COVID-19 pandemic,
+ Daily Attendance Data          which are no longer relevant because the
+ Collection.\119\               COVID-19 national emergency has ended.
+FAQ: COVID 19 and the          This document included emergency
+ Elementary and Secondary       conditions due to the COVID-19 pandemic,
+ School Emergency Relief Fund   which are no longer relevant because the
+ (ESSER Fund).\120\             COVID-19 national emergency has ended.
+FAQ: Supporting Effective      Information in the document is outdated
+ Educator Development (SEED)    because the program cycle has closed.
+ Program Fiscal Year (FY)
+ 2017 Competition Frequently
+ Asked Questions.\121\
+FAQ: Formula Grant Electronic  The information in the document is
+ Application System for         outdated because the program cycle has
+ Indian Education: Formula      closed.
+ Grant EASIE Version
+ 12.0\122\
+FAQ: Native American Language  The information in the document is
+ Program.\123\                  outdated because the program cycle has
+                                closed.
+
+[[Page 79698]]
+
+ 
+FAQ: School Improvement        The information in the document is based
+ Grants Under Section 1003(g)   on an outdated reauthorization of the
+ of the Elementary and          ESEA (i.e., No Child Left Behind).\125\
+ Secondary Education Act of
+ 1965.\124\
+Optional State Template for    This document included emergency
+ Waiver from Fiscal             conditions due to the COVID-19 pandemic,
+ Requirements due to COVID-19   which are no longer relevant because the
+ for the 2019-2020 School       COVID-19 national emergency has ended.
+ Year.\126\
+Optional Template for a State  This document included emergency
+ Requesting a Waiver from       conditions due to the COVID-19 pandemic,
+ Accountability and School      which are no longer relevant because the
+ Identification Requirement     COVID-19 national emergency has ended.
+ for School Year 2020-
+ 2021.\127\
+------------------------------------------------------------------------
+    Office of Elementary and Secondary Education (OESE) and Office of
+  Special Education and Rehabilitative Services (OSERS) Joint Guidance
+------------------------------------------------------------------------
+Memorandum to States           This document was superseded by
+ Regarding Waivers of the       subsequent guidance,\129\ and the
+ Alternate Assessment Cap,      explanation for the change can be found
+ 2021-22.\128\                  in the new guidance.
+Memorandum to States           This document was superseded by
+ Regarding Waivers of the       subsequent guidance,\131\ and the
+ Alternate Assessment Cap,      explanation for the change can be found
+ 2022-23.\130\                  in the new guidance.
+Memorandum to States           This document was superseded by
+ Regarding Waivers of the       subsequent guidance,\133\ and the
+ Alternate Assessment Cap,      explanation for the change can be found
+ 2023-24.\132\                  in the new guidance.
+------------------------------------------------------------------------
+     Office of Planning, Evaluation, and Policy Development (OPEPD)
+------------------------------------------------------------------------
+2020 FAQ: Providing Equitable  This document included emergency
+ Services to Students and       conditions due to the COVID-19 pandemic,
+ Teachers in Non-Public         which are no longer relevant because the
+ Schools Under the CARES Act    COVID-19 national emergency has ended.
+ Programs.\134\
+2022 Dear Colleague Letter on  This document included emergency
+ Using Federal Funds for the    conditions due to the COVID-19 pandemic,
+ AmeriCorps Program.\135\       which are no longer relevant because the
+                                COVID-19 national emergency has ended.
+------------------------------------------------------------------------
+                      Office of the Secretary (OS)
+------------------------------------------------------------------------
+2022 Fact Sheet: U.S.          The guidance provided by this document is
+ Department of Education        no longer applicable because it
+ Partnerships Across States,    references the Coronavirus Aid, Relief,
+ School Districts, and          and Economic Security (CARES) Act, and
+ Colleges of Education to       the Coronavirus Response and Relief
+ Meet Secretary Cardona's       Supplemental Appropriations (CRRSA) Act,
+ Call to Action to Address      and programs under those laws have
+ the Teacher Shortage.\136\     ended.
+2023 Discussion Guide: Equity  This document is inconsistent with
+ as an Essential Component      current law and with E.O. 14173, Ending
+ for Better Attendance          Illegal Discrimination and Restoring
+ Guide.\137\                    Merit-Based Opportunity (2025), because
+                                it promotes an ``equitable,'' race-based
+                                approach to school discipline, contrary
+                                to the law.
+2024 Good Jobs                 This document is inconsistent with
+ principles.\138\               current law and with E.O. 14173, Ending
+                                Illegal Discrimination and Restoring
+                                Merit-Based Opportunity (2025), because
+                                it promotes ``DEIA'' as a ``core value''
+                                to be practiced in the workplace and is
+                                overinclusive of which workers are part
+                                of a legally protected class
+Fact Sheet: Families and       This document is outdated and
+ School Staff: Limitations on   inconsistent with E.O. 14159, Protecting
+ DHS Immigration Enforcement    the American People Against Invasion
+ Actions at Sensitive           (2025).
+ Locations.\139\
+------------------------------------------------------------------------
+                   Office of the Under Secretary (OUS)
+------------------------------------------------------------------------
+GEN-21-03 Expansion of         This document relates to emergency
+ Collections Pause to           conditions due to the COVID-19 pandemic
+ Defaulted FFEL Program Loans   that are no longer applicable because
+ Managed by Guaranty            the COVID-19 national emergency is over.
+ Agencies.\140\                 On April 21, 2025, the Department
+                                announced the end of the collections
+                                pause, including for FFEL loans, in a
+                                press release entitled ``U.S. Department
+                                of Education to Begin Federal Student
+                                Loan Collections, Other Actions to Help
+                                Borrowers Get Back into Repayment.''
+                                \141\
+------------------------------------------------------------------------
+\20\ Nondiscrimination in Federally Assisted Programs; Title VI of the
+  Civil Rights Act of 1964, 44 Fed. Reg 58509-11 (Oct 10, 1979), (policy
+  interpretation), <a href="https://www.ed.gov/media/document/ocr-bakke-frn-1979-33797.pdf">https://www.ed.gov/media/document/ocr-bakke-frn-1979-33797.pdf</a>.
+\21\ U.S. Dep't of Educ., Memorandum, Policy Update on Schools'
+  Obligations Toward National Origin Minority Students with Limited-
+  English Proficiency (Sept. 27, 1991), <a href="https://www.ed.gov/media/document/schools-obligations-toward-national-origin-minority-students-limited-english-proficiency-september-1991-33789.pdf">https://www.ed.gov/media/document/schools-obligations-toward-national-origin-minority-students-limited-english-proficiency-september-1991-33789.pdf</a>.
+\22\ U.S. Dep't of Educ., Notice of Final Policy Guidance:
+  Nondiscrimination in Federally Assisted Programs; Title VI of the
+  Civil Rights Act of 1964, 59 FR 8756 (Feb. 23, 1994), <a href="https://www.ed.gov/laws-and-policy/civil-rights-laws/federal-register-notices-and-regulations/notice-of-final-policy-guidance-nondiscrimination-federally-assisted-programs">https://www.ed.gov/laws-and-policy/civil-rights-laws/federal-register-notices-and-regulations/notice-of-final-policy-guidance-nondiscrimination-federally-assisted-programs</a>.
+\23\ U.S. Dep't of Educ., Dear Colleague Letter, Guidance on Racial and
+  Ethnic Disparities in Access to Educational Resources (Jan. 19, 2001),
+  <a href="https://www.ed.gov/media/document/guidance-racial-and-ethnic-disparities-access-educational-resources-112250.pdf">https://www.ed.gov/media/document/guidance-racial-and-ethnic-disparities-access-educational-resources-112250.pdf</a>.
+\24\ U.S. Dep't of Educ., Race-Neutral Alternatives in Postsecondary
+  Education: Innovative Approaches to Diversity (Mar. 2003), <a href="https://www.ed.gov/about/offices/list/ocr/raceneutralreport.html">https://www.ed.gov/about/offices/list/ocr/raceneutralreport.html</a>.
+\25\ U.S. Dep't of Educ., Dear Colleague Letter, Guidance on the use of
+  Race in Postsecondary Student Admissions (Aug. 28, 2008), <a href="https://www.ed.gov/about/offices/list/ocr/letters/raceadmissionpse">https://www.ed.gov/about/offices/list/ocr/letters/raceadmissionpse</a>.
+\26\ U.S. Dep't of Educ., Dear Colleague Letter, Guidance on the Use of
+  Race in Assigning Students to Elementary and Secondary Schools (Aug.
+  28, 2008), <a href="https://www.ed.gov/about/offices/list/ocr/letters/raceassignmentese">https://www.ed.gov/about/offices/list/ocr/letters/raceassignmentese</a> raceassignmentese.
+\27\ U.S. Dep't of Educ., Pamphlet, Supporting the Academic Success of
+  Pregnant and Parenting Students Under Title IX of the Education
+  Amendments of 1972 (June 2013), <a href="https://www.ed.gov/media/document/supporting-academic-success-of-pregnant-and-parenting-students-under-title-ix-of-education-amendments-of-1972-archive-112259.pdf">https://www.ed.gov/media/document/supporting-academic-success-of-pregnant-and-parenting-students-under-title-ix-of-education-amendments-of-1972-archive-112259.pdf</a>.
+
+[[Page 79699]]
+
+ 
+\28\ U.S. Dep't of Educ., Dear Colleague Letter, Guidance to Ensure All
+  Students Have Access to Educational Resources (Oct. 1, 2014), <a href="https://www.ed.gov/media/document/guidance-ensure-all-students-have-access-educational-resources-112245.pdf">https://www.ed.gov/media/document/guidance-ensure-all-students-have-access-educational-resources-112245.pdf</a>.
+\29\ U.S. Dep't of Educ., Report, Protecting Civil Rights, Advancing
+  Equity (Apr. 2015), <a href="https://files.eric.ed.gov/fulltext/ED577845.pdf">https://files.eric.ed.gov/fulltext/ED577845.pdf</a>.
+\30\ U.S. Dep't of Educ., Dear Colleague Letter, Preventing Racial
+  Discrimination in Special Education (2016), <a href="https://www.ed.gov/media/document/guidance-prevention-of-racial-discrimination-special-education-112242.pdf">https://www.ed.gov/media/document/guidance-prevention-of-racial-discrimination-special-education-112242.pdf</a>.
+\31\ U.S. Dep't of Educ., Fact Sheet, Supporting Intersex Students (Oct.
+  2021), <a href="https://www.ed.gov/media/document/supporting-intersex-students-resource-students-families-and-educators-112758.pdf">https://www.ed.gov/media/document/supporting-intersex-students-resource-students-families-and-educators-112758.pdf</a>.
+\32\ Enforcement of Title IX of the Education Amendments of 1972 With
+  Respect to Discrimination Based on Sexual Orientation and Gender
+  Identity in Light of Bostock v. Clayton County, 86 FR 32637-40 (June
+  22, 2021), <a href="https://www.ed.gov/media/document/notice-of-interpretation-enforcement-of-title-ix-respect-discrimination-based-sexual-orientation-and-gender-identity-light-of-bostock-v-clayton-county">https://www.ed.gov/media/document/notice-of-interpretation-enforcement-of-title-ix-respect-discrimination-based-sexual-orientation-and-gender-identity-light-of-bostock-v-clayton-county</a>.
+\33\ Carroll Indep. Sch. Dist. v. United States Dep't of Educ., No. 4:24-
+  CV-00461-O, 2025 WL 1782572 (N.D. Tex. Feb. 19, 2025).
+\34\ See Alabama v. U.S. Sec'y of Educ., No. 24-12444, 2024 WL 3981994
+  (11th Cir. Aug. 22, 2024); Oklahoma v. Cardona, 743 F. Supp. 3d 1314
+  (W.D. Okla. 2024); Louisiana v. U.S. Dep't of Educ., 737 F. Supp. 3d
+  377 (W.D. La. June 13, 2024); Tennessee v. Cardona, 737 F. Supp. 3d
+  510 (E.D. Ky. June 17, 2024); Kansas v. U.S. Dep't of Educ., 739 F.
+  Supp. 3d 902 (D. Kan. July 2, 2024); Texas v. United States, No. 2:24-
+  CV-86-Z, 2024 WL 3405342 (N.D. Tex. July 11, 2024); Carroll Indep.
+  Sch. Dist. v. U.S. Dep't of Educ., 741 F. Supp. 3d 515 (N.D. Tex. July
+  11, 2024); and Arkansas v. U.S. Dep't. of Educ., No. 4:24 CV 636 RWS,
+  742 F.Supp.3d 919 (E.D. Mo. July 24, 2024).
+\35\ U.S. Dep't of Educ., A Back-to-School Message for America's
+  Transgender Students (May 22, 2020), <a href="https://www.ed.gov/media/document/ocr-blog-back-school-message-americas-transgender-students-may-22-2020-archive-112275.pdf">https://www.ed.gov/media/document/ocr-blog-back-school-message-americas-transgender-students-may-22-2020-archive-112275.pdf</a>.
+\36\ U.S. Dep't of Educ. Report, Education in a Pandemic: The Disparate
+  Impacts of COVID-19 on America's Students (June 9, 2021), <a href="https://www.ed.gov/media/document/education-pandemic-disparate-impacts-of-covid-19-americas-students-rescinded-112228.pdf">https://www.ed.gov/media/document/education-pandemic-disparate-impacts-of-covid-19-americas-students-rescinded-112228.pdf</a>.
+\37\ U.S. Dep't of Educ., Supporting Transgender Youth in School (June
+  2021), <a href="https://www.ed.gov/media/document/factsheet-supporting-transgender-youth-school-june-2021-112270.pdf">https://www.ed.gov/media/document/factsheet-supporting-transgender-youth-school-june-2021-112270.pdf</a>.
+\38\ U.S. Dep't of Educ., Off. for C.R., Next Steps in OCR's
+  Comprehensive Review of Title IX Actions: A New Q&A and the Public
+  Hearing Transcript (May 22, 2020), <a href="https://www.ed.gov/media/document/next-steps-ocrs-comprehensive-review-of-title-ix-actions-new-qa-and-public-hearing-transcript-112271.pdf">https://www.ed.gov/media/document/next-steps-ocrs-comprehensive-review-of-title-ix-actions-new-qa-and-public-hearing-transcript-112271.pdf</a>.
+\39\ U.S. Dep't of Educ., Off. for C.R., web page, Marking the One-Year
+  Anniversary of Bostock, with Pride (June 16, 2021), <a href="https://www.ed.gov/media/document/marking-one-year-anniversary-of-bostock-pride-june-16-2021rescinded-114124.pdf">https://www.ed.gov/media/document/marking-one-year-anniversary-of-bostock-pride-june-16-2021rescinded-114124.pdf</a>.
+\40\ See, supra, nn. 10 and 11.
+\41\ U.S. Dep't of Educ., Fact Sheet, Diversity & Inclusion Activities
+  Under Title VI (Jan. 2023), <a href="https://www.ed.gov/media/document/fact-sheet-diversity-inclusion-activities-under-title-vi-2023-rescinded-112234.pdf">https://www.ed.gov/media/document/fact-sheet-diversity-inclusion-activities-under-title-vi-2023-rescinded-112234.pdf</a>.
+\42\ U.S. Dep't of Educ., Race and School Programming (Aug. 2023),
+  <a href="https://www.ed.gov/media/document/dear-colleague-letter-race-and-school-programming-august-2023rescinded-113982.pdf">https://www.ed.gov/media/document/dear-colleague-letter-race-and-school-programming-august-2023rescinded-113982.pdf</a>.
+\43\ U.S. Dep't of Educ., Ensuring Meaningful Participation in Advanced
+  Coursework and Specialized Programs for Students who are English
+  Learners (June 2023), <a href="https://www.ed.gov/media/document/fact-sheet-ensuring-meaningful-participation-advanced-coursework-and-specialized-programs-students-who-are-english-learners-june-2023rescinded-33821.pdf">https://www.ed.gov/media/document/fact-sheet-ensuring-meaningful-participation-advanced-coursework-and-specialized-programs-students-who-are-english-learners-june-2023rescinded-33821.pdf</a>.
+\44\ U.S. Dep't of Educ., Resource Collection, Supporting Educational
+  Environments Free from Discrimination (July 2023) <a href="https://www.ed.gov/media/document/resource-collection-elementary-and-secondary-schools-supporting-educational-environments-free-discrimination-112257.pdf">https://www.ed.gov/media/document/resource-collection-elementary-and-secondary-schools-supporting-educational-environments-free-discrimination-112257.pdf</a>.
+\45\ U.S. Dep't of Educ., Resource for Drafting Nondiscrimination
+  Policies, Notices of Nondiscrimination, and Grievance Procedures
+  (2024), <a href="https://www.ed.gov/media/document/2024-title-ix-regulations-resource-drafting-nondiscrimination-policies-notices-of-nondiscrimination-and-grievance-procedures-rescinded-113952.pdf">https://www.ed.gov/media/document/2024-title-ix-regulations-resource-drafting-nondiscrimination-policies-notices-of-nondiscrimination-and-grievance-procedures-rescinded-113952.pdf</a> and
+  U.S. Dep't of Educ., Video, RESCINDED: Drafting Policies, Notices, &
+  Grievance Procedures under 2024 Title IX Regulations (Aug. 5, 2024),
+  <a href="https://www.youtube.com/watch?v=LRjtdk6M6Pw">https://www.youtube.com/watch?v=LRjtdk6M6Pw</a>.
+\46\ See, supra, nn. 10 and 11.
+\47\ U.S. Dep't of Educ., 2024 Title IX Regulations: Pointers for
+  Implementation (Jul. 2024), <a href="https://www.ed.gov/media/document/2024-title-ix-regulations-pointers-implementation-rescinded-113953.pdf">https://www.ed.gov/media/document/2024-title-ix-regulations-pointers-implementation-rescinded-113953.pdf</a>.
+\48\ See, supra, nn. 10 and 11.
+\49\ U.S. Dep't of Educ., Small Entity Compliance Guide,
+  Nondiscrimination on the Basis of Sex in Education Programs or
+  Activities Receiving Federal Financial Assistance (2024), <a href="https://www.ed.gov/media/document/2024-nondiscrimination-basis-of-sex-education-programs-or-activities-receiving-federal-financial-assistance-small-entity-compliance-guide-rescinded-113954.pdf">https://www.ed.gov/media/document/2024-nondiscrimination-basis-of-sex-education-programs-or-activities-receiving-federal-financial-assistance-small-entity-compliance-guide-rescinded-113954.pdf</a>.
+\50\ See, supra, nn. 10 and 11.
+\51\ U.S. Dep't of Educ., Nondiscrimination Based on Pregnancy or
+  Related Conditions & Parental, Family, or Marital Status (Sept. 2024),
+  <a href="https://www.ed.gov/media/document/nondiscrimination-based-pregnancy-or-related-conditions-parental-family-or-marital-status-2024-rescinded-107658.pdf">https://www.ed.gov/media/document/nondiscrimination-based-pregnancy-or-related-conditions-parental-family-or-marital-status-2024-rescinded-107658.pdf</a>.
+\52\ See, supra, nn. 10 and 11.
+\53\ U.S. Dep't of Educ., Impact on Title IX Coordinator Duties (Sept.
+  2024), <a href="https://www.ed.gov/media/document/2024-title-ix-regulations-impact-title-ix-coordinator-duties-rescinded-113951.pdf">https://www.ed.gov/media/document/2024-title-ix-regulations-impact-title-ix-coordinator-duties-rescinded-113951.pdf</a>.
+\54\ See, supra, nn. 10 and 11.
+\55\ U.S. Dep't of Educ., Ensuring Educational Opportunities for All
+  Students on Equal Terms: 70 Years After Brown v. Board of Education
+  (May 2024), <a href="https://www.ed.gov/media/document/ensuring-educational-opportunities-all-students-equal-terms-70-years-after-brown-v-board-of-education-112276.pdf">https://www.ed.gov/media/document/ensuring-educational-opportunities-all-students-equal-terms-70-years-after-brown-v-board-of-education-112276.pdf</a>.
+\56\ U.S. Dep't of Educ., Avoiding the Discriminatory use of Artificial
+  Intelligence (Nov. 2024), <a href="https://www.ed.gov/media/document/avoiding-discriminatory-use-of-artificial-intelligence-112274.pdf">https://www.ed.gov/media/document/avoiding-discriminatory-use-of-artificial-intelligence-112274.pdf</a>.
+\57\ U.S. Dep't of Educ., Dear Colleague Letter, Invitation to Waive
+  Certain Fiscal Requirements due to COVID-19 for the 2020-2021 School
+  Year (Jul. 2, 2021), <a href="https://www.ed.gov/media/document/letter-state-chiefs-invitation-waive-certain-fiscal-requirements-due-covid-19-july-2021-10464.pdf">https://www.ed.gov/media/document/letter-state-chiefs-invitation-waive-certain-fiscal-requirements-due-covid-19-july-2021-10464.pdf</a>.
+\58\ U.S. Dep't of Educ., Program Memorandum OCTAE 18-1 (Jan. 19, 2018),
+  <a href="https://www.ed.gov/media/document/memo-two-year-modification-requirements-wioa-unified-and-combined-state-plans-january-19-2018-36964.pdf">https://www.ed.gov/media/document/memo-two-year-modification-requirements-wioa-unified-and-combined-state-plans-january-19-2018-36964.pdf</a>.
+\59\ U.S. Dep't of Educ., Letter, Program Memorandum OCTAE 18-2 (Feb.
+  23, 2018), <a href="https://www.ed.gov/media/document/memo-establishing-expected-levels-of-performance-and-negotiated-levels-of-performance-program-years-2018-19-and-2019-20-36965.pdf">https://www.ed.gov/media/document/memo-establishing-expected-levels-of-performance-and-negotiated-levels-of-performance-program-years-2018-19-and-2019-20-36965.pdf</a>.
+\60\ U.S. Dep't. of Educ., Program Memorandum OCTAE 20-1, (Feb. 3,
+  2020), available at <a href="https://www.ed.gov/media/document/memo-technical-assistance-regarding-submission-deadline-unified-and-combined-state-plans-under-wioa-program-years-2020-2023-and-other-related-requirements-2020.pdf">https://www.ed.gov/media/document/memo-technical-assistance-regarding-submission-deadline-unified-and-combined-state-plans-under-wioa-program-years-2020-2023-and-other-related-requirements-2020.pdf</a>.
+\61\ U.S. Dep't of Educ., Letter, Program Memorandum OCTAE 20-3 (Mar.
+  27, 2020), <a href="https://www.ed.gov/media/document/faqs-part-1-adult-education-and-family-literacy-act-and-covid-19-2020-36971.pdf">https://www.ed.gov/media/document/faqs-part-1-adult-education-and-family-literacy-act-and-covid-19-2020-36971.pdf</a>.
+\62\ U.S. Dep't of Educ., Letter, Program Memorandum OCTAE 20-4 (Apr.
+  17, 2020), <a href="https://www.ed.gov/media/document/faqs-adult-education-and-family-literacy-act-and-covid-19-2020-36951.pdf">https://www.ed.gov/media/document/faqs-adult-education-and-family-literacy-act-and-covid-19-2020-36951.pdf</a>.
+\63\ U.S. Dep't of Educ., Letter, Program Memorandum OCTAE 20-5 (May 29,
+  2020), <a href="https://www.ed.gov/media/document/faqs-part-three-adult-education-and-family-literacy-act-and-covid-19-2020-36952.pdf">https://www.ed.gov/media/document/faqs-part-three-adult-education-and-family-literacy-act-and-covid-19-2020-36952.pdf</a>.
+\64\ U.S. Dep't of Educ., Program Memorandum OCTAE 22-1 (Oct. 26, 2021),
+  <a href="https://www.ed.gov/media/document/wioa-core-program-performance-accountability-assessment-program-years-2020-and-2021-36953.pdf">https://www.ed.gov/media/document/wioa-core-program-performance-accountability-assessment-program-years-2020-and-2021-36953.pdf</a>.
+\65\ U.S. Dep't of Educ., Program Memorandum OCTAE 22-2 (Dec. 14, 2021),
+  <a href="https://www.ed.gov/media/document/modification-requirements-wioa-state-plans-program-years-2022-and-2023-36954.pdf">https://www.ed.gov/media/document/modification-requirements-wioa-state-plans-program-years-2022-and-2023-36954.pdf</a>.
+\66\ U.S. Dep't of Educ., Letter, Program Memorandum OCTAE 23-1 (Feb.
+  28, 2023), <a href="https://www.ed.gov/media/document/octae-program-memo-registered-apprenticeship-programs-and-cte-february-2023-rescinded-112284.pdf">https://www.ed.gov/media/document/octae-program-memo-registered-apprenticeship-programs-and-cte-february-2023-rescinded-112284.pdf</a>.
+\67\ U.S. Dep't of Educ., Program Memorandum OCTAE 23-3 (Aug. 11, 2023),
+  <a href="https://www.ed.gov/media/document/faqs-wioa-core-program-performance-accountability-assessment-program-year-2022-36972.pdf">https://www.ed.gov/media/document/faqs-wioa-core-program-performance-accountability-assessment-program-year-2022-36972.pdf</a>.
+
+[[Page 79700]]
+
+ 
+\68\ U.S. Dep't of Educ., Program Memorandum (Feb. 1, 2023), <a href="https://www.ed.gov/media/document/octae-program-memo-submission-of-perkins-v-state-plan-revisions-and-budgets-fy23-rescinded-112286.pdf">https://www.ed.gov/media/document/octae-program-memo-submission-of-perkins-v-state-plan-revisions-and-budgets-fy23-rescinded-112286.pdf</a>.
+\69\ U.S. Dep't of Educ., Assessment and Accountability for Recently
+  Arrived and Former Limited English Proficient (LEP) Students (May
+  2007), <a href="https://www.ed.gov/media/document/non-regulatory-guidance-assessment-and-accountability-recently-arrived-and-former-limited-english-proficient-lep-students-2007-7539.doc.pdf">https://www.ed.gov/media/document/non-regulatory-guidance-assessment-and-accountability-recently-arrived-and-former-limited-english-proficient-lep-students-2007-7539.doc.pdf</a>.
+\70\ U.S. Dep't of Educ., Family Educational Rights and Privacy Act
+  (FERPA) and H1N1 (Oct. 2009), <a href="https://www.ed.gov/media/document/family-educational-rights-and-privacy-act-ferpa-and-h1n1-october-2009-7517.pdf">https://www.ed.gov/media/document/family-educational-rights-and-privacy-act-ferpa-and-h1n1-october-2009-7517.pdf</a>.
+\71\ U.S. Dep't of Educ., FAQ, Supplemental Educational Services Non-
+  Regulatory Guidance (Jan. 14, 2009), <a href="https://www.ed.gov/media/document/non-regulatory-guidance-supplemental-educational-services-2009-7571.doc.pdf">https://www.ed.gov/media/document/non-regulatory-guidance-supplemental-educational-services-2009-7571.doc.pdf</a>.
+\72\ U.S. Dep't of Educ., Guidance on Flexibility and Waivers for SEAs,
+  LEAs, Postsecondary Institutions, and Other Grantee and Program
+  Participants in Responding to Pandemic Influenza (H1N1 Virus) (Sept.
+  29, 2009), <a href="https://www.ed.gov/media/document/guidance-flexibility-and-waivers-seas-leas-postsecondary-institutions-and-other-grantee-and-program-participants-responding-pandemic-influenza-h1n1-virus.pdf">https://www.ed.gov/media/document/guidance-flexibility-and-waivers-seas-leas-postsecondary-institutions-and-other-grantee-and-program-participants-responding-pandemic-influenza-h1n1-virus.pdf</a>.
+\73\ U.S. Dep't of Educ., Dear Colleague Letter, Guidance and Federal
+  Resources on Appropriate and Effective Oversight of Public Charter
+  Schools (Sept. 28, 2015), <a href="https://www.ed.gov/media/document/dear-colleague-letter-guidance-and-federal-resources-appropriate-and-effective-oversight-of-public-charter-schools-september-28-2015-7518.pdf">https://www.ed.gov/media/document/dear-colleague-letter-guidance-and-federal-resources-appropriate-and-effective-oversight-of-public-charter-schools-september-28-2015-7518.pdf</a>.
+\74\ U.S. Dep't of Educ., FAQ, Frequently Asked Questions for the EAG
+  2015 Competition (2015), <a href="https://www.ed.gov/media/document/frequently-asked-questions-enhanced-assessment-grants-2015-7513.doc.pdf">https://www.ed.gov/media/document/frequently-asked-questions-enhanced-assessment-grants-2015-7513.doc.pdf</a>.
+\75\ U.S. Dep't of Educ., Dear Colleague Letter, Letter to Louisiana on
+  assessment requirements under Title I of NCLB (Dec. 21, 2015), <a href="https://www.ed.gov/media/document/letter-louisiana-assessment-requirements-under-title-i-of-nclb-december-21-2015-7536.pdf">https://www.ed.gov/media/document/letter-louisiana-assessment-requirements-under-title-i-of-nclb-december-21-2015-7536.pdf</a>.
+\76\ U.S. Dep't of Educ., Examples of Policies and Emerging Practices
+  for Supporting Transgender Students (May 2016), <a href="https://www.ed.gov/media/document/examples-of-policies-and-emerging-practices-supporting-transgender-students-rescinded-112227.pdf">https://www.ed.gov/media/document/examples-of-policies-and-emerging-practices-supporting-transgender-students-rescinded-112227.pdf</a>.
+\77\ U.S. Dep't of Educ., English Learner Toolkit for State and Local
+  Education Agencies (SEAs and LEAs) (Oct 2017), <a href="https://www.ed.gov/media/document/english-learner-toolkit-state-and-local-education-agencies-seas-and-leas-rescinded-112268.pdf">https://www.ed.gov/media/document/english-learner-toolkit-state-and-local-education-agencies-seas-and-leas-rescinded-112268.pdf</a>.
+\78\ U.S. Dep't of Educ., Webinar, Charter Schools Program ESSA
+  Transition Flexibilities (Nov. 17, 2017), <a href="https://www.ed.gov/media/document/webinar-slides-dear-colleague-letter-essa-flexibilities-csp-grantees-november-2017-7280.pdf">https://www.ed.gov/media/document/webinar-slides-dear-colleague-letter-essa-flexibilities-csp-grantees-november-2017-7280.pdf</a>.
+\79\ U.S. Dep't of Educ., Dear Colleague Letter, ESSA Flexibilities to
+  CSP Grantees (Nov. 15, 2017), <a href="https://www.ed.gov/media/document/dear-colleague-letter-essa-flexibilities-csp-grantees-november-2017-7264.pdf">https://www.ed.gov/media/document/dear-colleague-letter-essa-flexibilities-csp-grantees-november-2017-7264.pdf</a>.
+\80\ U.S. Dep't of Educ., FAQ, Charter Schools Program New Flexibilities
+  under the Every Student Succeeds Act (Dec. 2017), <a href="https://www.ed.gov/media/document/frequently-asked-questions-csp-essa-flexibilities-december-2017-7265.pdf">https://www.ed.gov/media/document/frequently-asked-questions-csp-essa-flexibilities-december-2017-7265.pdf</a>.
+\81\ U.S. Dep't of Educ., FAQ, Teacher and School Leader Incentive
+  Program: FAQ For the Fiscal Year 2017 (Feb. 2017), <a href="https://www.ed.gov/media/document/frequently-asked-questions-teacher-and-school-leader-incentive-program-fy-2017-7292.pdf">https://www.ed.gov/media/document/frequently-asked-questions-teacher-and-school-leader-incentive-program-fy-2017-7292.pdf</a>.
+\82\ U.S. Dep't of Educ., FAQ, 2017 Professional Development for Arts
+  Educators (2017), <a href="https://www.ed.gov/media/document/frequently-asked-questions-professional-development-arts-educators-2017-7291.docx">https://www.ed.gov/media/document/frequently-asked-questions-professional-development-arts-educators-2017-7291.docx</a>.
+\83\ U.S. Dep't of Educ., Dear Colleague Letter, ESEA State Plan
+  Amendments, (Nov. 14, 2018), <a href="https://www.ed.gov/media/document/dear-colleague-letter-esea-state-plan-amendments-november-14-2018-7477.pdf">https://www.ed.gov/media/document/dear-colleague-letter-esea-state-plan-amendments-november-14-2018-7477.pdf</a>.
+\84\ U.S. Dep't of Educ., Memorandum, Updates Regarding Accountability
+  Systems and ESEA Consolidated State Plans (Sept. 28, 2023), <a href="https://www.ed.gov/media/document/memo-state-directors-state-plans-and-accountability-fall-2023pdf-15498.pdf">https://www.ed.gov/media/document/memo-state-directors-state-plans-and-accountability-fall-2023pdf-15498.pdf</a>.
+\85\ U.S. Dep't of Educ., Education for Homeless Children and Youths
+  (EHCY) Program (Oct. 2018), <a href="https://www.ed.gov/media/document/education-homeless-children-and-youths-program-profile-2018-7487.pdf">https://www.ed.gov/media/document/education-homeless-children-and-youths-program-profile-2018-7487.pdf</a>.
+\86\ U.S. Dep't of Educ., FAQ, 2018 Hurricane Education Recovery
+  Assistance for Homeless Children and Youth Program (May 2018), <a href="https://www.ed.gov/media/document/frequently-asked-questions-hurricane-education-recovery-assistance-homeless-children-and-youth-2018-7529.docx.pdf">https://www.ed.gov/media/document/frequently-asked-questions-hurricane-education-recovery-assistance-homeless-children-and-youth-2018-7529.docx.pdf</a>.
+\87\ U.S. Dep't of Educ., FAQ, Immediate Aid to Restart School
+  Operations (Oct. 19, 2019), <a href="https://www.ed.gov/media/document/frequently-asked-questions-immediate-aid-restart-school-operations-2019-7456.docx">https://www.ed.gov/media/document/frequently-asked-questions-immediate-aid-restart-school-operations-2019-7456.docx</a>.
+\88\ U.S. Dep't of Educ., Report, Arts in Education (AIE): Assistance
+  for Arts Education Development and Dissemination (AAEDD) (Mar. 2019),
+  <a href="https://www.ed.gov/media/document/aaedd-grantee-report-guidance-7247.docx.pdf">https://www.ed.gov/media/document/aaedd-grantee-report-guidance-7247.docx.pdf</a>.
+\89\ U.S. Dep't of Educ., FAQ, Immediate Aid to Restart School
+  Operations (Restart) Program (Dec. 19, 2019), <a href="https://www.ed.gov/media/document/frequently-asked-questions-immediate-aid-restart-school-operations-2019-7456.docx">https://www.ed.gov/media/document/frequently-asked-questions-immediate-aid-restart-school-operations-2019-7456.docx</a>.
+\90\ U.S. Dep't of Educ., FAQ, Teacher Quality Partnership (TQP)
+  Competition (2019), <a href="https://www.ed.gov/media/document/frequently-asked-questions-teacher-quality-partnership-tqp-competition-2019-7459.docx.pdf">https://www.ed.gov/media/document/frequently-asked-questions-teacher-quality-partnership-tqp-competition-2019-7459.docx.pdf</a>.
+\91\ U.S. Dep't of Educ., FAQ, Temporary Emergency Impact Aid for
+  Displaced Students (Emergency Impact Aid) Program (Dec. 2019), <a href="https://www.ed.gov/media/document/frequently-asked-questions-emergency-impact-aid-program-december-2019-7294.pdf">https://www.ed.gov/media/document/frequently-asked-questions-emergency-impact-aid-program-december-2019-7294.pdf</a>.
+\92\ U.S. Dep't. of Educ., FAQ, Professional Development for Arts
+  Educators (PDAE) (Mar. 2019), <a href="https://www.ed.gov/media/document/grantee-report-guidance-professional-development-arts-educators-2020-7326.docx">https://www.ed.gov/media/document/grantee-report-guidance-professional-development-arts-educators-2020-7326.docx</a>.
+\93\ U.S. Dep't of Educ., OIE Title VI Flexibilities (May 13, 2020),
+  <a href="https://www.ed.gov/media/document/oie-title-vi-flexibilities-may-13-2020-7324.pdf">https://www.ed.gov/media/document/oie-title-vi-flexibilities-may-13-2020-7324.pdf</a>.
+\94\ U.S. Dep't of Educ., Fact Sheet, Fact Sheet for Repurposing Federal
+  Equipment and Supplies to Combat COVID-19 (Apr. 29, 2020), <a href="https://www.ed.gov/media/document/fact-sheet-repurposing-federal-equipment-and-supplies-combat-covid-19-april-2020-7473.pdf">https://www.ed.gov/media/document/fact-sheet-repurposing-federal-equipment-and-supplies-combat-covid-19-april-2020-7473.pdf</a>.
+\95\ U.S. Dep't of Educ., Fact Sheet, Addressing the Risk of COVID-19
+  While Serving Migratory Children (May 11, 2020), <a href="https://www.ed.gov/media/document/fact-sheet-addressing-risk-of-covid-19-while-serving-migratory-children-may-2020-7262.pdf">https://www.ed.gov/media/document/fact-sheet-addressing-risk-of-covid-19-while-serving-migratory-children-may-2020-7262.pdf</a>.
+\96\ U.S. Dep't of Educ., Fact Sheet, Impact of COVID-19 on Assessments
+  and Accountability under the Elementary and Secondary Education Act
+  (Mar. 12, 2020), <a href="https://www.ed.gov/media/document/fact-sheet-impact-of-covid-19-assessments-and-accountability-under-elementary-and-secondary-education-act-march-2020-7263.pdf">https://www.ed.gov/media/document/fact-sheet-impact-of-covid-19-assessments-and-accountability-under-elementary-and-secondary-education-act-march-2020-7263.pdf</a>.
+\97\ U.S. Dep't of Educ., FAQ, Frequently Asked Questions about the
+  Governor's Emergency Education Relief Fund (GEER Fund) (2020), <a href="https://www.ed.gov/media/document/frequently-asked-questions-geer-fund-may-1-2020-7286.pdf">https://www.ed.gov/media/document/frequently-asked-questions-geer-fund-may-1-2020-7286.pdf</a>.
+\98\ U.S. Dep't of Educ., Donation or Loan of Personal Protective
+  Equipment and Other Medical Supplies and Equipment Purchased with
+  Federal Funds (2020), <a href="https://www.ed.gov/media/document/guidance-donation-or-loan-of-ppe-and-other-medical-supplies-and-equipment-purchased-federal-funds-april-14-2020-7238.pdf">https://www.ed.gov/media/document/guidance-donation-or-loan-of-ppe-and-other-medical-supplies-and-equipment-purchased-federal-funds-april-14-2020-7238.pdf</a>.
+\99\ U.S. Dep't of Educ., FAQ, FY 2020 Teacher Quality Partnership (TQP)
+  Competition (2020), <a href="https://www.ed.gov/media/document/frequently-asked-questions-teacher-quality-partnership-tqp-competition-fy-2020-7288.docx.pdf">https://www.ed.gov/media/document/frequently-asked-questions-teacher-quality-partnership-tqp-competition-fy-2020-7288.docx.pdf</a>.
+\100\ U.S. Dep't of Educ., Going Beyond Finances in Resource Allocation
+  Decisions (March 2, 2020), <a href="https://www.ed.gov/media/document/going-beyond-finances-resource-allocation-decisions-archive-112239.pdf">https://www.ed.gov/media/document/going-beyond-finances-resource-allocation-decisions-archive-112239.pdf</a>.
+\101\ U.S. Dep't of Educ., Dear Colleague Letter, Invitation to Waive
+  Certain Fiscal Requirements Due to Covid-19 (July 2, 2021), <a href="https://www.ed.gov/media/document/letter-state-chiefs-invitation-waive-certain-fiscal-requirements-due-covid-19-july-2021-10464.pdf">https://www.ed.gov/media/document/letter-state-chiefs-invitation-waive-certain-fiscal-requirements-due-covid-19-july-2021-10464.pdf</a>.
+\102\ U.S. Dep't of Educ., Dear Colleague Letter, Waiver of ESEA
+  Assessment and Accountability Requirements During COVID-19 National
+  Emergency (March 20, 2020), <a href="https://www.ed.gov/media/document/letter-chief-state-school-officers-waiver-of-esea-assessment-and-accountability-requirements-during-covid-19-national-emergency-march-20-2020-7467.pdf">https://www.ed.gov/media/document/letter-chief-state-school-officers-waiver-of-esea-assessment-and-accountability-requirements-during-covid-19-national-emergency-march-20-2020-7467.pdf</a>.
+\103\ U.S. Dep't of Educ., Optional State Template Waiver Certain Fiscal
+  Requirements 2020-2021 (2020), <a href="https://www.ed.gov/media/document/optional-state-template-21st-century-community-learning-center-waiver-2020-2021-7743.pdf">https://www.ed.gov/media/document/optional-state-template-21st-century-community-learning-center-waiver-2020-2021-7743.pdf</a>.
+\104\ U.S. Dep't of Educ., Dear Colleague Letter, Extending the Date to
+  Submit State Plan Addendum (Jan. 26, 2021), <a href="https://www.ed.gov/media/document/dear-colleague-letter-extending-date-submit-state-plan-addendum-january-26-2021-9737.pdf">https://www.ed.gov/media/document/dear-colleague-letter-extending-date-submit-state-plan-addendum-january-26-2021-9737.pdf</a>.
+\105\ U.S. Dep't of Educ., Dear Colleague Letter, Accountability School
+  Improvement and Assessment School Year 2020-2021 (Feb. 22, 2021),
+  <a href="https://www.ed.gov/media/document/dear-colleague-letter-accountability-school-improvement-and-assessments-school-year-2020-2021-9785.pdf">https://www.ed.gov/media/document/dear-colleague-letter-accountability-school-improvement-and-assessments-school-year-2020-2021-9785.pdf</a>.
+\106\ U.S. Dep't of Educ., Dear Colleague Letter, Community Violence
+  Interventions under Title IV Parts A and B (Oct. 25, 2021), <a href="https://www.ed.gov/media/document/dear-colleague-letter-community-violence-interventions-cvi-under-title-iv-parts-and-b-october-25-2021-11039.pdf">https://www.ed.gov/media/document/dear-colleague-letter-community-violence-interventions-cvi-under-title-iv-parts-and-b-october-25-2021-11039.pdf</a>.
+
+[[Page 79701]]
+
+ 
+\107\ U.S. Dep't of Educ., Fact Sheet, Providing Services to English
+  Learners During the COVID-19 Outbreak Addendum (Jan. 18, 2021), <a href="https://www.ed.gov/media/document/addendum-fact-sheet-providing-services-english-learners-during-covid-19-outbreak-january-18-2021-9659.pdf">https://www.ed.gov/media/document/addendum-fact-sheet-providing-services-english-learners-during-covid-19-outbreak-january-18-2021-9659.pdf</a>.
+\108\ U.S. Dep't of Educ., Frequently Asked Questions, Impact of COVID-
+  19 on Accountability Systems Required under the Elementary and
+  Secondary Education Act of 1965 (ESEA) (Jan. 19, 2021), <a href="https://www.ed.gov/media/document/frequently-asked-questions-impact-of-covid-19-accountability-systems-required-under-esea-january-19-2021-9736.pdf">https://www.ed.gov/media/document/frequently-asked-questions-impact-of-covid-19-accountability-systems-required-under-esea-january-19-2021-9736.pdf</a>.
+\109\ U.S. Dep't of Educ., Frequently Asked Questions, Using American
+  Rescue Plan Funding to Support Full-Service Community Schools &
+  Related Strategies (July 2021), <a href="https://www.ed.gov/media/document/frequently-asked-questions-using-american-rescue-plan-funding-support-full-service-community-schools-july-13-2021-10466.pdf">https://www.ed.gov/media/document/frequently-asked-questions-using-american-rescue-plan-funding-support-full-service-community-schools-july-13-2021-10466.pdf</a>.
+\110\ U.S. Dep't of Educ., Guidance, How to use this Guidance:
+  Strategies for Using American Rescue Plan Funding to Address the
+  Impact of Lost Instructional Time (2021), <a href="https://www.ed.gov/media/document/how-use-guidance-strategies-using-arp-funds-address-impact-of-lost-instructional-time-112277.pdf">https://www.ed.gov/media/document/how-use-guidance-strategies-using-arp-funds-address-impact-of-lost-instructional-time-112277.pdf</a>.
+\111\ U.S. Dep't of Educ., Summary Response, Summary Response to
+  Comments on Frequently Asked Questions: Impact of COVID-19 on
+  Accountability Systems Required under the Elementary and Secondary
+  Education Act of 1965 (ESEA) (Jan. 19, 2021), <a href="https://www.ed.gov/media/document/summary-of-public-comments-state-plan-accountability-2020-2021-faqpdf-9740.pdf">https://www.ed.gov/media/document/summary-of-public-comments-state-plan-accountability-2020-2021-faqpdf-9740.pdf</a>.
+\112\ U.S. Dep't of Educ., Report, Strategies for Using American Rescue
+  Plan Funding to Address the Impact of Lost Instructional Time (August
+  2021), <a href="https://www.ed.gov/media/document/lost-instructional-timepdf-43914.pdf">https://www.ed.gov/media/document/lost-instructional-timepdf-43914.pdf</a>.
+\113\ U.S. Dep't of Educ., 2021-2022 Addendum Template for the
+  Consolidated State Plan due to COVID-19 under the Elementary and
+  Secondary Education Act of 1965 (Dec. 2021), <a href="https://www.ed.gov/media/document/template-addendum-esea-consolidated-state-plan-due-covid-19-national-emergency-110369.pdf">https://www.ed.gov/media/document/template-addendum-esea-consolidated-state-plan-due-covid-19-national-emergency-110369.pdf</a>.
+\114\ U.S. Dep't of Educ., Dear Colleague Letter, Federal K-12 Resources
+  Support Resettled Afghan Students (Jan. 14, 2022), <a href="https://www.ed.gov/media/document/dear-colleague-letter-federal-k-12-resources-support-resettled-afghan-students-2022-11791.pdf">https://www.ed.gov/media/document/dear-colleague-letter-federal-k-12-resources-support-resettled-afghan-students-2022-11791.pdf</a>.
+\115\ U.S. Dep't of Educ., Fact Sheet, Successfully Implementing State-
+  Administered Programs in the Elementary and Secondary Education Act of
+  1965 Without Complete National School Lunch Program Data from School
+  Years 2020-2021 and 2021-2022 (Jan. 12, 2022), <a href="https://www.ed.gov/media/document/fact-sheet-successfully-implementing-state-administered-programs-esea-without-complete-national-school-lunch-program-data-2020-2022-11779.pdf">https://www.ed.gov/media/document/fact-sheet-successfully-implementing-state-administered-programs-esea-without-complete-national-school-lunch-program-data-2020-2022-11779.pdf</a>.
+\116\ U.S. Dep't of Educ., Frequently Asked Questions (February 2022),
+  <a href="https://www.ed.gov/media/document/frequently-asked-questions-impact-of-covid-19-2021-2022-accountability-systems-required-under-esea-february-15-2022-11869.pdf">https://www.ed.gov/media/document/frequently-asked-questions-impact-of-covid-19-2021-2022-accountability-systems-required-under-esea-february-15-2022-11869.pdf</a>.
+\117\ U.S. Dep't of Educ., Memorandum, Regarding Consolidated State Plan
+  Amendments 2022-2023 School Year (Dec. 14, 2022), <a href="https://www.ed.gov/media/document/memo-state-regarding-consolidated-state-plan-amendments-2022-2023-school-year-13791.pdf">https://www.ed.gov/media/document/memo-state-regarding-consolidated-state-plan-amendments-2022-2023-school-year-13791.pdf</a>.
+\118\ U.S. Dep't of Educ., Dear Colleague Letter, Kindergarten Sturdy
+  Bridge Learning Community (Sep. 7, 2023), <a href="https://www.ed.gov/media/document/dear-colleague-letter-kindergarten-sturdy-bridge-learning-community-september-7-2023-15144.pdf">https://www.ed.gov/media/document/dear-colleague-letter-kindergarten-sturdy-bridge-learning-community-september-7-2023-15144.pdf</a>.
+\119\ U.S. Dep't of Educ., Dear Colleague Letter, Average Daily
+  Attendance Data Collection 2019-2021 (2022), <a href="https://www.ed.gov/media/document/letter-state-chiefs-average-daily-attendance-data-collection-2019-2021-10244.pdf">https://www.ed.gov/media/document/letter-state-chiefs-average-daily-attendance-data-collection-2019-2021-10244.pdf</a>.
+\120\ U.S. Dep't of Educ., Frequently Asked Questions, Elementary and
+  Secondary School Emergency Relief Fund Frequently Asked Questions
+  about the Elementary and Secondary School Emergency Relief Fund (ESSER
+  Fund) (2020), <a href="https://www.ed.gov/media/document/frequently-asked-questions-esser-fund-7281.pdf">https://www.ed.gov/media/document/frequently-asked-questions-esser-fund-7281.pdf</a>.
+\121\ U.S. Dep't of Educ., Frequently Asked Questions, Supporting
+  Effective Educator Development (SEED) Program Fiscal Year (FY) 2017
+  Competition Frequently Asked Questions (2017), <a href="https://www.ed.gov/media/document/frequently-asked-questions-faqs-supporting-effective-educator-development-seed-program-2017-7241.pdf">https://www.ed.gov/media/document/frequently-asked-questions-faqs-supporting-effective-educator-development-seed-program-2017-7241.pdf</a>.
+\122\ U.S. Dep't of Educ., Frequently Asked Questions, Indian Education
+  Formula Grants Local Education Agencies FAQ Part I (December 15,
+  2017), <a href="https://www.ed.gov/media/document/indian-education-formula-grants-local-education-agencies-faq-part-i-2017-2018-110302.pdf">https://www.ed.gov/media/document/indian-education-formula-grants-local-education-agencies-faq-part-i-2017-2018-110302.pdf</a>.
+\123\ U.S. Dep't of Educ., Frequently Asked Questions: Eligibility and
+  General Application Questions (2017), <a href="https://www.ed.gov/media/document/native-american-language-program-faq-2017-110298.pdf">https://www.ed.gov/media/document/native-american-language-program-faq-2017-110298.pdf</a>.
+\124\ U.S. Dep't of Educ., Guidance on School Improvement Grants Under
+  Section 1003(g) of the Elementary and Secondary Education Act of 1965
+  (March 2015), <a href="https://www.ed.gov/media/document/guidance-implementing-requirements-school-improvement-grants-2014-7564.doc.pdf">https://www.ed.gov/media/document/guidance-implementing-requirements-school-improvement-grants-2014-7564.doc.pdf</a>.
+\125\ U.S. Dep't of Educ., Guidance, School Improvement and Related
+  Provisions: Title I, Part A of the Elementary and Secondary Education
+  Act of 1965 (Jan. 2025), <a href="https://www.ed.gov/media/document/school-improvement-guidance-109152.pdf">https://www.ed.gov/media/document/school-improvement-guidance-109152.pdf</a>.
+\126\ U.S. Dep't of Educ., Optional State Template Waiver Certain Fiscal
+  Requirements due to Covid-19 2020-2021 (2020), <a href="https://www.ed.gov/media/document/optional-state-template-waiver-certain-fiscal-requirements-due-covid-19-2020-2021-7573.pdf">https://www.ed.gov/media/document/optional-state-template-waiver-certain-fiscal-requirements-due-covid-19-2020-2021-7573.pdf</a>.
+\127\ U.S. Dep't of Educ., Optional State Template Waiver Certain Fiscal
+  Requirements 2020-2021 (Mar. 2021), <a href="https://www.ed.gov/media/document/optional-state-template-waiver-certain-fiscal-requirements-2020-2021-9892.pdf">https://www.ed.gov/media/document/optional-state-template-waiver-certain-fiscal-requirements-2020-2021-9892.pdf</a>.
+\128\ U.S. Dep't of Educ., Memorandum, Information Regarding the
+  Requirements to Request a Waiver for the 2021-2022 School Year (SY)
+  from the One Percent Cap on the Percentage of Students with the Most
+  Significant Cognitive Disabilities Who May Be Assessed with an
+  Alternate Assessment Aligned with Alternate Academic Achievement
+  Standards (AA-AAAS) (Oct. 29, 2021), <a href="https://www.ed.gov/media/document/memo-states-requirements-request-waiver-of-10-cap-alternate-assessments-2021-2022-11087.pdf">https://www.ed.gov/media/document/memo-states-requirements-request-waiver-of-10-cap-alternate-assessments-2021-2022-11087.pdf</a>.
+\129\ U.S. Dep't of Educ., Program Memorandum, One Percent Cap Waiver
+  Requirement 2025-26 (Sept. 25, 2025), <a href="https://www.ed.gov/media/document/memo-one-percent-cap-waiver-requirement-2025-26pdf-112326.pdf">https://www.ed.gov/media/document/memo-one-percent-cap-waiver-requirement-2025-26pdf-112326.pdf</a>.
+\130\ U.S. Dep't of Educ., Memorandum, Information Regarding the
+  Requirements to Request a Waiver or Waiver Extension for the 2022-2023
+  School Year (SY) from the One Percent Cap on the Percentage of
+  Students with the Most Significant Cognitive Disabilities Who May Be
+  Assessed with an Alternate Assessment Aligned with Alternate Academic
+  Achievement Standards (AA-AAAS) (Sep. 20, 2022), <a href="https://www.ed.gov/media/document/memo-states-regarding-waivers-of-alternate-assessment-cap-2022-2023-13046.pdf">https://www.ed.gov/media/document/memo-states-regarding-waivers-of-alternate-assessment-cap-2022-2023-13046.pdf</a>.
+\131\ U.S. Dep't of Educ. Program Memorandum, One Percent Cap Waiver
+  Requirement 2025-26 (Sept. 25, 2025), <a href="https://www.ed.gov/media/document/memo-one-percent-cap-waiver-requirement-2025-26pdf-112326.pdf">https://www.ed.gov/media/document/memo-one-percent-cap-waiver-requirement-2025-26pdf-112326.pdf</a>.
+\132\ U.S. Dep't of Educ., Requirements to Request a Waiver/Waiver
+  Extension for the 2023-24 School Year from the 1.0 Percent Cap on the
+  Percentage of Students with the Most Significant Cognitive
+  Disabilities Who May Be Assessed with an Alternate Assessment Aligned
+  with Alternate Academic Achievement Standards (AAAAAS) (Sep. 20,
+  2023), <a href="https://www.ed.gov/sites/ed/files/2023/09/OnePercentWaiverRequirements20232492023.pdf">https://www.ed.gov/sites/ed/files/2023/09/OnePercentWaiverRequirements20232492023.pdf</a>.
+\133\ U.S. Dep't of Educ., Program Memorandum, One Percent Cap Waiver
+  Requirement 2025-26 (Sept. 25, 2025), <a href="https://www.ed.gov/media/document/memo-one-percent-cap-waiver-requirement-2025-26pdf-112326.pdf">https://www.ed.gov/media/document/memo-one-percent-cap-waiver-requirement-2025-26pdf-112326.pdf</a>.
+\134\ U.S. Dep't of Educ., Guidance, Providing Equitable Services to
+  students and Teachers in Non-Public Schools Under the CARES Act
+  Programs (April 30, 2020), <a href="https://www.ed.gov/media/document/providing-services-students-and-teachers-non-public-schools-under-cares-act-programs-april-30-2020-7285.pdf">https://www.ed.gov/media/document/providing-services-students-and-teachers-non-public-schools-under-cares-act-programs-april-30-2020-7285.pdf</a>.
+\135\ U.S. Dep't of Educ., Dear Colleague Letter, Using Federal Funds
+  AmeriCorps Program (April 1, 2022), <a href="https://www.ed.gov/media/document/dear-colleague-letter-using-federal-funds-americorps-program-april-1-2022-12399.pdf">https://www.ed.gov/media/document/dear-colleague-letter-using-federal-funds-americorps-program-april-1-2022-12399.pdf</a>.
+\136\ U.S. Dep't of Educ., web page, Fact Sheet: The U.S. Department of
+  Education Partnerships Across States, School Districts, and Colleges
+  of Education to Meet Secretary Cardona's Call to Action to Address the
+  Teacher Shortage (January 14, 2025), <a href="https://www.ed.gov/media/document/web-fact-sheet-us-department-of-education-announces-partnerships-across-states-school-districts-and-colleges-of-education-meet-secretary-cardonas-call-action">https://www.ed.gov/media/document/web-fact-sheet-us-department-of-education-announces-partnerships-across-states-school-districts-and-colleges-of-education-meet-secretary-cardonas-call-action</a>.
+\137\ U.S. Dep't of Educ., Discussion Guide, Discussion Guide: Equity as
+  an Essential Component for Better Attendance (May 2023), <a href="https://www.ed.gov/media/document/discussion-guide-equity-essential-component-better-attendance-112226.pdf">https://www.ed.gov/media/document/discussion-guide-equity-essential-component-better-attendance-112226.pdf</a>.
+\138\ U.S. Dep't of Educ., web page, U.S. Department of Education Good
+  Jobs Principles Statement (January 14, 2025), <a href="https://www.ed.gov/media/document/statement-good-jobs-principles-112261.pdf">https://www.ed.gov/media/document/statement-good-jobs-principles-112261.pdf</a>.
+\139\ U.S. Dep't of Educ., Fact Sheet, Families and School Staff:
+  Limitations on DHS Immigration Enforcement Actions at Sensitive
+  Locations, <a href="https://www.ed.gov/media/document/fact-sheet-families-and-school-staff-limitations-dhs-immigration-enforcement-actions-sensitive-locations-rescinded-41799.pdf">https://www.ed.gov/media/document/fact-sheet-families-and-school-staff-limitations-dhs-immigration-enforcement-actions-sensitive-locations-rescinded-41799.pdf</a>.
+
+[[Page 79702]]
+
+ 
+\140\ U.S. Dep't of Educ., Dear Colleague Letter, GEN-21-03 Expansion of
+  Collections Pause to Defaulted FFEL Program Loans Managed by Guaranty
+  Agencies (May 12, 2021), <a href="https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2021-05-12/expansion-collections-pause-defaulted-ffel-program-loans-managed-guaranty-agencies-updated-may-24-2021">https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2021-05-12/expansion-collections-pause-defaulted-ffel-program-loans-managed-guaranty-agencies-updated-may-24-2021</a> 2021.
+\141\ U.S. Dep't of Educ., Press Release, U.S. Department of Education
+  to Begin Federal Student Loan Collections, Other Actions to Help
+  Borrowers Get Back into Repayment (April 21, 2025), <a href="https://www.ed.gov/about/news/press-release/us-department-of-education-begin-federal-student-loan-collections-other-actions-help-borrowers-get-back-repayment">https://www.ed.gov/about/news/press-release/us-department-of-education-begin-federal-student-loan-collections-other-actions-help-borrowers-get-back-repayment</a> repayment.
+
+    Archived guidance documents for the Office of the Under Secretary 
+can be found at <a href="https://fsapartners.ed.gov/knowledge-center/library/resource-type/Dear%20Colleague%20Letters?moderation_state=maintained_for_historical_purposes">https://fsapartners.ed.gov/knowledge-center/library/resource-type/Dear%20Colleague%20Letters?moderation_state=maintained_for_historical_purposes</a>. The remaining documents in this table can be found on the 
+Department website at <a href="https://www.ed.gov/laws-and-policy/archive-of-rescinded-guidance">https://www.ed.gov/laws-and-policy/archive-of-rescinded-guidance</a>. The Department will issue additional announcements 
+and update the website as more rescissions are completed.
+    Accessible Format: On request to the program contact person listed 
+under FOR FURTHER INFORMATION CONTACT, individuals with disabilities 
+can obtain this document in an accessible format.
+
+Linda E. McMahon,
+Secretary of Education.
+[FR Doc. 2026-24677 Filed 12-3-26; 8:45 am]
+BILLING CODE 4000-01-P
+
+
+</pre><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
