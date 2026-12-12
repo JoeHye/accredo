@@ -1,0 +1,112 @@
+{
+ "identifier": "34",
+ "label": "Title 34\u2014Education",
+ "label_level": "Title 34",
+ "label_description": "Education",
+ "reserved": false,
+ "type": "title",
+ "size": 9402917,
+ "children": [
+  {
+   "identifier": "B",
+   "label": "Subtitle B\u2014Regulations of the Offices of the Department of Education",
+   "label_level": "Subtitle B",
+   "label_description": "Regulations of the Offices of the Department of Education",
+   "reserved": false,
+   "type": "subtitle",
+   "size": 8182967,
+   "descendant_range": "100 \u2013 699",
+   "children": [
+    {
+     "identifier": "I",
+     "label": " Chapter I\u2014Office for Civil Rights, Department of Education",
+     "label_level": " Chapter I",
+     "label_description": "Office for Civil Rights, Department of Education",
+     "reserved": false,
+     "type": "chapter",
+     "size": 473679,
+     "descendant_range": "100 \u2013 199",
+     "children": [
+      {
+       "identifier": "100",
+       "label": "Part 100\u2014Nondiscrimination Under Programs Receiving Federal Assistance Through the Department of Education Effectuation of Title VI of the Civil Rights Act of 1964",
+       "label_level": "Part 100",
+       "label_description": "Nondiscrimination Under Programs Receiving Federal Assistance Through the Department of Education Effectuation of Title VI of the Civil Rights Act of 1964",
+       "reserved": false,
+       "type": "part",
+       "volumes": [
+        "1"
+       ],
+       "size": 60456,
+       "descendant_range": "100.1 \u2013 100.13"
+      },
+      {
+       "identifier": "106",
+       "label": "Part 106\u2014Nondiscrimination on the Basis of Sex in Education Programs or Activities Receiving Federal Financial Assistance",
+       "label_level": "Part 106",
+       "label_description": "Nondiscrimination on the Basis of Sex in Education Programs or Activities Receiving Federal Financial Assistance",
+       "reserved": false,
+       "type": "part",
+       "volumes": [
+        "1"
+       ],
+       "size": 119857,
+       "descendant_range": "106.1 \u2013 106.82"
+      }
+     ]
+    },
+    {
+     "identifier": "VI",
+     "label": " Chapter VI\u2014Office of Postsecondary Education, Department of Education",
+     "label_level": " Chapter VI",
+     "label_description": "Office of Postsecondary Education, Department of Education",
+     "reserved": false,
+     "type": "chapter",
+     "size": 4397716,
+     "descendant_range": "600 \u2013 699",
+     "children": [
+      {
+       "identifier": "600",
+       "label": "Part 600\u2014Institutional Eligibility Under the Higher Education Act of 1965, as Amended",
+       "label_level": "Part 600",
+       "label_description": "Institutional Eligibility Under the Higher Education Act of 1965, as Amended",
+       "reserved": false,
+       "type": "part",
+       "volumes": [
+        "3"
+       ],
+       "size": 177143,
+       "descendant_range": "600.1 \u2013 600.58"
+      },
+      {
+       "identifier": "602",
+       "label": "Part 602\u2014The Secretary's Recognition of Accrediting Agencies",
+       "label_level": "Part 602",
+       "label_description": "The Secretary's Recognition of Accrediting Agencies",
+       "reserved": false,
+       "type": "part",
+       "volumes": [
+        "3"
+       ],
+       "size": 128842,
+       "descendant_range": "602.1 \u2013 602.50"
+      },
+      {
+       "identifier": "668",
+       "label": "Part 668\u2014Student Assistance General Provisions",
+       "label_level": "Part 668",
+       "label_description": "Student Assistance General Provisions",
+       "reserved": false,
+       "type": "part",
+       "volumes": [
+        "3"
+       ],
+       "size": 1107048,
+       "descendant_range": "668.1 \u2013 668.606"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -202,3 +202,113 @@ class InviteToken(db.Model):
     __table_args__ = (
         db.UniqueConstraint("token_hash", name="uq_invite_tokens_token_hash"),
     )
+
+
+# ---------- 91 FR 79690 registry, Title 34 CFR index, citation scan audit (migration 0005) ----------
+
+class RescindedGuidanceRegistry(db.Model):
+    """One version of the rescinded-guidance registry: one Federal Register rescission notice."""
+    __tablename__ = "rescinded_guidance_registries"
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    notice_document_number = db.Column(db.String(32), nullable=False)
+    citation = db.Column(db.String(64), nullable=False)
+    title = db.Column(db.String(500), nullable=False)
+    publication_date = db.Column(db.Date, nullable=False)
+    notice_url = db.Column(db.String(500), nullable=False)
+    stated_count = db.Column(db.Integer, nullable=False)
+    source_sha256 = db.Column(db.String(64), nullable=False)
+    status_label = db.Column(db.String(64), nullable=False)
+    active = db.Column(db.Boolean, nullable=False, default=True)
+    loaded_at = db.Column(db.DateTime(timezone=True), nullable=False, default=_utcnow)
+
+    __table_args__ = (
+        db.UniqueConstraint("notice_document_number", name="uq_rescinded_registries_notice"),
+    )
+
+
+class RescindedGuidanceEntry(db.Model):
+    __tablename__ = "rescinded_guidance_entries"
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    registry_id = db.Column(db.Integer, db.ForeignKey("rescinded_guidance_registries.id", ondelete="CASCADE"),
+                            nullable=False)
+    guidance_id = db.Column(db.String(64), nullable=False)
+    notice_table = db.Column(db.Integer, nullable=False)
+    notice_row = db.Column(db.Integer, nullable=False)
+    office = db.Column(db.String(16), nullable=False)
+    office_name = db.Column(db.String(255), nullable=False)
+    title = db.Column(db.Text, nullable=False)
+    identifiers = db.Column(JSONType, nullable=False)
+    rescission = db.Column(db.Text, nullable=False)
+    previously_rescinded_by = db.Column(db.Text, nullable=True)
+    superseded_by = db.Column(JSONType, nullable=False)
+    reason = db.Column(db.Text, nullable=False)
+    source_urls = db.Column(JSONType, nullable=False)
+
+    __table_args__ = (
+        db.UniqueConstraint("registry_id", "guidance_id", name="uq_rescinded_entries_registry_guidance"),
+    )
+
+
+class CfrSection(db.Model):
+    """One codified section (or appendix) of Title 34 CFR as of one eCFR snapshot date."""
+    __tablename__ = "cfr_sections"
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    citation = db.Column(db.String(64), nullable=False)          # "34 CFR § 602.22"
+    title_number = db.Column(db.Integer, nullable=False)
+    subtitle = db.Column(db.String(16), nullable=True)
+    chapter = db.Column(db.String(16), nullable=True)
+    subchapter = db.Column(db.String(16), nullable=True)         # Title 34 has none today
+    part = db.Column(db.String(16), nullable=False)
+    subpart = db.Column(db.String(16), nullable=True)
+    section = db.Column(db.String(32), nullable=False)          # "602.22" or "Appendix A"
+    heading = db.Column(db.Text, nullable=False)
+    hierarchy = db.Column(JSONType, nullable=False)             # [{"level", "identifier", "label"}, ...]
+    markdown = db.Column(db.Text, nullable=False)
+    effective_date = db.Column(db.Date, nullable=True)          # latest substantive eCFR version <= snapshot
+    ecfr_snapshot_date = db.Column(db.Date, nullable=False)
+    pending_amendments = db.Column(JSONType, nullable=False)    # eCFR "Link to an amendment ..." notes
+    content_sha256 = db.Column(db.String(64), nullable=False)
+    ingested_at = db.Column(db.DateTime(timezone=True), nullable=False, default=_utcnow)
+
+    __table_args__ = (
+        db.UniqueConstraint("citation", "ecfr_snapshot_date", name="uq_cfr_sections_citation_snapshot"),
+    )
+
+
+class CfrChunk(db.Model):
+    """A piece of one section (never crossing it), with its embedding."""
+    __tablename__ = "cfr_chunks"
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    section_id = db.Column(db.Integer, db.ForeignKey("cfr_sections.id", ondelete="CASCADE"), nullable=False)
+    chunk_index = db.Column(db.Integer, nullable=False)
+    text = db.Column(db.Text, nullable=False)
+    embedding = db.Column(JSONType, nullable=True)
+    embedding_model = db.Column(db.String(100), nullable=True)
+
+    __table_args__ = (
+        db.UniqueConstraint("section_id", "chunk_index", name="uq_cfr_chunks_section_index"),
+    )
+
+
+class CitationScanLog(db.Model):
+    """Audit row for one scan (no narrative text is stored). Tenant-isolated by RLS on PostgreSQL."""
+    __tablename__ = "citation_scan_logs"
+
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    tenant_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    application_id = db.Column(db.Integer, db.ForeignKey("applications.id", ondelete="SET NULL"), nullable=True)
+    criterion_id = db.Column(db.String(100), nullable=True)
+    source = db.Column(db.String(16), nullable=False)            # "text" | "exhibit"
+    evidence_document_id = db.Column(db.Integer, nullable=True)
+    registry_notice = db.Column(db.String(32), nullable=False)
+    characters_scanned = db.Column(db.Integer, nullable=False)
+    pii_masked = db.Column(db.Integer, nullable=False)
+    flagged_count = db.Column(db.Integer, nullable=False)
+    flagged_guidance_ids = db.Column(JSONType, nullable=False)
+    surviving_cfr_refs = db.Column(JSONType, nullable=False)
+    semantic_status = db.Column(db.String(32), nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=_utcnow)

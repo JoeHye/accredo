@@ -2,7 +2,7 @@
 
 Two sources of truth, both loaded once at import:
 
-* rescinded_guidance.json: the 118 Department of Education guidance documents listed in
+* app/data/rescinded_guidance_91fr79690.json: the 118 Department of Education guidance documents listed in
   "Notice of the Rescission of Guidance Documents", FR Doc. 2026-24677, 91 FR 79690
   (Dec. 4, 2026), built by scripts/build_rescinded_guidance.py from the Federal Register text.
   Each is RESCINDED / NON-BINDING: the Department no longer relies on it as its
@@ -23,7 +23,7 @@ from dataclasses import asdict, dataclass, field
 from typing import List, Optional
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_DATA = os.path.join(_HERE, "rescinded_guidance.json")
+_DATA = os.path.join(os.path.dirname(_HERE), "data", "rescinded_guidance_91fr79690.json")
 
 with open(_DATA, encoding="utf-8") as _f:
     REGISTRY = json.load(_f)
@@ -128,7 +128,14 @@ def _title_key(title):
     title = re.sub(r"\(\d+ FR [\d-]+\)", "", title)
     title = re.sub(r"^\s*(\d{4}\s+)?", "", title)                # leading year label added by the notice
     title = re.sub(r"^(GEN-\d{2}-\d{2}|Program Memo \d{2}-\d{1,2}:?)\s*", "", title)
+    # Document-type labels the notice adds ("2013 Pamphlet: ... Guide"); institutions cite the name itself.
+    title = re.sub(_TYPE_LABEL, "", title, flags=re.I)
+    title = re.sub(r"\s+(Guide|Resource)\s*$", "", title, flags=re.I)
     return _norm(title)
+
+
+_TYPE_LABEL = (r"^\s*(Pamphlet|Publication|Dear Colleague Letter|Fact Sheet|Guide|Resource|Federal Register Notice|"
+               r"Questions and Answers|Q&A|Letter|Memo|Notice)\s*:\s*")
 
 
 _MIN_TITLE_KEY = 24  # shorter titles ("Good Jobs principles") are too generic to match on their own
@@ -145,17 +152,127 @@ _FR_CITE = re.compile(r"\b(\d{2,3})\s*(?:FR|Fed\.?\s*Reg\.?)\s*(\d{3,6})\b", re.
 _CFR_CITE = re.compile(
     r"\b34\s*C\.?\s*F\.?\s*R\.?\s*(?:§{1,2}|sec(?:tion)?\.?|part)?\s*(602)\.(20|22)(?!\d|\.\d)", re.I)
 
-_BY_ID = {}
-_BY_FR = {}
-_BY_TITLE = []
-for _e in ENTRIES:
-    for _i in _e["identifiers"]:
-        _BY_ID[_i] = _e
-    for _vol, _page in _FR_IN_TITLE.findall(_e["title"]):
-        _BY_FR[f"{_vol} FR {_page}"] = _e
-    _key = _title_key(_e["title"])
-    if len(_key.strip()) >= _MIN_TITLE_KEY:
-        _BY_TITLE.append((_key, _e))
+# Common informal names for high-risk entries, matched literally like titles (case and punctuation
+# ignored). Each must name exactly one document; generic phrases ("Title IX guidance") are not aliases.
+ALIASES = {
+    "GEN-22-05": ["Dear Colleague Letter 22-05", "DCL 22-05", "voter registration Dear Colleague Letter"],
+    "OCTAE-PM-24-3": ["OCTAE Memo 24-3"],     # not "PM 24-3": that also reads as a time and date
+    "OCTAE-PM-24-6": ["OCTAE Memo 24-6"],
+    "FR-2026-24677-039": ["OCR AI discrimination guide", "Avoiding the Discriminatory Use of AI"],
+    "OCR-00046": ["2008 race in admissions Dear Colleague Letter"],
+    "FR-2026-24677-060": ["English Learner Toolkit", "EL Toolkit"],
+}
+
+# High-risk entries for career colleges and OCR/OCTAE-facing policies, indexed explicitly so a finding says
+# why it matters. Every ID must exist in the registry (tests check). The notice lists no HEA Title IV
+# student-aid pandemic waivers: its pandemic entries are OCTAE/OESE fiscal and program flexibilities and
+# the 2009 H1N1 guidance (which covers postsecondary institutions), indexed here as pandemic waivers.
+HIGH_RISK = {
+    "GEN-22-05": "career_college_title_iv",
+    "FR-2026-24677-055": "pandemic_waiver", "FR-2026-24677-053": "pandemic_waiver",
+    "FR-2026-24677-040": "pandemic_waiver", "FR-2026-24677-083": "pandemic_waiver",
+    "FR-2026-24677-107": "pandemic_waiver", "OCTAE-PM-20-3": "pandemic_waiver",
+    "OCTAE-PM-20-4": "pandemic_waiver", "OCTAE-PM-20-5": "pandemic_waiver",
+    "OCTAE-PM-24-3": "octae_program_memo", "OCTAE-PM-24-6": "octae_program_memo",
+    "FR-2026-24677-033": "title_ix_2024_enjoined", "FR-2026-24677-034": "title_ix_2024_enjoined",
+    "FR-2026-24677-035": "title_ix_2024_enjoined", "FR-2026-24677-036": "title_ix_2024_enjoined",
+    "FR-2026-24677-037": "title_ix_2024_enjoined",
+    "FR-2026-24677-013": "race_conscious_aid_admissions", "OCR-00026": "race_conscious_aid_admissions",
+    "OCR-00046": "race_conscious_aid_admissions", "OCR-00047": "race_conscious_aid_admissions",
+    "FR-2026-24677-030": "race_conscious_aid_admissions",
+    "FR-2026-24677-060": "english_learner", "FR-2026-24677-031": "english_learner",
+    "FR-2026-24677-089": "english_learner",
+    "FR-2026-24677-039": "ai_discrimination",
+}
+
+
+class Matcher:
+    """Literal matcher over one list of registry entries (the JSON file or a database registry version)."""
+
+    def __init__(self, entries, aliases=None):
+        self.entries = list(entries)
+        self.by_id, self.by_fr, self.by_title = {}, {}, []
+        known = {e["id"] for e in self.entries}
+        for e in self.entries:
+            for i in e["identifiers"]:
+                self.by_id[i] = e
+            for vol, page in _FR_IN_TITLE.findall(e["title"]):
+                self.by_fr[f"{vol} FR {page}"] = e
+            key = _title_key(e["title"])
+            if len(key.strip()) >= _MIN_TITLE_KEY:
+                self.by_title.append((key, e, "title"))
+        for gid, names in (ALIASES if aliases is None else aliases).items():
+            if gid not in known:
+                raise ValueError(f"alias for unknown registry entry {gid}")
+            entry = next(e for e in self.entries if e["id"] == gid)
+            for name in names:
+                self.by_title.append((_norm(name), entry, "alias"))
+
+    def find(self, text):
+        """[(entry, start, end, match_type, matched_text)] with exact spans where the text has one."""
+        if not isinstance(text, str):
+            raise TypeError("text must be a string")
+        found, taken = [], []
+
+        def add(entry, start, end, how):
+            if any(start < e and s < end for s, e in taken):
+                return
+            taken.append((start, end))
+            found.append((entry, start, end, how, text[start:end]))
+
+        for pattern, canon in _ID_PATTERNS:
+            for m in pattern.finditer(text):
+                entry = self.by_id.get(canon(m))
+                if entry:
+                    add(entry, m.start(), m.end(), "identifier")
+        for m in _FR_CITE.finditer(text):
+            entry = self.by_fr.get(f"{m.group(1)} FR {m.group(2)}")
+            if entry:
+                add(entry, m.start(), m.end(), "federal_register_citation")
+        norm_text, index = _norm_with_index(text)
+        for key, entry, how in self.by_title:
+            pos = norm_text.find(key)
+            while pos != -1:
+                start, end = index[pos + 1], index[pos + len(key) - 2] + 1
+                add(entry, start, end, how)
+                pos = norm_text.find(key, pos + 1)
+        found.sort(key=lambda f: f[1])
+        return found
+
+
+def _norm_with_index(text):
+    """_norm(text) plus, for each normalized character, the index of the original character it came from."""
+    out, index = [" "], [0]
+    prev_space = True
+    i = 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch in "\u2018\u2019\u201c\u201d`'":
+            i += 1
+            continue
+        if ch == "-" and i + 1 < n and text[i + 1].isspace():
+            # rejoin "word-  word" wrapped hyphens the way _norm does
+            j = i + 1
+            while j < n and text[j].isspace():
+                j += 1
+            if out[-1].isalnum() and j < n and text[j].isalnum():
+                out.append(" "); index.append(i); prev_space = True
+                i = j
+                continue
+        low = ch.lower()
+        if ("0" <= low <= "9") or ("a" <= low <= "z"):
+            out.append(low); index.append(i); prev_space = False
+        elif not prev_space:
+            out.append(" "); index.append(i); prev_space = True
+        i += 1
+    if not prev_space:
+        out.append(" "); index.append(n)
+    return "".join(out), index
+
+
+_DEFAULT = Matcher(ENTRIES)
+_BY_ID, _BY_FR = _DEFAULT.by_id, _DEFAULT.by_fr
 
 
 @dataclass
@@ -203,38 +320,16 @@ def _finding(entry, match_text, start, end, match_type):
         source_urls=list(entry["source_urls"]))
 
 
-def _overlaps(span, taken):
-    return any(span[0] < e and s < span[1] for s, e in taken)
-
-
-def check_citations(text):
+def check_citations(text, matcher=None):
     """Return {"rescinded": [...], "anchors": [...]} for one piece of text (dicts, JSON-ready)."""
     if not isinstance(text, str):
         raise TypeError("text must be a string")
-    rescinded, taken, seen = [], [], set()
-
-    def add(entry, start, end, how):
-        if _overlaps((start, end), taken):
-            return
-        taken.append((start, end))
-        if (entry["id"], how, text[start:end]) in seen:
-            return
-        seen.add((entry["id"], how, text[start:end]))
-        rescinded.append(_finding(entry, text[start:end], start, end, how))
-
-    for pattern, canon in _ID_PATTERNS:
-        for m in pattern.finditer(text):
-            entry = _BY_ID.get(canon(m))
-            if entry:
-                add(entry, m.start(), m.end(), "identifier")
-    for m in _FR_CITE.finditer(text):
-        entry = _BY_FR.get(f"{m.group(1)} FR {m.group(2)}")
-        if entry:
-            add(entry, m.start(), m.end(), "federal_register_citation")
-    norm_text = _norm(text)
-    for key, entry in _BY_TITLE:
-        if key in norm_text and not any(f.guidance_id == entry["id"] for f in rescinded):
-            rescinded.append(_finding(entry, entry["title"], -1, -1, "title"))
+    rescinded, seen = [], set()
+    for entry, start, end, how, matched in (matcher or _DEFAULT).find(text):
+        if (entry["id"], how, matched) in seen:
+            continue
+        seen.add((entry["id"], how, matched))
+        rescinded.append(_finding(entry, matched, start, end, how))
 
     anchors = []
     for m in _CFR_CITE.finditer(text):
@@ -243,5 +338,4 @@ def check_citations(text):
                                       end=m.end(), status=anchor["status"], summary=anchor["summary"],
                                       pending_change=anchor["pending_change"], source=anchor["source"],
                                       verified=anchor["verified"]))
-    rescinded.sort(key=lambda f: (f.start < 0, f.start))
     return {"rescinded": [asdict(f) for f in rescinded], "anchors": [asdict(a) for a in anchors]}

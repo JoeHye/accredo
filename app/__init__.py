@@ -69,6 +69,9 @@ def create_app(skip_schema_check=False):
             try:
                 db.create_all()
                 logger.info("Database tables initialized successfully (SQLite create_all).")
+                # PostgreSQL gets the 91 FR 79690 registry from migration 0005; SQLite from the same file.
+                from app.services.registry import seed_if_empty
+                seed_if_empty()
             except Exception as e:
                 logger.error(f"Failed to initialize database tables: {str(e)}", exc_info=True)
                 raise
@@ -89,10 +92,12 @@ def create_app(skip_schema_check=False):
     from app.auth_routes import auth_bp
     from app.compliance_routes import compliance_bp
     from app.citation_routes import citation_bp
+    from app.citation_scan_routes import scan_bp
 
     app.register_blueprint(wizard_bp)
     app.register_blueprint(compliance_bp)
     app.register_blueprint(citation_bp)
+    app.register_blueprint(scan_bp)
     app.register_blueprint(exhibit_bp)
     app.register_blueprint(auth_bp)
     @app.errorhandler(413)

@@ -1,4 +1,4 @@
-"""Build app/guidance/rescinded_guidance.json from the Federal Register text of
+"""Build app/data/rescinded_guidance_91fr79690.json from the Federal Register text of
 "Notice of the Rescission of Guidance Documents", Department of Education,
 FR Doc. 2026-24677, 91 FR 79690 (Dec. 4, 2026).
 
@@ -21,7 +21,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(REPO, "app", "guidance", "sources", "fr-2026-24677.txt")
-OUTPUT = os.path.join(REPO, "app", "guidance", "rescinded_guidance.json")
+OUTPUT = os.path.join(REPO, "app", "data", "rescinded_guidance_91fr79690.json")
 
 NOTICE = {
     "document_number": "2026-24677",
@@ -173,9 +173,9 @@ def main():
         with open(OUTPUT, encoding="utf-8") as f:
             current = f.read()
         if current != text:
-            print("rescinded_guidance.json is stale; run scripts/build_rescinded_guidance.py", file=sys.stderr)
+            print("rescinded_guidance_91fr79690.json is stale; run scripts/build_rescinded_guidance.py", file=sys.stderr)
             return 1
-        print(f"rescinded_guidance.json is current ({len(data['entries'])} entries)")
+        print(f"rescinded_guidance_91fr79690.json is current ({len(data['entries'])} entries)")
         return 0
     with open(OUTPUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
