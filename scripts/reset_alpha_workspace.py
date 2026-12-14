@@ -27,7 +27,6 @@ rows are seen. Exit codes: 0 done (or dry run), 1 aborted (nothing deleted from 
 import argparse
 import logging
 import os
-import re
 import sys
 
 project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -59,12 +58,9 @@ KEPT_TABLES = (
     "rescinded_guidance_entries",
     "compliance_events",
 )
-TRANSIENT_STORAGE_CODES = {"storage_unavailable"}
-_EXHIBIT_PATH = re.compile(r"^applications/(\d+)/exhibits/[^/]+$")
-
-
-class ResetAborted(Exception):
-    pass
+# Path checks and file deletion are shared with DELETE /api/applications/<id>.
+from app.services.application_cleanup import (  # noqa: E402
+    CleanupAborted as ResetAborted, check_paths, delete_files)
 
 
 def table_counts(session, tables):
@@ -114,52 +110,6 @@ def print_report(snap, out=print):
     out("== Row counts: kept tables ==")
     for t, n in snap["kept_counts"].items():
         out(f"  {t}: {n}")
-
-
-def local_upload_dir():
-    """The development upload folder, resolved the way exhibit_routes.upload_file_storage does."""
-    import app.exhibit_routes as ex
-    return os.path.abspath(os.environ.get("EXHIBIT_UPLOAD_DIR") or os.path.join(
-        os.path.abspath(os.path.dirname(ex.__file__)), "..", "instance", "exhibits"))
-
-
-def check_paths(exhibits, app_ids):
-    """Every stored path must be an exhibit of an application being removed: a gs:// object under
-    applications/<its application id>/exhibits/, or a file directly in the local upload folder."""
-    bad = []
-    upload_dir = None
-    for d in exhibits:
-        path = d["gcs_path"] or ""
-        if path.startswith("gs://"):
-            m = _EXHIBIT_PATH.match(path[len("gs://"):].partition("/")[2])
-            ok = bool(m) and int(m.group(1)) == d["application_id"] and d["application_id"] in app_ids
-        else:
-            upload_dir = upload_dir or local_upload_dir()
-            ok = bool(path) and os.path.dirname(os.path.abspath(path)) == upload_dir
-        if not ok:
-            bad.append(f"evidence {d['id']}: {path}")
-    if bad:
-        raise ResetAborted("exhibit paths outside their application's exhibit storage: " + "; ".join(bad))
-
-
-def delete_files(exhibits, delete_fn, delays_fn, sleep_fn, out=print):
-    """Delete each stored file; transient errors are retried, anything else stops the run."""
-    from app.exhibit_routes import StorageError
-    for d in exhibits:
-        waits = list(delays_fn())
-        while True:
-            try:
-                delete_fn(d["gcs_path"])
-                out(f"  deleted file for evidence {d['id']}: {d['gcs_path']}")
-                break
-            except StorageError as e:
-                if e.code in TRANSIENT_STORAGE_CODES and waits:
-                    wait = waits.pop(0)
-                    out(f"  transient storage error [{e.code}] on evidence {d['id']}; retrying in {wait:.1f}s")
-                    sleep_fn(wait)
-                    continue
-                raise ResetAborted(f"storage error [{e.code}] deleting evidence {d['id']} "
-                                   f"({d['gcs_path']}); no rows were deleted") from e
 
 
 def delete_rows(session):

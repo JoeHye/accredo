@@ -66,7 +66,7 @@ def env(tmp_path, monkeypatch):
     for name in ("alice", "bob"):
         c = app.test_client()
         assert c.post("/api/auth/login", json={"email": f"{name}@example.edu", "password": PW}).status_code == 200
-        app_id = c.get("/api/applications").get_json()[0]["id"]
+        app_id = next(a["id"] for a in c.get("/api/applications").get_json() if a["is_owner"])
         resp = c.post(f"/api/applications/{app_id}/responses/ex1/exhibit",
                       data={"file": (io.BytesIO(b"%PDF-1.4 test"), "catalog.pdf")},
                       content_type="multipart/form-data")

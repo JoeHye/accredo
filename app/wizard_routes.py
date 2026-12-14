@@ -16,6 +16,7 @@ import httpx
 from google import genai
 from app.guidance import check_citations
 from app.services import draft_context
+from app.services import application_cleanup, retry
 from pydantic import ValidationError
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
@@ -282,6 +283,8 @@ def get_user_applications():
             if app.id not in seen_ids:
                 seen_ids.add(app.id)
                 combined_apps.append(app)
+        # Newest first, id as the tiebreak: the wizard opens apps[0], so the order must be fixed.
+        combined_apps.sort(key=lambda a: (a.created_at or datetime.min, a.id), reverse=True)
 
         result = [{
             "id": app.id,
@@ -301,6 +304,115 @@ def get_user_applications():
     except Exception as e:
         logger.error(f"Error fetching user applications for user {current_user.id}: {str(e)}", exc_info=True)
         return jsonify({"error": "Internal server error"}), 500
+
+
+def _owned_application(application_id):
+    """(application, None) for the portfolio owner, else (None, (json, status)). Members are refused."""
+    app_record = db.session.get(Application, application_id)
+    if not app_record:
+        return None, (jsonify({"error": "application_not_found", "message": "Application not found."}), 404)
+    if not app_record.portfolio or app_record.portfolio.owner_user_id != current_user.id:
+        return None, (jsonify({"error": "forbidden",
+                               "message": "Only the application owner may delete this application."}), 403)
+    return app_record, None
+
+
+def _confirmed_id(value):
+    """The confirm_application_id from the request body as an int, or None (bools and junk refused)."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    return None
+
+
+DELETE_ERROR_MESSAGES = {
+    "exhibit_path_outside_application": "This application has an attachment stored outside its own folder, "
+                                        "so nothing was deleted. Please contact support.",
+    "storage_unavailable": "File storage is temporarily unavailable, so nothing was deleted. "
+                           "Please try again in a minute.",
+    "application_not_found": "Application not found.",
+}
+
+
+@wizard_bp.route("/api/applications/<int:application_id>/delete-preview", methods=["GET"])
+@login_required
+def application_delete_preview(application_id):
+    """What deleting this application would remove (owner only)."""
+    try:
+        app_record, err = _owned_application(application_id)
+        if err:
+            return err
+        responses = Response.query.filter_by(application_id=application_id).all()
+        response_ids = [r.id for r in responses]
+        exhibits = (EvidenceDocument.query.filter(EvidenceDocument.response_id.in_(response_ids)).count()
+                    if response_ids else 0)
+        table_rows = (TableRowData.query.filter(TableRowData.response_id.in_(response_ids)).count()
+                      if response_ids else 0)
+        return jsonify({
+            "application_id": application_id,
+            "status": app_record.status,
+            "created_at": app_record.created_at.isoformat() if app_record.created_at else None,
+            "responses": len(responses),
+            "answered": sum(1 for r in responses if r.narrative_text and r.narrative_text.strip()),
+            "exhibits": exhibits,
+            "table_rows": table_rows,
+            "members": ApplicationMember.query.filter_by(application_id=application_id).count(),
+            "assignments": SubsectionAssignment.query.filter_by(application_id=application_id).count(),
+        }), 200
+    except SQLAlchemyError as e:
+        db.session.rollback()
+        logger.error(f"Database error previewing delete of application {application_id}: {e}", exc_info=True)
+        return jsonify({"error": "database_error", "message": "The application could not be read. Please try again."}), 500
+
+
+@wizard_bp.route("/api/applications/<int:application_id>", methods=["DELETE"])
+@login_required
+def delete_application(application_id):
+    """Delete one application, its answers, exhibits (rows and stored files) and team rows. Owner only.
+
+    The body must repeat the id: {"confirm_application_id": <id>}. The portfolio (institution
+    profile) is kept. Error answers never include storage paths or bucket names.
+    """
+    # exhibit_routes imports this module, so its storage helpers are imported here, not at the top.
+    from app.exhibit_routes import StorageError, _gcs_bucket_name, delete_file_storage
+    data = request.get_json(silent=True) or {}
+    try:
+        _app_record, err = _owned_application(application_id)
+        if err:
+            return err
+        if _confirmed_id(data.get("confirm_application_id")) != application_id:
+            return jsonify({"error": "confirmation_mismatch",
+                            "message": "Type the application ID to confirm the delete."}), 400
+        bucket = _gcs_bucket_name()
+        result = application_cleanup.delete_application(
+            db.session, application_id, delete_fn=delete_file_storage,
+            list_fn=application_cleanup.list_gcs_exhibits, delays_fn=retry.delays, sleep_fn=retry.sleep,
+            bucket=bucket)
+        db.session.commit()
+    except application_cleanup.CleanupAborted as e:
+        db.session.rollback()
+        logger.error(f"Delete of application {application_id} by user {current_user.id} aborted [{e.code}]: {e}")
+        message = DELETE_ERROR_MESSAGES.get(e.code, "The application could not be deleted. Please try again.")
+        return jsonify({"error": e.code, "message": message}), e.status
+    except StorageError as e:
+        db.session.rollback()
+        return jsonify({"error": e.code, "message": e.message}), e.status
+    except SQLAlchemyError as e:
+        db.session.rollback()
+        logger.error(f"Database error deleting application {application_id}: {type(e).__name__}", exc_info=True)
+        return jsonify({"error": "database_error",
+                        "message": "The application could not be deleted. Nothing was removed. Please try again."}), 500
+
+    logger.info(f"Application {application_id} deleted by user {current_user.id}",
+                extra={"event": "application_deleted", "fields": {
+                    "user_id": current_user.id, "application_id": application_id, **{
+                        k: result[k] for k in ("exhibit_files_deleted", "orphan_files_swept",
+                                               "citation_scan_logs_detached")},
+                    "rows_deleted": result["rows_deleted"]}})
+    return jsonify({"deleted_application_id": application_id, **result}), 200
 
 
 def _mark_subsection_not_applicable(application_id, section_code, subsection_code, not_applicable_val=True):
