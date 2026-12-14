@@ -64,6 +64,7 @@
         .citation-warnings { margin-top: 8px; }
         .muted { color: #64748b; font-size: 12px; }
     </style>
+    <link rel="stylesheet" href="/static/wizard.css">
 </head>
 <body>
     <div id="sidebar">
@@ -103,6 +104,7 @@
                 <div id="progress-text" style="font-size: 10px; color: #64748b; margin-top: 2px; text-align: right;">0 / 0 Completed</div>
             </div>
             <div>
+                <button type="button" id="preview-binder-btn" class="btn-secondary" onclick="openBinderPreview()" disabled>Preview Submission Binder</button>
                 <button id="generate-report-btn" onclick="generateReport()" style="padding: 8px 16px; background: #0f172a; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer;">Generate Report</button>
                 <div id="report-status" style="font-size: 11px; margin-top: 4px; text-align: right;"></div>
             </div>
@@ -114,6 +116,8 @@
             <button type="button" class="tool-btn" id="btn-scan-full-ser" onclick="scanFullSer()" disabled>Scan Full SER</button>
             <button type="button" class="tool-btn" id="btn-team-assignments" onclick="openTeamAssignments()" disabled>Team &amp; Assignments</button>
         </div>
+
+        <div id="kpi-strip" aria-label="SER readiness indicators" hidden></div>
 
         <div id="main-content">
             <p>Select a section from the sidebar to begin.</p>

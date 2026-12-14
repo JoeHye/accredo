@@ -3,7 +3,7 @@ import uuid
 import zipfile
 import logging
 from datetime import datetime
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, Response as FlaskResponse, jsonify, request
 from flask_login import login_required
 from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.utils import secure_filename
@@ -464,3 +464,66 @@ def delete_exhibit(application_id, criterion_id, evidence_id):
     if err:
         return err
     return jsonify({"message": "Exhibit deleted successfully", "evidence_id": evidence_id}), 200
+
+
+# ---------- whole-application exhibit list and file preview (SER cockpit, binder preview) ----------
+
+INLINE_TYPES = {"pdf", "png", "jpg", "jpeg"}
+
+
+@exhibit_bp.route("/api/applications/<int:application_id>/exhibits", methods=["GET"])
+@login_required
+def list_application_exhibits(application_id):
+    """Every exhibit of the application with its criterion, in standard order (owner or member)."""
+    app_record, err_resp, err_code = verify_application_ownership(application_id)
+    if err_resp:
+        return err_resp, err_code
+    try:
+        rows = (db.session.query(EvidenceDocument, Criterion)
+                .join(Response, Response.id == EvidenceDocument.response_id)
+                .join(Criterion, Criterion.id == Response.criterion_id)
+                .filter(Response.application_id == application_id)
+                .order_by(Criterion.sort_order, Criterion.id, EvidenceDocument.uploaded_at, EvidenceDocument.id)
+                .all())
+    except SQLAlchemyError as e:
+        logger.error(f"Database error listing exhibits for app {application_id}: {e}", exc_info=True)
+        return error_response(500, "database_error", "Exhibits could not be loaded. Please try again.")
+    return jsonify([{
+        "id": doc.id, "filename": doc.filename, "file_size_bytes": doc.file_size_bytes,
+        "uploaded_at": doc.uploaded_at.isoformat() if doc.uploaded_at else None,
+        "criterion_id": crit.id, "item_number": crit.item_number, "section_code": crit.section_code,
+        "section_name": crit.section_name, "subsection_code": crit.subsection_code,
+        "subsection_name": crit.subsection_name,
+    } for doc, crit in rows]), 200
+
+
+@exhibit_bp.route("/api/applications/<int:application_id>/responses/<criterion_id>/exhibit/<int:evidence_id>/file",
+                  methods=["GET"])
+@login_required
+def preview_exhibit(application_id, criterion_id, evidence_id):
+    """Stream one stored exhibit to a signed-in owner or member. PDF and images open inline; Word files download.
+    The response is sandboxed (CSP) and never sniffed, so an uploaded file cannot run script in the app's origin."""
+    from app.services.exhibit_text import ExhibitTextError, read_bytes
+    _criterion, err = _load_exhibit_criterion(application_id, criterion_id, require_edit=False)
+    if err:
+        return err
+    response_record = _find_response(application_id, criterion_id)
+    doc = (EvidenceDocument.query.filter_by(id=evidence_id, response_id=response_record.id).first()
+           if response_record else None)
+    if not doc:
+        return error_response(404, "exhibit_not_found", "That attachment no longer exists.")
+    try:
+        data = read_bytes(doc.gcs_path)
+    except ExhibitTextError as e:
+        logger.error(f"Exhibit {evidence_id} could not be read for preview ({e.code})")
+        return error_response(e.status, e.code, e.message)
+    ext = doc.filename.rsplit(".", 1)[-1].lower() if "." in doc.filename else ""
+    ctype = ALLOWED_TYPES.get(ext, "application/octet-stream")
+    disposition = "inline" if ext in INLINE_TYPES else "attachment"
+    safe_name = secure_filename(doc.filename) or f"exhibit-{evidence_id}"
+    resp = FlaskResponse(data, mimetype=ctype)
+    resp.headers["Content-Disposition"] = f'{disposition}; filename="{safe_name}"'
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["Content-Security-Policy"] = "sandbox; default-src 'none'; img-src 'self'; object-src 'self'"
+    resp.headers["Cache-Control"] = "private, no-store"
+    return resp

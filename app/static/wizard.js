@@ -51,182 +51,11 @@ async function initializeApplication() {
 
 function renderNoApplicationState() {
     document.getElementById("app-id-display").textContent = "-";
-    document.getElementById("subsections-sidebar").innerHTML = "<h3>Application Sections</h3><p style='padding: 10px; font-size: 13px; color: #64748b;'>No sections available.</p>";
-
-    const panel = document.getElementById("main-content");
-    panel.innerHTML = `
-        <div style="text-align: center; margin-top: 50px;">
-            <h2>No Application Found</h2>
-            <p style="color: #64748b; margin-bottom: 20px;">You do not have any accreditation applications started yet.</p>
-            <div id="start-app-container">
-                <button onclick="showStartChoice()" style="padding: 12px 24px; background: #3b82f6; color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; transition: background 0.2s;">Start New Application</button>
-            </div>
-            <div id="create-app-status" style="margin-top: 15px; font-size: 13px;"></div>
-        </div>
-    `;
-}
-
-function showStartChoice() {
-    const container = document.getElementById("start-app-container");
-    if (!container) return;
-
-    container.innerHTML = `
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; display: inline-block; text-align: left; max-width: 450px;">
-            <p style="font-weight: bold; color: #1e293b; margin-top: 0; font-size: 16px;">How would you like to start?</p>
-            <p style="font-size: 13px; color: #64748b; margin-bottom: 20px; line-height: 1.4;">Answer a few quick questions and we'll pre-fill your cover page and skip sections that don't apply to you — takes about 2 minutes.</p>
-            <div style="display: flex; gap: 10px;">
-                <button onclick="startBlankApplicationPrompt()" style="flex: 1; padding: 10px 16px; background: #e2e8f0; color: #334155; border: none; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer;">Blank Application</button>
-                <button onclick="showGuidedSetupForm()" style="flex: 1; padding: 10px 16px; background: #3b82f6; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer;">Guided Setup</button>
-            </div>
-        </div>
-    `;
-}
-
-async function startBlankApplicationPrompt(selectedPackId = null) {
-    await startNewApplication(selectedPackId, null);
-}
-
-function showGuidedSetupForm(selectedPackId = null) {
-    const container = document.getElementById("start-app-container");
-    if (!container) return;
-
-    container.innerHTML = `
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; display: inline-block; text-align: left; max-width: 480px; width: 100%; box-sizing: border-box;">
-            <p style="font-weight: bold; color: #1e293b; margin-top: 0; font-size: 16px;">Guided Setup</p>
-            
-            <div style="margin-bottom: 12px;">
-                <label style="display: block; font-size: 12px; font-weight: bold; color: #334155; margin-bottom: 4px;">Institution Name</label>
-                <input type="text" id="setup-inst-name" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; box-sizing: border-box;" placeholder="e.g. Acme Technical Institute">
-            </div>
-
-            <div style="margin-bottom: 12px;">
-                <label style="display: block; font-size: 12px; font-weight: bold; color: #334155; margin-bottom: 4px;">Founding Year</label>
-                <input type="number" id="setup-founding-year" style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; box-sizing: border-box;" placeholder="e.g. 2018">
-            </div>
-
-            <div style="margin-bottom: 15px;">
-                <label style="display: block; font-size: 12px; font-weight: bold; color: #334155; margin-bottom: 4px;">Mission Statement (Optional)</label>
-                <textarea id="setup-mission" style="width: 100%; height: 80px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; resize: vertical; box-sizing: border-box;" placeholder="Enter institution mission..."></textarea>
-            </div>
-
-            <div style="margin-bottom: 15px; border-top: 1px solid #e2e8f0; paddingTop: 12px;">
-                <label style="display: block; margin-bottom: 6px; cursor: pointer; color: #334155; font-size: 13px;">
-                    <input type="checkbox" id="setup-dist-ed" style="margin-right: 8px;"> We offer distance education courses
-                </label>
-                <label style="display: block; margin-bottom: 6px; cursor: pointer; color: #334155; font-size: 13px;">
-                    <input type="checkbox" id="setup-esl" style="margin-right: 8px;"> We offer ESL courses
-                </label>
-                <label style="display: block; margin-bottom: 6px; cursor: pointer; color: #334155; font-size: 13px;">
-                    <input type="checkbox" id="setup-grad" style="margin-right: 8px;"> We offer graduate degree programs
-                </label>
-            </div>
-
-            <div style="display: flex; gap: 10px;">
-                <button onclick="submitGuidedSetup('${selectedPackId || ""}')" style="padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer;">Continue</button>
-                <button onclick="renderNoApplicationState()" style="padding: 10px 16px; background: #e2e8f0; color: #334155; border: none; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer;">Back</button>
-            </div>
-        </div>
-    `;
-}
-
-async function submitGuidedSetup(packId) {
-    const instName = document.getElementById("setup-inst-name").value;
-    const foundingYearVal = document.getElementById("setup-founding-year").value;
-    const mission = document.getElementById("setup-mission").value;
-    const distEd = document.getElementById("setup-dist-ed").checked;
-    const esl = document.getElementById("setup-esl").checked;
-    const grad = document.getElementById("setup-grad").checked;
-
-    const onboarding = {
-        institution_name: instName ? instName : null,
-        founding_year: foundingYearVal ? parseInt(foundingYearVal, 10) : null,
-        mission_statement: mission ? mission : null,
-        offers_distance_education: distEd,
-        offers_esl: esl,
-        offers_graduate_degrees: grad
-    };
-
-    await startNewApplication(packId ? packId : null, onboarding);
-}
-
-async function startNewApplication(selectedPackId = null, onboardingObj = null) {
-    const statusDiv = document.getElementById("create-app-status");
-    if (statusDiv) {
-        statusDiv.style.color = "#ca8a04";
-        statusDiv.textContent = "Creating new application...";
-    }
-
-    try {
-        const payload = {};
-        if (selectedPackId) payload.standard_pack_id = selectedPackId;
-        if (onboardingObj) payload.onboarding = onboardingObj;
-
-        const response = await fetch("/api/applications", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
-
-        const result = await response.json();
-        
-        if (response.status === 400 && result.available_standard_packs) {
-            if (statusDiv) statusDiv.textContent = "";
-            const startContainer = document.getElementById("start-app-container") || document.getElementById("main-content");
-            
-            let formHtml = `
-                <div style="margin-top: 20px; text-align: left; display: inline-block; background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                    <p style="font-weight: bold; margin-bottom: 12px; color: #1e293b;">Select an Accreditation Standard Pack:</p>
-            `;
-            
-            result.available_standard_packs.forEach((pack, idx) => {
-                const checked = idx === 0 ? "checked" : "";
-                const appTypeDisplay = pack.application_type ? pack.application_type.charAt(0).toUpperCase() + pack.application_type.slice(1) : "";
-                const labelText = `${pack.accrediting_body} — ${appTypeDisplay}`;
-                formHtml += `
-                    <label style="display: block; margin-bottom: 8px; cursor: pointer; color: #334155; font-size: 14px;">
-                        <input type="radio" name="standard_pack_choice" value="${pack.id}" ${checked} style="margin-right: 8px;">
-                        ${labelText}
-                    </label>
-                `;
-            });
-
-            formHtml += `
-                    <button type="button" onclick="submitPackPicker()" style="margin-top: 15px; padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer;">Continue</button>
-                </div>
-            `;
-            
-            startContainer.innerHTML = formHtml;
-            return;
-        }
-
-        if (!response.ok) {
-            throw new Error(result.error || result.message || "Failed to create application");
-        }
-
-        if (statusDiv) {
-            statusDiv.style.color = "#16a34a";
-            statusDiv.textContent = "Application created successfully! Loading wizard...";
-        }
-
-        setTimeout(() => {
-            window.location.reload();
-        }, 600);
-
-    } catch (err) {
-        if (statusDiv) {
-            statusDiv.style.color = "#dc2626";
-            statusDiv.textContent = `Failed to create application: ${err.message}`;
-        }
-    }
-}
-
-function submitPackPicker() {
-    const selectedRadio = document.querySelector('input[name="standard_pack_choice"]:checked');
-    if (!selectedRadio) {
-        alert("Please select a standard pack.");
-        return;
-    }
-    startBlankApplicationPrompt(selectedRadio.value);
+    document.getElementById("subsections-sidebar").innerHTML = "<h3>Application Sections</h3><p style='padding: 10px; font-size: 13px; color: #64748b;'>No sections yet.</p>";
+    setToolbarEnabled(false);
+    const strip = document.getElementById("kpi-strip");
+    if (strip) strip.hidden = true;
+    renderOnboardingCard();
 }
 
 function toggleDueDateEditor() {
@@ -348,6 +177,8 @@ async function loadCompleteness() {
         document.getElementById("completeness-pct").textContent = `${data.percentage}%`;
         document.getElementById("progress-bar").style.width = `${data.percentage}%`;
         document.getElementById("progress-text").textContent = `${data.completed} / ${data.total_required} Completed`;
+        cockpitCompleteness = data;
+        refreshCockpit();
     } catch (err) {
         console.error("Error loading completeness:", err);
     }
@@ -370,7 +201,7 @@ async function loadSubsections() {
             div.innerHTML = `
                 <div class="subsection-title">${sub.subsection_code}: ${sub.subsection_name}</div>
                 <div class="subsection-meta">
-                    <span>Sec ${sub.section_code}</span>
+                    <span>Sec ${sub.section_code} ${statusPillHtml(sub)}</span>
                     <span style="font-weight: bold; color: ${sub.is_not_applicable ? '#d97706' : (sub.answered_count === sub.criterion_count ? '#16a34a' : '#475569')}">${statusText}</span>
                 </div>
             `;
@@ -399,8 +230,24 @@ async function selectSubsection(sectionCode, subsectionCode) {
 }
 
 function renderSubsectionContent(data) {
-    const panel = document.getElementById("main-content");
-    panel.innerHTML = "";
+    const outer = document.getElementById("main-content");
+    outer.innerHTML = "";
+    currentSubsectionData = data;
+    // Split-screen: 65% narrative workspace (all existing element IDs live here) / 35% sticky vault.
+    const grid = document.createElement("div");
+    grid.className = "workspace-grid";
+    const panel = document.createElement("div");
+    panel.className = "workspace-main";
+    panel.id = "criterion-workspace";
+    const vault = document.createElement("aside");
+    vault.className = "workspace-vault";
+    vault.id = "criterion-vault";
+    vault.setAttribute("aria-label", "Criterion Context & Exhibit Vault");
+    vault.innerHTML = `<div class="vault-card"><p class="muted" style="margin: 0;">Loading context…</p></div>`;
+    grid.appendChild(panel);
+    grid.appendChild(vault);
+    outer.appendChild(grid);
+    renderVault(data);
 
     const otherApps = allUserApplications.filter(a => a.id !== applicationId);
     if (isCurrentAppEmpty && otherApps.length > 0) {
@@ -527,6 +374,7 @@ async function executeCloneFrom() {
 function createCriterionCard(crit, copySources) {
     const card = document.createElement("div");
     card.className = "criterion-card";
+    card.id = `criterion-card-${crit.id}`;
     let subCriteriaHtml = "";
 
     if (crit.sub_criteria && crit.sub_criteria.length > 0) {
@@ -559,7 +407,7 @@ function createCriterionCard(crit, copySources) {
                 setTimeout(() => loadExhibits(applicationId, sc.id), 0);
             } else {
                 const draftButtonHtml = sc.answer_type === "narrative" ? `
-                    <button type="button" id="draft-btn-${sc.id}" onclick="draftAnswer('${sc.id}')" style="margin-top: 6px; padding: 4px 10px; background: #8b5cf6; color: white; border: none; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer;">Draft this answer</button>
+                    <button type="button" id="draft-btn-${sc.id}" class="btn-draft" onclick="draftAnswer('${sc.id}')">${DRAFT_LABEL}</button>
                     <span id="draft-error-${sc.id}" style="margin-left: 8px; font-size: 12px; color: #dc2626;"></span>
                 ` : "";
 
@@ -590,7 +438,8 @@ function createCriterionCard(crit, copySources) {
                     <div class="criterion-header">Item ${sc.item_number}</div>
                     ${scClonedBadgeHtml}
                     <div class="question-text">${sc.question_text}</div>
-                    <textarea id="response-${sc.id}" onblur="saveResponse('${sc.id}')">${sc.response.narrative_text || ""}</textarea>
+                    <textarea id="response-${sc.id}" onblur="saveResponse('${sc.id}')" oninput="updateWordCount('${sc.id}')">${sc.response.narrative_text || ""}</textarea>
+                    <div class="word-count" id="wc-${sc.id}">${wordCount(sc.response.narrative_text)} words</div>
                     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                         ${draftButtonHtml}
                         ${copyPickerHtml}
@@ -631,7 +480,7 @@ function createCriterionCard(crit, copySources) {
         setTimeout(() => loadExhibits(applicationId, crit.id), 0);
     } else {
         const topDraftButtonHtml = crit.answer_type === "narrative" ? `
-            <button type="button" id="draft-btn-${crit.id}" onclick="draftAnswer('${crit.id}')" style="margin-top: 6px; padding: 4px 10px; background: #8b5cf6; color: white; border: none; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer;">Draft this answer</button>
+            <button type="button" id="draft-btn-${crit.id}" class="btn-draft" onclick="draftAnswer('${crit.id}')">${DRAFT_LABEL}</button>
             <span id="draft-error-${crit.id}" style="margin-left: 8px; font-size: 12px; color: #dc2626;"></span>
         ` : "";
 
@@ -662,7 +511,9 @@ function createCriterionCard(crit, copySources) {
             <div class="criterion-header">Criterion ${crit.item_number} (${crit.id})</div>
             ${topClonedBadgeHtml}
             <div class="question-text">${crit.question_text}</div>
-            <textarea id="response-${crit.id}" onblur="saveResponse('${crit.id}')">${crit.response.narrative_text || ""}</textarea>
+            ${subCriteriaChecklistHtml(crit)}
+            <textarea id="response-${crit.id}" onblur="saveResponse('${crit.id}')" oninput="updateWordCount('${crit.id}')">${crit.response.narrative_text || ""}</textarea>
+            <div class="word-count" id="wc-${crit.id}">${wordCount(crit.response.narrative_text)} words</div>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 ${topDraftButtonHtml}
                 ${topCopyPickerHtml}
@@ -894,6 +745,7 @@ async function draftAnswer(criterionId) {
 
         textarea.value = result.draft_text || "";
         renderDraftNotes(criterionId, result);
+        updateWordCount(criterionId);
         await saveResponse(criterionId);   // keep the draft even if the user never leaves the box
     } catch (err) {
         console.error("Drafting error:", err);
@@ -904,7 +756,7 @@ async function draftAnswer(criterionId) {
         }
     } finally {
         btn.disabled = false;
-        btn.textContent = "Draft this answer";
+        btn.textContent = DRAFT_LABEL;
     }
 }
 
@@ -1166,7 +1018,7 @@ async function saveResponse(criterionId) {
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "Save failed");
         statusDiv.className = "save-indicator save-success";
-        statusDiv.textContent = `Saved at ${new Date(result.saved_at).toLocaleTimeString()}`;
+        statusDiv.textContent = `Saved ✓ ${new Date(result.saved_at).toLocaleTimeString()}`;
         loadCompleteness();
         loadSubsections();
     } catch (err) {
@@ -1226,7 +1078,7 @@ async function generateReport() {
 // ---------- Toolbar, modal shell ----------
 
 function setToolbarEnabled(enabled) {
-    ["btn-institution-profile", "btn-scan-citations", "btn-scan-full-ser", "btn-team-assignments"].forEach(id => {
+    ["btn-institution-profile", "btn-scan-citations", "btn-scan-full-ser", "btn-team-assignments", "preview-binder-btn"].forEach(id => {
         const b = document.getElementById(id);
         if (b) b.disabled = !enabled;
     });
@@ -1276,7 +1128,8 @@ function draftNotesHtml(result) {
     const warnings = result.citation_warnings || [];
     let html = "";
     if (warnings.length) {
-        html += `<div class="finding"><b>⚠ This draft cites guidance rescinded by 91 FR 79690.</b> Replace these references before submitting:<ul style="margin: 6px 0 0 18px; padding: 0;">`;
+        const crimson = warnings.some(w => !w.previously_rescinded_by);
+        html += `<div class="guardrail ${crimson ? "guardrail-crimson" : "guardrail-amber"}" role="alert" id="guardrail-banner"><b>⚠ Citation Guardrail: this draft cites guidance rescinded by 91 FR 79690.</b> Replace these references before submitting:<ul>`;
         warnings.forEach(w => {
             const surviving = (w.rely_instead_on || []).join("; ");
             html += `<li><b>${escapeHtml(w.guidance_id)}</b>: ${escapeHtml(w.title || "")}` +
@@ -1444,7 +1297,9 @@ async function saveInstitutionProfile() {
             const details = (body.details || []).map(d => `${d.loc.join(".")}: ${d.msg}`).join("; ");
             throw new Error((body.error || `Save failed (HTTP ${response.status})`) + (details ? ` — ${details}` : ""));
         }
-        setModalStatus("gp-status", `Saved at ${new Date().toLocaleTimeString()}`, "ok");
+        setModalStatus("gp-status", `Saved ✓ ${new Date().toLocaleTimeString()}`, "ok");
+        groundingCache = null;
+        if (currentSubsectionData) renderVault(currentSubsectionData);
     } catch (err) {
         setModalStatus("gp-status", err.message, "error");
     }
@@ -1655,4 +1510,544 @@ function setAssignmentMode(enforce) {
         method: "PUT", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ enforce_assignments: enforce }),
     }, enforce ? "Assignments are now enforced" : "Assignments are now advisory");
+}
+
+// ======================================================================
+// SER Compliance Cockpit: KPI strip, sidebar status pills, split-screen
+// workspace with the Criterion Context & Exhibit Vault, 2-step onboarding,
+// and the Submission Binder preview. Styles live in /static/wizard.css.
+// ======================================================================
+
+const DRAFT_LABEL = "Draft with Grounded Institutional Context";
+let cockpitCompleteness = null;     // last GET /completeness body
+let cockpitCitations = null;        // last GET /citation-check body
+let groundingCache = null;          // last GET /grounding body
+let currentSubsectionData = null;   // last GET /subsections/<s>/<ss> body
+
+// ---------- pure helpers (unit-tested in tests/js/cockpit.test.mjs) ----------
+
+function subKey(sectionCode, subsectionCode) {
+    return `${sectionCode}|${subsectionCode || ""}`;
+}
+
+function daysUntil(isoDate, today) {
+    if (!isoDate) return null;
+    const [y, m, d] = isoDate.split("-").map(Number);
+    const due = Date.UTC(y, m - 1, d);
+    const t = today || new Date();
+    const now = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+    return Math.round((due - now) / 86400000);
+}
+
+function computeKpis(completeness, citations, dueDate, today) {
+    const incomplete = (completeness && completeness.incomplete_criteria) || [];
+    const missingExhibits = incomplete.filter(c => c.answer_type === "exhibit" && c.required !== false).length;
+    const days = daysUntil(dueDate, today);
+    return {
+        readiness: completeness ? completeness.percentage : null,
+        completed: completeness ? completeness.completed : 0,
+        total: completeness ? completeness.total_required : 0,
+        missingExhibits: missingExhibits,
+        citationFlags: citations ? citations.dead_citations : null,
+        narrativesChecked: citations ? citations.narratives_checked : 0,
+        daysToDue: days,
+        dueState: days === null ? "none" : days < 0 ? "overdue" : days <= 30 ? "soon" : "ok",
+    };
+}
+
+function subsectionStatus(sub, completeness, citations) {
+    if (sub.is_not_applicable) return { label: "N/A", cls: "pill-na" };
+    const key = subKey(sub.section_code, sub.subsection_code);
+    const flagged = ((citations && citations.items) || []).some(
+        i => subKey(i.section_code, i.subsection_code) === key && (i.rescinded || []).length > 0);
+    if (flagged) return { label: "Citation Flagged", cls: "pill-flagged" };
+    const needsEvidence = ((completeness && completeness.incomplete_criteria) || []).some(
+        c => c.answer_type === "exhibit" && c.required !== false && subKey(c.section_code, c.subsection_code) === key);
+    if (needsEvidence) return { label: "Needs Evidence", cls: "pill-evidence" };
+    if (sub.criterion_count > 0 && sub.answered_count >= sub.criterion_count) return { label: "Ready", cls: "pill-ready" };
+    return { label: "In Progress", cls: "pill-progress" };
+}
+
+function nextIncomplete(incomplete, subsections, currentSection, currentSubsection) {
+    if (!incomplete || !incomplete.length) return null;
+    const order = {};
+    (subsections || []).forEach((s, i) => { order[subKey(s.section_code, s.subsection_code)] = i; });
+    const rank = (c) => order[subKey(c.section_code, c.subsection_code)] ?? Number.MAX_SAFE_INTEGER;
+    const sorted = incomplete.slice().sort((a, b) => rank(a) - rank(b));
+    const here = order[subKey(currentSection, currentSubsection)];
+    if (here === undefined) return sorted[0];
+    // Next one after the subsection on screen (wrapping around), so repeated clicks move forward.
+    return sorted.find(c => rank(c) > here) || sorted.find(c => rank(c) === here) || sorted[0];
+}
+
+function exhibitIndex(exhibits, subsections) {
+    // "Exhibit <Section>-<Index>": numbered within each section, in the standard's subsection order,
+    // then by criterion order and upload time (the API returns them in that order within a subsection).
+    const order = {};
+    (subsections || []).forEach((s, i) => { order[subKey(s.section_code, s.subsection_code)] = i; });
+    const rank = (e) => order[subKey(e.section_code, e.subsection_code)] ?? Number.MAX_SAFE_INTEGER;
+    const sorted = exhibits.map((e, i) => ({ e, i })).sort((a, b) => rank(a.e) - rank(b.e) || a.i - b.i).map(x => x.e);
+    const counters = {};
+    return sorted.map(e => {
+        counters[e.section_code] = (counters[e.section_code] || 0) + 1;
+        return Object.assign({}, e, { exhibit_no: `Exhibit ${e.section_code}-${counters[e.section_code]}` });
+    });
+}
+
+function wordCount(text) {
+    const t = (text || "").trim();
+    return t ? t.split(/\s+/).length : 0;
+}
+
+// ---------- KPI strip ----------
+
+async function refreshCockpit() {
+    if (!applicationId) return;
+    try {
+        const res = await fetch(`/api/applications/${applicationId}/citation-check`);
+        cockpitCitations = res.ok ? await res.json() : null;
+    } catch (err) {
+        console.error("Citation check for the KPI strip failed:", err);
+        cockpitCitations = null;
+    }
+    renderKpiStrip();
+    renderSidebarPills();
+    if (currentSubsectionData) renderVault(currentSubsectionData);
+}
+
+function renderKpiStrip() {
+    const strip = document.getElementById("kpi-strip");
+    if (!strip) return;
+    const k = computeKpis(cockpitCompleteness, cockpitCitations, currentApplicationDueDate);
+    strip.hidden = false;
+    const dueText = k.daysToDue === null ? "—" : k.daysToDue < 0 ? `${-k.daysToDue}` : `${k.daysToDue}`;
+    const dueSub = k.daysToDue === null ? "No due date set" : k.daysToDue < 0 ? "days overdue" : k.daysToDue === 0 ? "due today" : "days remaining";
+    strip.innerHTML = `
+        <div class="kpi-card" id="kpi-readiness"><span class="kpi-label">SER Readiness</span>
+            <span class="kpi-value">${k.readiness === null ? "—" : escapeHtml(k.readiness) + "%"}</span>
+            <span class="kpi-sub">${k.completed} of ${k.total} criteria complete</span></div>
+        <div class="kpi-card ${k.missingExhibits ? "kpi-warn" : ""}" id="kpi-exhibits"><span class="kpi-label">Missing Required Exhibits</span>
+            <span class="kpi-value">${k.missingExhibits}</span>
+            <span class="kpi-sub">${k.missingExhibits ? "exhibit questions with no file" : "all required exhibits uploaded"}</span></div>
+        <div class="kpi-card ${k.citationFlags ? "kpi-alert" : ""}" id="kpi-citations"><span class="kpi-label">91 FR 79690 Citation Flags</span>
+            <span class="kpi-value">${k.citationFlags === null ? "—" : k.citationFlags}</span>
+            <span class="kpi-sub">${k.citationFlags === null ? "citation check unavailable" : `${k.narrativesChecked} narrative(s) checked`}</span></div>
+        <div class="kpi-card ${k.dueState === "overdue" ? "kpi-alert" : k.dueState === "soon" ? "kpi-warn" : ""}" id="kpi-due"><span class="kpi-label">Days to Submission Due Date</span>
+            <span class="kpi-value">${dueText}</span>
+            <span class="kpi-sub">${dueSub}</span>
+            <button type="button" class="btn-secondary" id="jump-next-incomplete" onclick="jumpToNextIncomplete()" ${cockpitCompleteness && cockpitCompleteness.incomplete_criteria.length ? "" : "disabled"}>Jump to Next Incomplete</button></div>`;
+}
+
+async function jumpToNextIncomplete() {
+    const target = nextIncomplete(cockpitCompleteness && cockpitCompleteness.incomplete_criteria,
+                                  currentSubsectionsList, currentSectionCode, currentSubsectionCode);
+    if (!target) return;
+    if (target.section_code !== currentSectionCode || target.subsection_code !== currentSubsectionCode) {
+        await selectSubsection(target.section_code, target.subsection_code);
+    }
+    const el = document.getElementById(`response-${target.criterion_id}`) ||
+               document.getElementById(`exhibit-container-${target.criterion_id}`) ||
+               document.getElementById(`table-container-${target.criterion_id}`);
+    if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (el.tagName === "TEXTAREA") el.focus({ preventScroll: true });
+    }
+}
+
+// ---------- sidebar pills ----------
+
+function statusPillHtml(sub) {
+    const s = subsectionStatus(sub, cockpitCompleteness, cockpitCitations);
+    return `<span class="status-pill ${s.cls}" data-pill-key="${escapeHtml(subKey(sub.section_code, sub.subsection_code))}">${s.label}</span>`;
+}
+
+function renderSidebarPills() {
+    (currentSubsectionsList || []).forEach(sub => {
+        const key = subKey(sub.section_code, sub.subsection_code);
+        document.querySelectorAll(`[data-pill-key]`).forEach(el => {
+            if (el.getAttribute("data-pill-key") === key) el.outerHTML = statusPillHtml(sub);
+        });
+    });
+}
+
+// ---------- left column helpers ----------
+
+function updateWordCount(criterionId) {
+    const ta = document.getElementById(`response-${criterionId}`);
+    const out = document.getElementById(`wc-${criterionId}`);
+    if (ta && out) {
+        const n = wordCount(ta.value);
+        out.textContent = `${n} word${n === 1 ? "" : "s"}`;
+    }
+}
+
+function subCriteriaChecklistHtml(crit) {
+    if (!crit.sub_criteria || !crit.sub_criteria.length) return "";
+    const open = new Set(((cockpitCompleteness && cockpitCompleteness.incomplete_criteria) || []).map(c => c.criterion_id));
+    return `<ul class="subcriteria-checklist" aria-label="Sub-criteria checklist">` + crit.sub_criteria.map(sc => {
+        const done = !open.has(sc.id);
+        return `<li><span class="${done ? "done" : "todo"}" aria-hidden="true">${done ? "✓" : "○"}</span>
+            <span>Item ${escapeHtml(sc.item_number)}: ${escapeHtml((sc.question_text || "").slice(0, 120))}${(sc.question_text || "").length > 120 ? "…" : ""}</span></li>`;
+    }).join("") + `</ul>`;
+}
+
+// ---------- right column: Criterion Context & Exhibit Vault ----------
+
+function exhibitCriteriaOf(data) {
+    const out = [];
+    (data.criteria || []).forEach(c => {
+        if (c.answer_type === "exhibit") out.push(c);
+        (c.sub_criteria || []).forEach(sc => { if (sc.answer_type === "exhibit") out.push(sc); });
+    });
+    return out;
+}
+
+async function loadGrounding(force) {
+    if (groundingCache && !force) return groundingCache;
+    const res = await fetch(`/api/applications/${applicationId}/grounding`);
+    if (!res.ok) throw await readApiError(res, "Could not load the institution profile");
+    groundingCache = await res.json();
+    return groundingCache;
+}
+
+function groundingCardHtml(g) {
+    const p = (g && g.profile) || {};
+    const leaders = Object.entries(p.key_leadership || {}).filter(([, v]) => v && v.name);
+    const roleNames = { alo: "ALO", campus_director: "Campus Director", academic_dean: "Academic Dean",
+                        financial_aid: "Financial Aid", career_services: "Career Services" };
+    const rows = [
+        ["Institution", p.institution_name],
+        ["Type", p.accreditation_type],
+        ["Campuses", (p.campus_locations || []).map(c => `${c.city}, ${c.state}`).join("; ")],
+        ["Programs", (p.programs || []).map(pr => pr.name + (pr.clock_hours ? ` (${pr.clock_hours} clock hrs)` : pr.credit_hours ? ` (${pr.credit_hours} credit hrs)` : "")).join("; ")],
+        ["Leadership", leaders.map(([k, v]) => `${roleNames[k] || k}: ${v.name}`).join("; ")],
+    ].filter(([, v]) => v);
+    return `<div class="vault-card" id="vault-grounding"><h4>Institutional Grounding</h4>` +
+        (rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join("")}</dl>`
+                     : `<p class="muted" style="margin: 0;">No profile yet. AI drafts will use placeholders.</p>`) +
+        `<button type="button" class="link-btn" style="margin-top: 8px;" onclick="openInstitutionProfile()">${rows.length ? "Edit profile" : "Add institution profile"}</button></div>`;
+}
+
+function vaultExhibitsHtml(exhibitCrits, filesByCriterion) {
+    if (!exhibitCrits.length) {
+        return `<div class="vault-card" id="vault-exhibits"><h4>Exhibit Vault</h4><p class="muted" style="margin: 0;">This subsection has no exhibit questions.</p></div>`;
+    }
+    const options = exhibitCrits.map(c => `<option value="${escapeHtml(c.id)}">Item ${escapeHtml(c.item_number)}: ${escapeHtml((c.question_text || "").slice(0, 60))}</option>`).join("");
+    let html = `<div class="vault-card" id="vault-exhibits"><h4>Exhibit Vault</h4>`;
+    if (exhibitCrits.length > 1) {
+        html += `<label class="muted" for="vault-target">Upload to</label>
+            <select id="vault-target" style="width: 100%; margin: 2px 0 8px; padding: 4px; border: 1px solid var(--acc-border); border-radius: 4px; font-size: 12px;">${options}</select>`;
+    } else {
+        html += `<input type="hidden" id="vault-target" value="${escapeHtml(exhibitCrits[0].id)}">`;
+    }
+    html += `<div class="dropzone" id="vault-dropzone" tabindex="0" role="button" aria-label="Upload an exhibit"
+                onclick="document.getElementById('vault-file').click()"
+                onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); document.getElementById('vault-file').click(); }"
+                ondragover="event.preventDefault(); this.classList.add('drag-over')"
+                ondragleave="this.classList.remove('drag-over')"
+                ondrop="event.preventDefault(); this.classList.remove('drag-over'); vaultUpload(event.dataTransfer.files)">
+            Drop a PDF, DOCX or image here, or click to choose<br><span class="muted">25 MB max</span></div>
+        <input type="file" id="vault-file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display: none;" onchange="vaultUpload(this.files)">
+        <div id="vault-status" class="save-indicator"></div>`;
+    exhibitCrits.forEach(c => {
+        (filesByCriterion[c.id] || []).forEach(f => {
+            html += `<div class="exhibit-chip"><span><span class="name">${escapeHtml(f.filename)}</span><br>
+                <span class="muted">Item ${escapeHtml(c.item_number)} · ${Math.round((f.file_size_bytes || 0) / 1024)} KB</span></span>
+                <span class="actions">
+                    <button type="button" class="link-btn" onclick="previewExhibit('${escapeHtml(c.id)}', ${Number(f.id)})">Preview</button>
+                    <button type="button" class="link-btn danger" onclick="vaultDelete('${escapeHtml(c.id)}', ${Number(f.id)})">Delete</button>
+                </span></div>`;
+        });
+    });
+    return html + `</div>`;
+}
+
+function regulatoryNotesHtml(data) {
+    const key = subKey(data.section_code, data.subsection_code);
+    const items = ((cockpitCitations && cockpitCitations.items) || []).filter(i => subKey(i.section_code, i.subsection_code) === key);
+    const flagged = items.flatMap(i => i.rescinded || []);
+    const anchors = [...new Set(items.flatMap(i => (i.anchors || []).map(a => a.citation)))];
+    let html = `<div class="vault-card" id="vault-regulatory"><h4>Regulatory Notes</h4>`;
+    if (flagged.length) {
+        html += `<div class="guardrail guardrail-crimson"><b>${flagged.length} rescinded citation(s) in this subsection's answers:</b> ` +
+            flagged.map(f => escapeHtml(f.guidance_id)).join(", ") + `</div>`;
+    }
+    html += anchors.length ? `<p style="margin: 6px 0;">34 CFR cited here: ${escapeHtml(anchors.join(", "))}</p>`
+                           : `<p class="muted" style="margin: 6px 0;">No 34 CFR sections cited in this subsection yet.</p>`;
+    html += `<p class="muted" style="margin: 0 0 6px;">The ACCSC standard pack carries no regulatory notes of its own for this subsection. AI drafts are grounded in the 34 CFR index and avoid guidance rescinded by 91 FR 79690.</p>
+        <button type="button" class="link-btn" onclick="openCitationScanner()">Scan a policy excerpt</button></div>`;
+    return html;
+}
+
+async function renderVault(data) {
+    const vault = document.getElementById("criterion-vault");
+    if (!vault || !applicationId) return;
+    const exhibitCrits = exhibitCriteriaOf(data);
+    const filesByCriterion = {};
+    let groundingHtml;
+    try {
+        groundingHtml = groundingCardHtml(await loadGrounding(false));
+    } catch (err) {
+        groundingHtml = `<div class="vault-card" id="vault-grounding"><h4>Institutional Grounding</h4><p class="save-error">${escapeHtml(err.message)}</p></div>`;
+    }
+    await Promise.all(exhibitCrits.map(async c => {
+        try {
+            const res = await fetch(`/api/applications/${applicationId}/responses/${c.id}/exhibit`);
+            filesByCriterion[c.id] = res.ok ? await res.json() : [];
+        } catch (err) {
+            filesByCriterion[c.id] = [];
+        }
+    }));
+    vault.innerHTML = groundingHtml + vaultExhibitsHtml(exhibitCrits, filesByCriterion) + regulatoryNotesHtml(data);
+}
+
+async function vaultUpload(files) {
+    if (!files || !files.length) return;
+    const target = document.getElementById("vault-target");
+    const criterionId = target && target.value;
+    if (!criterionId) return;
+    const formData = new FormData();
+    formData.append("file", files[0]);
+    setModalStatus("vault-status", `Uploading ${files[0].name}…`);
+    try {
+        const response = await fetch(`/api/applications/${applicationId}/responses/${criterionId}/exhibit`, {
+            method: "POST", body: formData });
+        if (!response.ok) throw await readApiError(response, "Exhibit upload failed");
+        await loadExhibits(applicationId, criterionId);
+        await loadCompleteness();
+        await loadSubsections();
+        setModalStatus("vault-status", "Uploaded ✓", "ok");
+    } catch (err) {
+        setModalStatus("vault-status", `Upload failed — ${err.message}`, "error");
+    }
+}
+
+async function vaultDelete(criterionId, evidenceId) {
+    if (!confirm("Delete this exhibit? The file is removed from storage.")) return;
+    await deleteExhibit(applicationId, criterionId, evidenceId);
+    if (currentSubsectionData) renderVault(currentSubsectionData);
+}
+
+function previewExhibit(criterionId, evidenceId) {
+    window.open(`/api/applications/${applicationId}/responses/${criterionId}/exhibit/${evidenceId}/file`, "_blank", "noopener");
+}
+
+// ---------- 2-step institutional onboarding ----------
+
+let onboardingState = { step: 1, packs: [], packId: null, dueDate: "" };
+
+async function renderOnboardingCard() {
+    const panel = document.getElementById("main-content");
+    panel.innerHTML = `<div class="onboard-card"><p class="muted">Loading accreditation standards…</p></div>`;
+    try {
+        const res = await fetch("/api/standard-packs");
+        if (!res.ok) throw await readApiError(res, "Could not load the accreditation standards");
+        onboardingState.packs = await res.json();
+    } catch (err) {
+        panel.innerHTML = `<div class="onboard-card"><p class="save-error">${escapeHtml(err.message)}</p></div>`;
+        return;
+    }
+    if (!onboardingState.packId && onboardingState.packs.length) onboardingState.packId = onboardingState.packs[0].id;
+    onboardingState.step = 1;
+    drawOnboarding();
+}
+
+function packLabel(p) {
+    const type = (p.application_type || "").toLowerCase() === "renewal" ? "Renewal" : (p.application_type || "").toLowerCase() === "initial" ? "Initial" : p.application_type;
+    return { type: type, title: `${p.accrediting_body} ${type} Accreditation` };
+}
+
+function onboardingStep1Html(state) {
+    if (!state.packs.length) {
+        return `<p class="save-error">No accreditation standard is loaded yet. An administrator must load a standard pack first.</p>`;
+    }
+    return `<p style="margin-top: 0;">Which self-evaluation are you preparing?</p>
+        <div class="pack-options">${state.packs.map(p => {
+            const l = packLabel(p);
+            return `<label class="pack-option ${state.packId === p.id ? "selected" : ""}">
+                <input type="radio" name="onboard-pack" value="${escapeHtml(p.id)}" ${state.packId === p.id ? "checked" : ""} onchange="onboardingState.packId = this.value; drawOnboarding()">
+                <span><b>${escapeHtml(l.title)}</b><br><span class="muted">${l.type === "Renewal" ? "Re-accreditation of an accredited school" : "First-time ACCSC applicant"}</span></span></label>`;
+        }).join("")}</div>
+        <div class="modal-field" style="max-width: 260px;"><label for="onboard-due">SER submission due date (optional)</label>
+            <input type="date" id="onboard-due" value="${escapeHtml(state.dueDate)}" onchange="onboardingState.dueDate = this.value"></div>`;
+}
+
+function onboardingStep2Html() {
+    return `<p style="margin-top: 0;">Tell Accredo about your school. These facts ground every AI draft; you can edit them later under <b>Institution Profile</b>.</p>
+        <div class="modal-grid">
+            <div class="modal-field"><label for="ob-name">Institution name</label><input id="ob-name" maxlength="255"></div>
+            <div class="modal-field"><label for="ob-year">Founding year</label><input id="ob-year" type="number" min="1800"></div>
+            <div class="modal-field"><label for="ob-city">Main campus city</label><input id="ob-city" maxlength="100"></div>
+            <div class="modal-field"><label for="ob-state">State</label><input id="ob-state" maxlength="50"></div>
+            <div class="modal-field"><label for="ob-agency">State licensing agency</label><input id="ob-agency" maxlength="255"></div>
+            <div class="modal-field"><label for="ob-alo">Accreditation Liaison Officer (ALO)</label><input id="ob-alo" maxlength="255"></div>
+            <div class="modal-field"><label for="ob-director">Campus Director</label><input id="ob-director" maxlength="255"></div>
+        </div>
+        <div class="modal-field"><label for="ob-mission">Mission statement</label><textarea id="ob-mission" maxlength="5000"></textarea></div>
+        <div class="modal-section"><h4>Programs</h4>
+            <table class="row-table" id="gp-programs"><thead><tr><th>Program name</th><th>Credential</th><th>Clock hrs</th><th>Credit hrs</th><th>Delivery</th><th></th></tr></thead><tbody>
+            ${programRowHtml({}, "")}</tbody></table>
+            <button type="button" class="btn-light" style="margin-top: 6px;" onclick="addProfileRow('gp-programs', programRowHtml({}, ''))">+ Add program</button></div>
+        <div class="modal-section">
+            <label style="display: block; margin-bottom: 4px;"><input type="checkbox" id="ob-dist-ed"> We offer distance education</label>
+            <label style="display: block; margin-bottom: 4px;"><input type="checkbox" id="ob-esl"> We offer ESL programs</label>
+            <label style="display: block;"><input type="checkbox" id="ob-grad"> We offer graduate degrees</label>
+            <p class="muted" style="margin: 6px 0 0;">Unchecked offerings mark their SER subsections Not Applicable (you can change that later).</p></div>`;
+}
+
+function drawOnboarding() {
+    const panel = document.getElementById("main-content");
+    const s = onboardingState;
+    panel.innerHTML = `<div class="onboard-card" id="onboarding-card">
+        <h2>Start your Self-Evaluation Report</h2>
+        <p class="muted" style="margin: 0;">Two quick steps, about two minutes.</p>
+        <div class="onboard-steps">
+            <div class="onboard-step ${s.step === 1 ? "active" : ""}">Step 1 · Standard &amp; due date</div>
+            <div class="onboard-step ${s.step === 2 ? "active" : ""}">Step 2 · Institutional profile</div>
+        </div>
+        <div id="onboard-body">${s.step === 1 ? onboardingStep1Html(s) : onboardingStep2Html()}</div>
+        <div class="onboard-actions">
+            ${s.step === 1 ? `<span></span><button type="button" class="btn-primary" id="onboard-next" onclick="onboardingNext()" ${s.packs.length ? "" : "disabled"}>Continue</button>`
+                           : `<button type="button" class="btn-light" onclick="onboardingState.step = 1; drawOnboarding()">Back</button>
+                              <span style="display: flex; gap: 8px; align-items: center;">
+                                <button type="button" class="link-btn" onclick="finishOnboarding(false)">Skip profile for now</button>
+                                <button type="button" class="btn-primary" id="onboard-finish" onclick="finishOnboarding(true)">Create my SER workspace</button></span>`}
+        </div>
+        <div id="create-app-status" class="save-indicator"></div></div>`;
+}
+
+function onboardingNext() {
+    const due = document.getElementById("onboard-due");
+    if (due) onboardingState.dueDate = due.value;
+    onboardingState.step = 2;
+    drawOnboarding();
+}
+
+function collectOnboardingProfile(pack) {
+    const val = (id) => { const el = document.getElementById(id); const x = el ? el.value.trim() : ""; return x === "" ? null : x; };
+    const year = val("ob-year");
+    const city = val("ob-city"), state = val("ob-state");
+    const type = packLabel(pack).type;
+    return {
+        institution_name: val("ob-name"),
+        founding_year: year === null ? null : Number(year),
+        mission_statement: val("ob-mission"),
+        state_licensing_agency: val("ob-agency"),
+        accreditation_type: type === "Initial" || type === "Renewal" ? type : null,
+        campus_locations: city && state ? [{ city: city, state: state }] : [],
+        programs: readRows("gp-programs", ["clock_hours", "credit_hours"]),
+        key_leadership: { alo: { name: val("ob-alo") }, campus_director: { name: val("ob-director") } },
+    };
+}
+
+async function finishOnboarding(withProfile) {
+    const s = onboardingState;
+    const pack = s.packs.find(p => p.id === s.packId);
+    if (!pack) return;
+    const status = (msg, kind) => setModalStatus("create-app-status", msg, kind);
+    const btn = document.getElementById("onboard-finish");
+    if (btn) btn.disabled = true;
+    let profile = null, onboarding = null;
+    if (withProfile) {
+        profile = collectOnboardingProfile(pack);
+        onboarding = {
+            institution_name: profile.institution_name, founding_year: profile.founding_year,
+            mission_statement: profile.mission_statement,
+            offers_distance_education: document.getElementById("ob-dist-ed").checked,
+            offers_esl: document.getElementById("ob-esl").checked,
+            offers_graduate_degrees: document.getElementById("ob-grad").checked,
+        };
+    }
+    status("Creating your SER workspace…");
+    const problems = [];
+    try {
+        const res = await fetch("/api/applications", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(onboarding ? { standard_pack_id: pack.id, onboarding: onboarding } : { standard_pack_id: pack.id }),
+        });
+        const created = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(created.details || created.error || `HTTP ${res.status}`);
+        if (s.dueDate) {
+            const r = await fetch(`/api/applications/${created.id}/due-date`, {
+                method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ due_date: s.dueDate }) });
+            if (!r.ok) problems.push("the due date was not saved");
+        }
+        if (profile) {
+            const r = await fetch(`/api/applications/${created.id}/grounding`, {
+                method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ profile: profile }) });
+            if (!r.ok) {
+                const b = await r.json().catch(() => ({}));
+                problems.push(`the institution profile was not saved (${(b.details || []).map(d => d.loc.join(".") + ": " + d.msg).join("; ") || b.error || r.status})`);
+            }
+        }
+    } catch (err) {
+        status(`Could not create the application: ${err.message}`, "error");
+        if (btn) btn.disabled = false;
+        return;
+    }
+    groundingCache = null;
+    if (problems.length) {
+        alert(`Your SER workspace was created, but ${problems.join(" and ")}. You can fix this from the toolbar.`);
+    }
+    document.getElementById("main-content").innerHTML = "<p>Select a section from the sidebar to begin.</p>";
+    await initializeApplication();
+    const first = (currentSubsectionsList || [])[0];
+    if (first) await selectSubsection(first.section_code, first.subsection_code);
+}
+
+// ---------- Submission Binder preview ----------
+
+async function openBinderPreview() {
+    if (!applicationId) return;
+    openModal("Submission Binder Preview", `<p class="muted">Assembling the binder…</p>`);
+    try {
+        const [exRes, subRes, compRes] = await Promise.all([
+            fetch(`/api/applications/${applicationId}/exhibits`),
+            fetch(`/api/applications/${applicationId}/subsections`),
+            fetch(`/api/applications/${applicationId}/completeness`),
+        ]);
+        for (const r of [exRes, subRes, compRes]) if (!r.ok) throw await readApiError(r, "Could not assemble the binder");
+        const exhibits = await exRes.json();
+        const subsections = await subRes.json();
+        const completeness = await compRes.json();
+        const grounding = await loadGrounding(true);
+        document.getElementById("modal-body").innerHTML = binderHtml({
+            app: currentApplicationInfo || {}, grounding: grounding, subsections: subsections,
+            completeness: completeness, exhibits: exhibitIndex(exhibits, subsections), dueDate: currentApplicationDueDate });
+    } catch (err) {
+        document.getElementById("modal-body").innerHTML = `<p class="save-error">${escapeHtml(err.message)}</p>`;
+    }
+}
+
+function binderHtml(b) {
+    const p = (b.grounding && b.grounding.profile) || {};
+    const alo = (p.key_leadership && p.key_leadership.alo && p.key_leadership.alo.name) || null;
+    const campuses = (p.campus_locations || []).map(c => `${c.city}, ${c.state}`).join(" · ");
+    let html = `<div class="binder">
+        <div class="binder-cover" id="binder-cover">
+            <div class="sub">ACCSC ${escapeHtml(p.accreditation_type || "")} Self-Evaluation Report</div>
+            <h2>${escapeHtml(p.institution_name || "[Institution Name]")}</h2>
+            ${campuses ? `<div class="sub">${escapeHtml(campuses)}</div>` : ""}
+            <div class="sub" style="margin-top: 10px;">${alo ? `Accreditation Liaison Officer: ${escapeHtml(alo)} · ` : ""}${b.dueDate ? `Due ${escapeHtml(b.dueDate)}` : "No due date set"}</div>
+            <div class="sub">Application #${escapeHtml(b.app.id || applicationId)} · ${escapeHtml(b.completeness.percentage)}% complete</div>
+        </div>
+        <h4>Table of Contents</h4>
+        <table id="binder-toc"><thead><tr><th>Section</th><th>Subsection</th><th>Status</th></tr></thead><tbody>`;
+    b.subsections.forEach(s => {
+        const st = subsectionStatus(s, b.completeness, cockpitCitations);
+        html += `<tr><td>${escapeHtml(s.section_code)} ${escapeHtml(s.section_name || "")}</td>
+            <td>${escapeHtml(s.subsection_code || "")} ${escapeHtml(s.subsection_name || "")}</td>
+            <td><span class="status-pill ${st.cls}">${st.label}</span> <span class="muted">${s.answered_count}/${s.criterion_count}</span></td></tr>`;
+    });
+    html += `</tbody></table><h4>Exhibit Cross-Reference</h4>`;
+    if (!b.exhibits.length) {
+        html += `<p class="muted">No exhibits uploaded yet.</p>`;
+    } else {
+        html += `<table id="binder-exhibits"><thead><tr><th>Exhibit</th><th>File</th><th>Criterion</th><th>Uploaded</th></tr></thead><tbody>` +
+            b.exhibits.map(e => `<tr><td><b>${escapeHtml(e.exhibit_no)}</b></td><td>${escapeHtml(e.filename)}</td>
+                <td>${escapeHtml(e.section_code)}${e.subsection_code ? "." + escapeHtml(e.subsection_code) : ""} item ${escapeHtml(e.item_number)}</td>
+                <td>${escapeHtml((e.uploaded_at || "").slice(0, 10))}</td></tr>`).join("") + `</tbody></table>`;
+    }
+    html += `<p class="muted" style="margin-top: 12px;">Preview only: exhibit numbers are assigned in standard order for review. Use Generate Report for the PDF.</p></div>`;
+    return html;
 }

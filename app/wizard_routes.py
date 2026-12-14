@@ -177,7 +177,7 @@ def calculate_completeness(application_id):
         raise ValueError("Application not found")
 
     pack_id = app_record.standard_pack_id
-    all_criteria = Criterion.query.filter_by(standard_pack_id=pack_id).all()
+    all_criteria = Criterion.query.filter_by(standard_pack_id=pack_id).order_by(Criterion.sort_order, Criterion.id).all()
     responses = Response.query.filter_by(application_id=application_id).all()
     response_map = {r.criterion_id: r for r in responses}
 
@@ -226,8 +226,13 @@ def calculate_completeness(application_id):
         else:
             incomplete_criteria.append({
                 "criterion_id": c.id,
+                "section_code": c.section_code,
                 "section_name": c.section_name,
+                "subsection_code": c.subsection_code,
                 "subsection_name": c.subsection_name,
+                "item_number": c.item_number,
+                "answer_type": c.answer_type,
+                "required": bool(c.required),
                 "question_text": c.question_text
             })
 
@@ -244,6 +249,19 @@ def calculate_completeness(application_id):
 @login_required
 def wizard_page():
     return render_template("wizard.html")
+
+@wizard_bp.route("/api/standard-packs", methods=["GET"])
+@login_required
+def list_standard_packs():
+    """The loaded accreditation standards, for the onboarding card's Initial / Renewal choice."""
+    try:
+        packs = StandardPack.query.order_by(StandardPack.accrediting_body, StandardPack.application_type).all()
+    except SQLAlchemyError as e:
+        logger.error(f"Database error listing standard packs: {e}", exc_info=True)
+        return jsonify({"error": "Database error listing standard packs"}), 500
+    return jsonify([{"id": p.id, "accrediting_body": p.accrediting_body, "application_type": p.application_type,
+                     "version_effective_date": p.version_effective_date.isoformat()} for p in packs]), 200
+
 
 @wizard_bp.route("/api/applications", methods=["GET"])
 @login_required
