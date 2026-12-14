@@ -199,9 +199,9 @@ async function loadSubsections() {
             div.onclick = () => selectSubsection(sub.section_code, sub.subsection_code);
             const statusText = sub.is_not_applicable ? "N/A" : `${sub.answered_count} / ${sub.criterion_count} answered`;
             div.innerHTML = `
-                <div class="subsection-title">${sub.subsection_code}: ${sub.subsection_name}</div>
+                <div class="subsection-title">${escapeHtml(sub.subsection_code)}: ${escapeHtml(sub.subsection_name)}</div>
                 <div class="subsection-meta">
-                    <span>Sec ${sub.section_code} ${statusPillHtml(sub)}</span>
+                    <span>Sec ${escapeHtml(sub.section_code)} ${statusPillHtml(sub)}</span>
                     <span style="font-weight: bold; color: ${sub.is_not_applicable ? '#d97706' : (sub.answered_count === sub.criterion_count ? '#16a34a' : '#475569')}">${statusText}</span>
                 </div>
             `;
@@ -389,18 +389,18 @@ function createCriterionCard(crit, copySources) {
 
             if (sc.answer_type === "table_rows") {
                 subCriteriaHtml += `
-                    <div class="criterion-header">Item ${sc.item_number}</div>
+                    <div class="criterion-header">Item ${escapeHtml(sc.item_number)}</div>
                     ${scClonedBadgeHtml}
-                    <div class="question-text">${sc.question_text}</div>
+                    <div class="question-text">${escapeHtml(sc.question_text)}</div>
                     <div id="table-container-${sc.id}">Loading table...</div>
                     <div id="status-${sc.id}" class="save-indicator"></div>
                 `;
                 setTimeout(() => loadTableRows(applicationId, sc.id, sc.table_columns), 0);
             } else if (sc.answer_type === "exhibit") {
                 subCriteriaHtml += `
-                    <div class="criterion-header">Item ${sc.item_number}</div>
+                    <div class="criterion-header">Item ${escapeHtml(sc.item_number)}</div>
                     ${scClonedBadgeHtml}
-                    <div class="question-text">${sc.question_text}</div>
+                    <div class="question-text">${escapeHtml(sc.question_text)}</div>
                     <div id="exhibit-container-${sc.id}">Loading attachments...</div>
                     <div id="status-${sc.id}" class="save-indicator"></div>
                 `;
@@ -421,7 +421,7 @@ function createCriterionCard(crit, copySources) {
                             if (excerpt.length > 50) {
                                 excerpt = excerpt.substring(0, 47) + "...";
                             }
-                            optionsHtml += `<option value="${src.id}">Item ${src.item_number}: ${excerpt}</option>`;
+                            optionsHtml += `<option value="${escapeHtml(src.id)}">Item ${escapeHtml(src.item_number)}: ${escapeHtml(excerpt)}</option>`;
                         });
                         copyPickerHtml = `
                             <div style="margin-top: 6px; display: flex; gap: 8px; align-items: center;">
@@ -435,10 +435,10 @@ function createCriterionCard(crit, copySources) {
                 }
 
                 subCriteriaHtml += `
-                    <div class="criterion-header">Item ${sc.item_number}</div>
+                    <div class="criterion-header">Item ${escapeHtml(sc.item_number)}</div>
                     ${scClonedBadgeHtml}
-                    <div class="question-text">${sc.question_text}</div>
-                    <textarea id="response-${sc.id}" onblur="saveResponse('${sc.id}')" oninput="updateWordCount('${sc.id}')">${sc.response.narrative_text || ""}</textarea>
+                    <div class="question-text">${escapeHtml(sc.question_text)}</div>
+                    <textarea id="response-${sc.id}" onblur="saveResponse('${sc.id}')" oninput="updateWordCount('${sc.id}')">${escapeHtml(sc.response.narrative_text)}</textarea>
                     <div class="word-count" id="wc-${sc.id}">${wordCount(sc.response.narrative_text)} words</div>
                     <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                         ${draftButtonHtml}
@@ -460,9 +460,9 @@ function createCriterionCard(crit, copySources) {
 
     if (crit.answer_type === "table_rows") {
         card.innerHTML = `
-            <div class="criterion-header">Criterion ${crit.item_number} (${crit.id})</div>
+            <div class="criterion-header">Criterion ${escapeHtml(crit.item_number)} (${escapeHtml(crit.id)})</div>
             ${topClonedBadgeHtml}
-            <div class="question-text">${crit.question_text}</div>
+            <div class="question-text">${escapeHtml(crit.question_text)}</div>
             <div id="table-container-${crit.id}">Loading table...</div>
             <div id="status-${crit.id}" class="save-indicator"></div>
             ${subCriteriaHtml}
@@ -470,9 +470,9 @@ function createCriterionCard(crit, copySources) {
         setTimeout(() => loadTableRows(applicationId, crit.id, crit.table_columns), 0);
     } else if (crit.answer_type === "exhibit") {
         card.innerHTML = `
-            <div class="criterion-header">Criterion ${crit.item_number} (${crit.id})</div>
+            <div class="criterion-header">Criterion ${escapeHtml(crit.item_number)} (${escapeHtml(crit.id)})</div>
             ${topClonedBadgeHtml}
-            <div class="question-text">${crit.question_text}</div>
+            <div class="question-text">${escapeHtml(crit.question_text)}</div>
             <div id="exhibit-container-${crit.id}">Loading attachments...</div>
             <div id="status-${crit.id}" class="save-indicator"></div>
             ${subCriteriaHtml}
@@ -494,7 +494,7 @@ function createCriterionCard(crit, copySources) {
                     if (excerpt.length > 50) {
                         excerpt = excerpt.substring(0, 47) + "...";
                     }
-                    optionsHtml += `<option value="${src.id}">Item ${src.item_number}: ${excerpt}</option>`;
+                    optionsHtml += `<option value="${escapeHtml(src.id)}">Item ${escapeHtml(src.item_number)}: ${escapeHtml(excerpt)}</option>`;
                 });
                 topCopyPickerHtml = `
                     <div style="margin-top: 6px; display: flex; gap: 8px; align-items: center;">
@@ -508,11 +508,11 @@ function createCriterionCard(crit, copySources) {
         }
 
         card.innerHTML = `
-            <div class="criterion-header">Criterion ${crit.item_number} (${crit.id})</div>
+            <div class="criterion-header">Criterion ${escapeHtml(crit.item_number)} (${escapeHtml(crit.id)})</div>
             ${topClonedBadgeHtml}
-            <div class="question-text">${crit.question_text}</div>
+            <div class="question-text">${escapeHtml(crit.question_text)}</div>
             ${subCriteriaChecklistHtml(crit)}
-            <textarea id="response-${crit.id}" onblur="saveResponse('${crit.id}')" oninput="updateWordCount('${crit.id}')">${crit.response.narrative_text || ""}</textarea>
+            <textarea id="response-${crit.id}" onblur="saveResponse('${crit.id}')" oninput="updateWordCount('${crit.id}')">${escapeHtml(crit.response.narrative_text)}</textarea>
             <div class="word-count" id="wc-${crit.id}">${wordCount(crit.response.narrative_text)} words</div>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 ${topDraftButtonHtml}
@@ -586,7 +586,7 @@ function renderExhibitEditor(appId, criterionId, files) {
             html += `
                 <div style="display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 6px 10px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 13px;">
                     <span>📎 <b>${escapeHtml(f.filename)}</b> (${Math.round(f.file_size_bytes / 1024)} KB)</span>
-                    <button type="button" onclick="deleteExhibit('${appId}', '${criterionId}', ${f.id})" style="background: none; border: none; color: #dc2626; cursor: pointer; font-weight: bold; font-size: 12px;">Delete</button>
+                    <button type="button" onclick="deleteExhibit('${appId}', '${criterionId}', ${Number(f.id)})" style="background: none; border: none; color: #dc2626; cursor: pointer; font-weight: bold; font-size: 12px;">Delete</button>
                 </div>
             `;
         });
