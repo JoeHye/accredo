@@ -15,6 +15,8 @@ from app.report_generator import generate_report
 import httpx
 from google import genai
 from app.guidance import check_citations
+from app.services import draft_context
+from pydantic import ValidationError
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 
@@ -272,6 +274,8 @@ def get_user_applications():
             "institution_name": app.portfolio.institution_name if app.portfolio else None,
             "founding_year": app.portfolio.founding_year if app.portfolio else None,
             "mission_statement": app.portfolio.mission_statement if app.portfolio else None,
+            "enforce_assignments": bool(app.enforce_assignments),
+            "is_owner": bool(app.portfolio and app.portfolio.owner_user_id == current_user.id),
             "created_at": app.created_at.isoformat(),
             "updated_at": app.updated_at.isoformat() if app.updated_at else None
         } for app in combined_apps]
@@ -855,53 +859,20 @@ def draft_narrative_response(application_id, criterion_id):
                 "details": "Missing required environment variables GOOGLE_CLOUD_PROJECT or GOOGLE_CLOUD_LOCATION."
             }), 503
 
-        # 1. Ground in onboarding data from portfolio
+        # Grounding: institution profile, the subsection's exhibits, related answers (same subsection and
+        # Section I), the 34 CFR index and the 91 FR 79690 prohibitions (app/services/draft_context.py).
+        from app.citation_scan_routes import _retriever
+        from app.services.exhibit_text import exhibit_text
         portfolio = db.session.get(Portfolio, app_record.portfolio_id)
-        known_facts_lines = []
-        if portfolio:
-            if portfolio.institution_name:
-                known_facts_lines.append(f"Name: {portfolio.institution_name}")
-            if portfolio.founding_year:
-                known_facts_lines.append(f"Founded: {portfolio.founding_year}")
-            if portfolio.mission_statement:
-                known_facts_lines.append(f"Mission: {portfolio.mission_statement}")
+        try:
+            ctx = draft_context.gather(db, app_record, criterion, portfolio, _retriever(), exhibit_text)
+        except ValidationError:
+            return jsonify({"error": "The saved institution profile could not be read",
+                            "code": "profile_invalid"}), 500
 
-        onboarding_context = ""
-        if known_facts_lines:
-            onboarding_context = "Known facts about this institution: " + ". ".join(known_facts_lines) + "."
-
-        # 2. Ground in same-application answers (same section_code and subsection_code, non-empty narrative)
-        same_sub_criteria = Criterion.query.filter_by(
-            standard_pack_id=app_record.standard_pack_id,
-            section_code=criterion.section_code,
-            subsection_code=criterion.subsection_code
-        ).all()
-
-        other_crit_ids = [c.id for c in same_sub_criteria if c.id != criterion.id]
-        other_responses = Response.query.filter(
-            Response.application_id == application_id,
-            Response.criterion_id.in_(other_crit_ids),
-            Response.narrative_text != None,
-            Response.narrative_text != ""
-        ).limit(5).all()
-
-        other_resp_map = {r.criterion_id: r.narrative_text for r in other_responses}
-        context_excerpts = []
-        for c in same_sub_criteria:
-            if c.id in other_resp_map and len(context_excerpts) < 5:
-                ans = other_resp_map[c.id].strip()
-                if len(ans) > 150:
-                    ans = ans[:147] + "..."
-                context_excerpts.append(f"- [{c.question_text}]: {ans}")
-
-        same_app_context = ""
-        if context_excerpts:
-            same_app_context = "For context, this school has already answered related questions in this section as follows:\n" + "\n".join(context_excerpts)
-
-        # 3. Section-aware tone
         tone_instruction = SECTION_TONE_GUIDANCE.get(criterion.section_code, "Use clear, professional, policy-appropriate language.")
 
-        # 4. Unknowable-fact detection & trigger phrases
+        # Unknowable-fact detection & trigger phrases
         trigger_phrases = [
             "state specific", "state law", "state requirement", "licensure requirement",
             "legal requirement", "government requirement", "regulation", "statute",
@@ -910,47 +881,9 @@ def draft_narrative_response(application_id, criterion_id):
         q_text_lower = criterion.question_text.lower()
         is_guidance_mode = any(phrase in q_text_lower for phrase in trigger_phrases)
 
-        sub_criteria_text = ""
         sub_crits = Criterion.query.filter_by(parent_id=criterion.id).order_by(Criterion.sort_order).all()
-        if sub_crits:
-            sub_items_list = [f"- Item {sc.item_number}: {sc.question_text}" for sc in sub_crits]
-            sub_criteria_text = "\nSub-criteria to address:\n" + "\n".join(sub_items_list)
-
-        anti_fabrication = (
-            "Never invent or guess at: dollar amounts, staff or faculty names, specific dates beyond what is explicitly "
-            "provided above, percentages or statistics, specific policy or regulation citations, exact page/document references. "
-            "If specific information is needed that isn't provided above, write generic placeholder language like '[specific amount]' "
-            "rather than inventing a plausible-sounding number."
-        )
-
-        if is_guidance_mode:
-            prompt = (
-                f"You are an expert compliance consultant assisting an educational institution in drafting their ACCSC accreditation self-evaluation report.\n"
-                f"This question asks for external regulatory, statutory, or state-specific legal facts that Accredo's internal data cannot supply.\n\n"
-                f"Criterion Question: {criterion.question_text}\n"
-                f"{sub_criteria_text}\n\n"
-                f"{onboarding_context}\n"
-                f"{same_app_context}\n\n"
-                f"Tone guidance: {tone_instruction}\n\n"
-                f"Instructions:\n"
-                f"- Do not attempt to draft an answer. Instead, generate a short bulleted 'what to research and include' guidance list (3-5 bullets) specific to this question.\n"
-                f"- Explicitly do NOT invent or guess at any actual regulation, citation, or legal requirement — only describe the SHAPE of information needed.\n"
-                f"- {anti_fabrication}"
-            )
-        else:
-            prompt = (
-                f"You are an expert compliance consultant assisting an educational institution in drafting their ACCSC accreditation self-evaluation report.\n"
-                f"Write a professional, thorough, and plausible starting narrative answer for the following accreditation criterion.\n\n"
-                f"Criterion Question: {criterion.question_text}\n"
-                f"{sub_criteria_text}\n\n"
-                f"{onboarding_context}\n"
-                f"{same_app_context}\n\n"
-                f"Tone guidance: {tone_instruction}\n\n"
-                f"Instructions:\n"
-                f"- Write generic, editable placeholder-style professional language.\n"
-                f"- {anti_fabrication}\n"
-                f"- Provide structured paragraphs that the compliance team can review, refine, and populate with their actual institutional data."
-            )
+        prompt = draft_context.build_prompt(criterion, sub_crits, ctx, tone_instruction, is_guidance_mode)
+        logger.info(f"Draft context for app {application_id}, criterion {criterion_id}: {json.dumps(ctx.summary)}")
 
         try:
             client = genai.Client(
@@ -1016,7 +949,8 @@ def draft_narrative_response(application_id, criterion_id):
                 "criterion_id": criterion_id,
                 "draft_text": draft_text,
                 "generated_at": generated_at,
-                "citation_warnings": citation_warnings
+                "citation_warnings": citation_warnings,
+                "context": ctx.summary
             }), 200
 
         except genai_errors.APIError as g_err:

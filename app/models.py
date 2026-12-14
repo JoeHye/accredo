@@ -71,6 +71,9 @@ class Portfolio(db.Model):
     institution_name = db.Column(db.String(255), nullable=True)
     founding_year = db.Column(db.Integer, nullable=True)
     mission_statement = db.Column(db.Text, nullable=True)
+    # Editable institution profile (app/grounding.py validates it; migration 0006). The three columns
+    # above are kept in step with the profile's fields of the same name.
+    grounding_profile = db.Column(JSONType, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     applications = db.relationship("Application", backref="portfolio", cascade="all, delete-orphan", lazy=True)

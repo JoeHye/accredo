@@ -7,6 +7,7 @@ let isCurrentAppEmpty = true;
 let currentApplicationDueDate = null;
 let currentSubsectionsList = [];
 const recentlyClonedCriterionIds = new Set();
+let currentApplicationInfo = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
     try {
@@ -39,7 +40,9 @@ async function initializeApplication() {
     const currentApp = apps.find(a => a.id === applicationId);
     if (currentApp) {
         currentApplicationDueDate = currentApp.due_date || null;
+        currentApplicationInfo = currentApp;
     }
+    setToolbarEnabled(true);
     renderDueDateDisplay();
 
     await loadCompleteness();
@@ -890,6 +893,8 @@ async function draftAnswer(criterionId) {
         }
 
         textarea.value = result.draft_text || "";
+        renderDraftNotes(criterionId, result);
+        await saveResponse(criterionId);   // keep the draft even if the user never leaves the box
     } catch (err) {
         console.error("Drafting error:", err);
         if (errSpan) {
@@ -1216,4 +1221,438 @@ async function generateReport() {
         statusDiv.style.color = "#f87171";
         statusDiv.textContent = `Failed: ${err.message}`;
     }
+}
+
+// ---------- Toolbar, modal shell ----------
+
+function setToolbarEnabled(enabled) {
+    ["btn-institution-profile", "btn-scan-citations", "btn-scan-full-ser", "btn-team-assignments"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = !enabled;
+    });
+}
+
+function openModal(title, html) {
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-body").innerHTML = html;
+    document.getElementById("modal-backdrop").classList.add("open");
+}
+
+function closeModal() {
+    document.getElementById("modal-backdrop").classList.remove("open");
+    document.getElementById("modal-body").innerHTML = "";
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        const backdrop = document.getElementById("modal-backdrop");
+        if (backdrop && backdrop.classList.contains("open")) closeModal();
+    }
+});
+
+function setModalStatus(id, message, kind) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = kind === "error" ? "save-indicator save-error" : kind === "ok" ? "save-indicator save-success" : "save-indicator save-saving";
+    el.textContent = message;
+}
+
+// ---------- Draft-Assist notes: citation warnings and what grounded the draft ----------
+
+function renderDraftNotes(criterionId, result) {
+    const textarea = document.getElementById(`response-${criterionId}`);
+    if (!textarea) return;
+    let box = document.getElementById(`draft-notes-${criterionId}`);
+    if (!box) {
+        box = document.createElement("div");
+        box.id = `draft-notes-${criterionId}`;
+        box.className = "citation-warnings";
+        textarea.insertAdjacentElement("afterend", box);
+    }
+    box.innerHTML = draftNotesHtml(result);
+}
+
+function draftNotesHtml(result) {
+    const warnings = result.citation_warnings || [];
+    let html = "";
+    if (warnings.length) {
+        html += `<div class="finding"><b>⚠ This draft cites guidance rescinded by 91 FR 79690.</b> Replace these references before submitting:<ul style="margin: 6px 0 0 18px; padding: 0;">`;
+        warnings.forEach(w => {
+            const surviving = (w.rely_instead_on || []).join("; ");
+            html += `<li><b>${escapeHtml(w.guidance_id)}</b>: ${escapeHtml(w.title || "")}` +
+                (w.matched_text ? ` <span class="muted">(matched “${escapeHtml(w.matched_text)}”)</span>` : "") +
+                (surviving ? `<br><span class="muted">Cite instead: ${escapeHtml(surviving)}</span>` : "") + `</li>`;
+        });
+        html += `</ul></div>`;
+    }
+    const ctx = result.context;
+    if (ctx) {
+        const exhibits = (ctx.exhibits || []).map(e => `${escapeHtml(e.filename)} (${escapeHtml(e.text)})`).join(", ") || "none";
+        const cfr = ctx.cfr || {};
+        const cfrText = cfr.status === "ok" && (cfr.citations || []).length
+            ? escapeHtml(cfr.citations.join(", "))
+            : `${escapeHtml(cfr.status || "unknown")}${cfr.reason ? " — " + escapeHtml(cfr.reason) : ""}`;
+        const related = ctx.related_answers || {};
+        html += `<div class="muted" style="margin-top: 4px;">Grounded on: ${ctx.profile_facts || 0} profile fact(s) · ` +
+            `${related.same_subsection || 0} related answer(s) here, ${related.section_i || 0} from Section I · ` +
+            `exhibits: ${exhibits} · 34 CFR: ${cfrText}` +
+            (ctx.profile_facts ? "" : ` · <a href="#" onclick="openInstitutionProfile(); return false;">add your Institution Profile</a> for better drafts`) +
+            `</div>`;
+    }
+    return html;
+}
+
+// ---------- Institution Profile ----------
+
+const LEADERSHIP_FIELDS = [
+    ["alo", "Accreditation Liaison Officer (ALO)"],
+    ["campus_director", "Campus Director"],
+    ["academic_dean", "Academic Dean / Director of Education"],
+    ["financial_aid", "Financial Aid Director"],
+    ["career_services", "Career Services Director"],
+];
+const DELIVERY_MODES = ["", "Residential", "Blended", "Distance"];
+
+async function openInstitutionProfile() {
+    if (!applicationId) return;
+    openModal("Institution Profile", `<p class="muted">Loading profile…</p>`);
+    try {
+        const response = await fetch(`/api/applications/${applicationId}/grounding`);
+        if (!response.ok) throw await readApiError(response, "Could not load the profile");
+        const data = await response.json();
+        document.getElementById("modal-body").innerHTML = profileFormHtml(data.profile, data.can_edit);
+    } catch (err) {
+        document.getElementById("modal-body").innerHTML = `<p class="save-error">${escapeHtml(err.message)}</p>`;
+    }
+}
+
+function profileFormHtml(p, canEdit) {
+    const ro = canEdit ? "" : "disabled";
+    const v = (x) => escapeHtml(x === null || x === undefined ? "" : x);
+    let html = `<p class="muted">These facts ground every AI draft. ${canEdit ? "Changes apply to all of your applications." : "Only the application owner can edit this profile."}</p>
+        <div class="modal-grid">
+            <div class="modal-field"><label for="gp-name">Institution name</label><input id="gp-name" value="${v(p.institution_name)}" maxlength="255" ${ro}></div>
+            <div class="modal-field"><label for="gp-year">Founding year</label><input id="gp-year" type="number" min="1800" value="${v(p.founding_year)}" ${ro}></div>
+            <div class="modal-field"><label for="gp-agency">State licensing agency</label><input id="gp-agency" value="${v(p.state_licensing_agency)}" maxlength="255" ${ro}></div>
+            <div class="modal-field"><label for="gp-type">ACCSC application type</label><select id="gp-type" ${ro}>
+                ${["", "Initial", "Renewal"].map(t => `<option value="${t}" ${p.accreditation_type === t || (!p.accreditation_type && !t) ? "selected" : ""}>${t || "—"}</option>`).join("")}
+            </select></div>
+        </div>
+        <div class="modal-field"><label for="gp-mission">Mission statement</label><textarea id="gp-mission" maxlength="5000" ${ro}>${v(p.mission_statement)}</textarea></div>
+
+        <div class="modal-section"><h4>Campus locations</h4>
+            <table class="row-table" id="gp-locations"><thead><tr><th>City</th><th>State</th><th></th></tr></thead><tbody>
+            ${(p.campus_locations || []).map(c => locationRowHtml(c, ro)).join("")}
+            </tbody></table>
+            ${canEdit ? `<button type="button" class="btn-light" style="margin-top: 6px;" onclick="addProfileRow('gp-locations', locationRowHtml({}, ''))">+ Add location</button>` : ""}
+        </div>
+
+        <div class="modal-section"><h4>Programs</h4>
+            <table class="row-table" id="gp-programs"><thead><tr><th>Program name</th><th>Credential</th><th>Clock hrs</th><th>Credit hrs</th><th>Delivery</th><th></th></tr></thead><tbody>
+            ${(p.programs || []).map(pr => programRowHtml(pr, ro)).join("")}
+            </tbody></table>
+            ${canEdit ? `<button type="button" class="btn-light" style="margin-top: 6px;" onclick="addProfileRow('gp-programs', programRowHtml({}, ''))">+ Add program</button>` : ""}
+        </div>
+
+        <div class="modal-section"><h4>Key leadership</h4><div class="modal-grid">
+            ${LEADERSHIP_FIELDS.map(([key, label]) => {
+                const person = (p.key_leadership || {})[key] || {};
+                return `<div class="modal-field"><label for="gp-lead-${key}">${escapeHtml(label)}</label>
+                    <input id="gp-lead-${key}" placeholder="Name" value="${v(person.name)}" maxlength="255" ${ro}>
+                    <input id="gp-lead-${key}-email" placeholder="Email (optional, not sent to AI)" value="${v(person.email)}" maxlength="255" style="margin-top: 4px;" ${ro}></div>`;
+            }).join("")}
+        </div></div>
+
+        <div class="modal-section modal-field"><label for="gp-notes">Institutional notes (anything else drafts should know)</label>
+            <textarea id="gp-notes" maxlength="4000" ${ro}>${v(p.institutional_notes)}</textarea></div>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+            ${canEdit ? `<button type="button" class="btn-primary" onclick="saveInstitutionProfile()">Save profile</button>` : ""}
+            <span id="gp-status" class="save-indicator"></span>
+        </div>`;
+    return html;
+}
+
+function locationRowHtml(c, ro) {
+    const v = (x) => escapeHtml(x === null || x === undefined ? "" : x);
+    return `<tr><td><input data-k="city" value="${v(c.city)}" maxlength="100" ${ro}></td>
+        <td><input data-k="state" value="${v(c.state)}" maxlength="50" ${ro}></td>
+        <td>${ro ? "" : `<button type="button" class="btn-danger" onclick="this.closest('tr').remove()" aria-label="Remove location">×</button>`}</td></tr>`;
+}
+
+function programRowHtml(pr, ro) {
+    const v = (x) => escapeHtml(x === null || x === undefined ? "" : x);
+    return `<tr><td><input data-k="name" value="${v(pr.name)}" maxlength="255" ${ro}></td>
+        <td><input data-k="credential" value="${v(pr.credential)}" maxlength="100" placeholder="Diploma, AOS…" ${ro}></td>
+        <td><input data-k="clock_hours" type="number" min="0" value="${v(pr.clock_hours)}" ${ro}></td>
+        <td><input data-k="credit_hours" type="number" min="0" step="0.5" value="${v(pr.credit_hours)}" ${ro}></td>
+        <td><select data-k="delivery_mode" ${ro}>${DELIVERY_MODES.map(m => `<option value="${m}" ${pr.delivery_mode === m || (!pr.delivery_mode && !m) ? "selected" : ""}>${m || "—"}</option>`).join("")}</select></td>
+        <td>${ro ? "" : `<button type="button" class="btn-danger" onclick="this.closest('tr').remove()" aria-label="Remove program">×</button>`}</td></tr>`;
+}
+
+function addProfileRow(tableId, rowHtml) {
+    document.querySelector(`#${tableId} tbody`).insertAdjacentHTML("beforeend", rowHtml);
+}
+
+function readRows(tableId, numeric) {
+    const rows = [];
+    document.querySelectorAll(`#${tableId} tbody tr`).forEach(tr => {
+        const row = {};
+        let any = false;
+        tr.querySelectorAll("[data-k]").forEach(el => {
+            const k = el.getAttribute("data-k");
+            let val = el.value.trim();
+            if (val !== "") any = true;
+            if (numeric.includes(k)) val = val === "" ? null : Number(val);
+            else if (val === "") val = null;
+            row[k] = val;
+        });
+        if (any) rows.push(row);
+    });
+    return rows;
+}
+
+function collectProfile() {
+    const val = (id) => { const x = document.getElementById(id).value.trim(); return x === "" ? null : x; };
+    const year = val("gp-year");
+    const leadership = {};
+    LEADERSHIP_FIELDS.forEach(([key]) => {
+        leadership[key] = { name: val(`gp-lead-${key}`), email: val(`gp-lead-${key}-email`) };
+    });
+    return {
+        institution_name: val("gp-name"),
+        founding_year: year === null ? null : Number(year),
+        mission_statement: val("gp-mission"),
+        state_licensing_agency: val("gp-agency"),
+        accreditation_type: val("gp-type"),
+        campus_locations: readRows("gp-locations", []),
+        programs: readRows("gp-programs", ["clock_hours", "credit_hours"]),
+        key_leadership: leadership,
+        institutional_notes: val("gp-notes"),
+    };
+}
+
+async function saveInstitutionProfile() {
+    setModalStatus("gp-status", "Saving…");
+    try {
+        const response = await fetch(`/api/applications/${applicationId}/grounding`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ profile: collectProfile() }),
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            const details = (body.details || []).map(d => `${d.loc.join(".")}: ${d.msg}`).join("; ");
+            throw new Error((body.error || `Save failed (HTTP ${response.status})`) + (details ? ` — ${details}` : ""));
+        }
+        setModalStatus("gp-status", `Saved at ${new Date().toLocaleTimeString()}`, "ok");
+    } catch (err) {
+        setModalStatus("gp-status", err.message, "error");
+    }
+}
+
+// ---------- Citation scanner (91 FR 79690 + 34 CFR) ----------
+
+function openCitationScanner() {
+    if (!applicationId) return;
+    openModal("Scan Citations", `
+        <p class="muted">Paste a policy, catalog excerpt or SER narrative. Accredo flags guidance rescinded by 91 FR 79690 (Dear Colleague Letters, OCTAE memos, OCR guidance) and suggests the 34 CFR sections still in force. Personal data is masked before any lookup; the text itself is not stored.</p>
+        <div class="modal-field"><label for="scan-text">Text to scan</label><textarea id="scan-text" style="height: 160px;" maxlength="200000"></textarea></div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <button type="button" class="btn-primary" onclick="runCitationScan()">Scan</button>
+            <button type="button" class="btn-light" onclick="scanFullSer()">Scan Full SER instead</button>
+            <span id="scan-status" class="save-indicator"></span>
+        </div>
+        <div id="scan-results" style="margin-top: 12px;"></div>`);
+}
+
+async function runCitationScan() {
+    const text = document.getElementById("scan-text").value;
+    if (!text.trim()) { setModalStatus("scan-status", "Paste some text first.", "error"); return; }
+    setModalStatus("scan-status", "Scanning…");
+    try {
+        const response = await fetch("/api/v1/compliance/scan-citations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: text, application_id: applicationId }),
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.error || `Scan failed (HTTP ${response.status})`);
+        setModalStatus("scan-status", `${body.flagged_count} rescinded reference(s) found`, body.flagged_count ? "error" : "ok");
+        document.getElementById("scan-results").innerHTML = scanResultsHtml(body);
+    } catch (err) {
+        setModalStatus("scan-status", err.message, "error");
+    }
+}
+
+function scanResultsHtml(body) {
+    if (!body.findings.length) {
+        return `<div class="finding-ok">No guidance rescinded by ${escapeHtml(body.notice.citation)} was cited.</div>`;
+    }
+    let html = "";
+    body.findings.forEach(f => {
+        html += `<div class="finding"><b>${escapeHtml(f.guidance_id)}</b> — ${escapeHtml(f.title)}<br>
+            <span class="muted">Matched “${escapeHtml(f.matched_text)}” · ${escapeHtml(f.status)}${f.rescission_date ? " " + escapeHtml(f.rescission_date) : ""} · ${escapeHtml(f.notice)}</span><br>
+            ${escapeHtml(f.rescission_rationale)}`;
+        if ((f.notice_named_authority || []).length) {
+            html += `<br><b>Authority named by the notice:</b> ${escapeHtml(f.notice_named_authority.join("; "))}`;
+        }
+        if ((f.surviving_cfr || []).length) {
+            html += `<br><b>34 CFR sections to re-anchor to:</b><ul style="margin: 4px 0 0 18px; padding: 0;">` +
+                f.surviving_cfr.map(h => `<li>${escapeHtml(h.citation)} ${escapeHtml(h.heading)} <span class="muted">(similarity ${h.score})</span></li>`).join("") + `</ul>`;
+        }
+        html += `</div>`;
+    });
+    const sem = body.semantic || {};
+    html += `<p class="muted">34 CFR lookup: ${escapeHtml(sem.status || "")}${sem.reason ? " — " + escapeHtml(sem.reason) : ""}${sem.ecfr_snapshot_date ? ` (eCFR ${escapeHtml(sem.ecfr_snapshot_date)})` : ""}. Suggestions are not a legal determination.</p>`;
+    return html;
+}
+
+async function scanFullSer() {
+    if (!applicationId) return;
+    openModal("Scan Full SER", `<p class="muted">Checking every saved narrative…</p>`);
+    try {
+        const response = await fetch(`/api/applications/${applicationId}/citation-check`);
+        if (!response.ok) throw await readApiError(response, "The SER scan failed");
+        const body = await response.json();
+        let html = `<p><b>${body.narratives_checked}</b> narrative(s) checked against ${escapeHtml(body.notice.citation)}: <b>${body.dead_citations}</b> rescinded reference(s).</p>`;
+        if (!body.items.length) {
+            html += `<div class="finding-ok">No rescinded guidance or 34 CFR anchors found in saved answers.</div>`;
+        }
+        body.items.forEach(item => {
+            const where = `${escapeHtml(item.section_code)}${item.subsection_code ? "." + escapeHtml(item.subsection_code) : ""} item ${escapeHtml(item.item_number || "")}`;
+            if (item.rescinded.length) {
+                html += `<div class="finding"><b>${where}</b><ul style="margin: 4px 0 0 18px; padding: 0;">` +
+                    item.rescinded.map(r => `<li><b>${escapeHtml(r.guidance_id)}</b>: ${escapeHtml(r.title || "")}${(r.rely_instead_on || []).length ? `<br><span class="muted">Cite instead: ${escapeHtml(r.rely_instead_on.join("; "))}</span>` : ""}</li>`).join("") +
+                    `</ul></div>`;
+            }
+            if (item.anchors.length) {
+                html += `<div class="finding-ok"><b>${where}</b> cites ${item.anchors.map(a => escapeHtml(a.citation)).join(", ")}</div>`;
+            }
+        });
+        document.getElementById("modal-body").innerHTML = html;
+    } catch (err) {
+        document.getElementById("modal-body").innerHTML = `<p class="save-error">${escapeHtml(err.message)}</p>`;
+    }
+}
+
+// ---------- Team & section assignments ----------
+
+async function openTeamAssignments() {
+    if (!applicationId) return;
+    openModal("Team & Assignments", `<p class="muted">Loading team…</p>`);
+    await renderTeamAssignments();
+}
+
+async function renderTeamAssignments(statusMessage, statusKind) {
+    const body = document.getElementById("modal-body");
+    try {
+        const [membersRes, assignRes, subsRes, appsRes] = await Promise.all([
+            fetch(`/api/applications/${applicationId}/members`),
+            fetch(`/api/applications/${applicationId}/assignments`),
+            fetch(`/api/applications/${applicationId}/subsections`),
+            fetch("/api/applications"),
+        ]);
+        for (const r of [membersRes, assignRes, subsRes, appsRes]) {
+            if (!r.ok) throw await readApiError(r, "Could not load the team");
+        }
+        const members = await membersRes.json();
+        const assignments = await assignRes.json();
+        const subsections = await subsRes.json();
+        const apps = await appsRes.json();
+        const app = apps.find(a => a.id === applicationId) || {};
+        const isOwner = !!app.is_owner;
+        const byKey = {};
+        assignments.forEach(a => { byKey[`${a.section_code}|${a.subsection_code || ""}`] = a; });
+
+        let html = `<div class="modal-section" style="border-top: none; margin-top: 0; padding-top: 0;"><h4>Team members</h4>
+            <table class="row-table"><thead><tr><th>Email</th><th>Role</th><th></th></tr></thead><tbody>` +
+            members.map(m => `<tr><td>${escapeHtml(m.email || "")}</td><td>${escapeHtml(m.role)}</td>
+                <td>${isOwner && m.role !== "owner" ? `<button type="button" class="btn-danger" onclick="removeTeamMember(${Number(m.user_id)})">Remove</button>` : ""}</td></tr>`).join("") +
+            `</tbody></table>`;
+        if (isOwner) {
+            html += `<div style="display: flex; gap: 8px; margin-top: 8px;">
+                <input id="team-email" type="email" placeholder="colleague@school.edu" style="flex: 1; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                <button type="button" class="btn-primary" onclick="addTeamMember()">Add member</button></div>
+                <p class="muted">The person must already have an Accredo account (an invite link from your administrator).</p>`;
+        }
+        html += `</div><div class="modal-section"><h4>Section assignments</h4>`;
+        if (isOwner) {
+            html += `<label style="display: block; margin-bottom: 8px;"><input type="checkbox" id="enforce-assignments" ${app.enforce_assignments ? "checked" : ""} onchange="setAssignmentMode(this.checked)">
+                Only the assigned person (and the owner) may edit an assigned subsection</label>`;
+        } else {
+            html += `<p class="muted">Assignment mode: ${app.enforce_assignments ? "enforced" : "advisory"}. Only the owner can change assignments.</p>`;
+        }
+        html += `<table class="row-table"><thead><tr><th>Subsection</th><th>Assigned to</th><th></th></tr></thead><tbody>`;
+        subsections.forEach(s => {
+            const key = `${s.section_code}|${s.subsection_code || ""}`;
+            const current = byKey[key];
+            const label = `${escapeHtml(s.section_code)}${s.subsection_code ? "." + escapeHtml(s.subsection_code) : ""} ${escapeHtml(s.subsection_name || s.section_name || "")}`;
+            let cell;
+            if (isOwner) {
+                cell = `<select data-section="${escapeHtml(s.section_code)}" data-subsection="${escapeHtml(s.subsection_code || "")}" onchange="saveAssignment(this)">
+                    <option value="">— Unassigned —</option>` +
+                    members.map(m => `<option value="${Number(m.user_id)}" ${current && current.assigned_user_id === m.user_id ? "selected" : ""}>${escapeHtml(m.email || "")}</option>`).join("") +
+                    `</select>`;
+            } else {
+                cell = current ? escapeHtml(current.email) : `<span class="muted">Unassigned</span>`;
+            }
+            html += `<tr><td>${label}</td><td>${cell}</td><td>${isOwner && current ? `<button type="button" class="btn-danger" onclick="deleteAssignment(${Number(current.id)})">Clear</button>` : ""}</td></tr>`;
+        });
+        html += `</tbody></table></div><div id="team-status" class="save-indicator" style="margin-top: 8px;"></div>`;
+        body.innerHTML = html;
+        if (statusMessage) setModalStatus("team-status", statusMessage, statusKind);
+    } catch (err) {
+        body.innerHTML = `<p class="save-error">${escapeHtml(err.message)}</p>`;
+    }
+}
+
+async function teamRequest(url, options, okMessage) {
+    setModalStatus("team-status", "Saving…");
+    try {
+        const response = await fetch(url, options);
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.message || body.error || `Request failed (HTTP ${response.status})`);
+        await renderTeamAssignments(okMessage, "ok");
+        loadSubsections();
+    } catch (err) {
+        setModalStatus("team-status", err.message, "error");
+    }
+}
+
+function addTeamMember() {
+    const email = document.getElementById("team-email").value.trim();
+    if (!email) { setModalStatus("team-status", "Enter an email address.", "error"); return; }
+    teamRequest(`/api/applications/${applicationId}/share`,
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email }) },
+        `Added ${email}`);
+}
+
+function removeTeamMember(userId) {
+    if (!confirm("Remove this member from the application?")) return;
+    teamRequest(`/api/applications/${applicationId}/members/${userId}`, { method: "DELETE" }, "Member removed");
+}
+
+function saveAssignment(select) {
+    const section = select.getAttribute("data-section");
+    const subsection = select.getAttribute("data-subsection") || null;
+    if (!select.value) {
+        const current = select.closest("tr").querySelector(".btn-danger");
+        if (current) current.click();
+        return;
+    }
+    teamRequest(`/api/applications/${applicationId}/assignments`, {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ section_code: section, subsection_code: subsection, assigned_user_id: Number(select.value) }),
+    }, "Assignment saved");
+}
+
+function deleteAssignment(assignmentId) {
+    teamRequest(`/api/applications/${applicationId}/assignments/${assignmentId}`, { method: "DELETE" }, "Assignment cleared");
+}
+
+function setAssignmentMode(enforce) {
+    teamRequest(`/api/applications/${applicationId}/assignment-mode`, {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enforce_assignments: enforce }),
+    }, enforce ? "Assignments are now enforced" : "Assignments are now advisory");
 }

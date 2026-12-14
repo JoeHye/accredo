@@ -93,11 +93,13 @@ def create_app(skip_schema_check=False):
     from app.compliance_routes import compliance_bp
     from app.citation_routes import citation_bp
     from app.citation_scan_routes import scan_bp
+    from app.grounding import grounding_bp
 
     app.register_blueprint(wizard_bp)
     app.register_blueprint(compliance_bp)
     app.register_blueprint(citation_bp)
     app.register_blueprint(scan_bp)
+    app.register_blueprint(grounding_bp)
     app.register_blueprint(exhibit_bp)
     app.register_blueprint(auth_bp)
     @app.errorhandler(413)
