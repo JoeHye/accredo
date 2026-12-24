@@ -7,6 +7,10 @@ from app.models import Users
 from app.invites import InviteError, accept_invite, find_invite
 logger = logging.getLogger(__name__)
 auth_bp = Blueprint("auth", __name__, template_folder="templates")
+@auth_bp.route("/", methods=["GET"])
+def root():
+    """accredoflow.com itself: the login page, which sends a signed-in user on to the wizard."""
+    return redirect(url_for("auth.login_page"))
 @auth_bp.route("/login", methods=["GET"])
 def login_page():
     if current_user.is_authenticated:

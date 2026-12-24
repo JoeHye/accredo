@@ -1,7 +1,7 @@
 """Admin: issue single-use, 48-hour password-setup links (app/invites.py). No password is ever chosen here.
 
     python scripts/create_invite.py --email devon@school.edu [--email priya@school.edu ...]
-                                    [--base-url https://accredo-mdoxyzgrma-uc.a.run.app] [--reset]
+                                    [--base-url https://accredoflow.com] [--reset]
 
 Creates each user (without a password) if absent and prints one line per email:
     INVITE <email> <url> expires <UTC time> (new user | existing user)
@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-DEFAULT_BASE_URL = "https://accredo-mdoxyzgrma-uc.a.run.app"
+DEFAULT_BASE_URL = "https://accredoflow.com"
 
 
 def main(argv=None):

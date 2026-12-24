@@ -190,6 +190,17 @@ def test_invited_user_can_run_the_citation_check(app):
     assert "91 FR 79690" in finding["notice"]
 
 
+def test_root_goes_to_login(app):
+    r = app.test_client().get("/")
+    assert r.status_code == 302 and r.headers["Location"] == "/login"
+
+
+def test_cli_default_link_is_on_the_public_domain(app, capsys):
+    from scripts import create_invite as cli
+    assert cli.main(["--email", "new@school.edu"]) == 0
+    assert "INVITE new@school.edu https://accredoflow.com/invite/" in capsys.readouterr().out
+
+
 def test_cli_issues_links_and_reports_refusals(app, capsys, monkeypatch):
     import importlib.util, os
     spec = importlib.util.spec_from_file_location(
