@@ -11,8 +11,10 @@ logger = logging.getLogger(__name__)
 auth_bp = Blueprint("auth", __name__, template_folder="templates")
 @auth_bp.route("/", methods=["GET"])
 def root():
-    """accredoflow.com itself: the login page, which sends a signed-in user on to the wizard."""
-    return redirect(url_for("auth.login_page"))
+    """accredoflow.com itself: the public landing page, or the wizard for a signed-in user."""
+    if current_user.is_authenticated:
+        return redirect(url_for("wizard.wizard_page"))
+    return render_template("landing.html")
 @auth_bp.route("/login", methods=["GET"])
 def login_page():
     if current_user.is_authenticated:

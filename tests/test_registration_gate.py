@@ -1,5 +1,6 @@
-"""GET / redirects to the login page, and POST /api/auth/register needs ACCREDO_INVITE_CODE (fails closed)."""
+"""GET / is the public landing page, and POST /api/auth/register needs ACCREDO_INVITE_CODE (fails closed)."""
 import logging
+import re
 
 import pytest
 
@@ -30,12 +31,30 @@ def _user_count(app):
         return db.session.query(Users).count()
 
 
-def test_root_redirects_to_login(app):
+def test_root_is_the_landing_page_when_signed_out(app):
+    resp = app.test_client().get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert re.search(r'<a [^>]*href="/login"[^>]*>Sign In</a>', html)
+    for text in ("@accredo", "Grounded Citations", "Multi-Tenant Isolation", "Built for Consultants",
+                 "Accredo by Black Cloud Group &middot; Washington, D.C."):
+        assert text in html
+
+
+def test_landing_page_loads_nothing_else(app):
+    html = app.test_client().get("/").get_data(as_text=True)
+    assert not re.search(r"<script|<img|<link|<iframe|src=|@import|url\(|https?://", html, re.I)
+
+
+def test_root_sends_a_signed_in_user_to_the_wizard(app, monkeypatch):
+    monkeypatch.setenv("ACCREDO_INVITE_CODE", CODE)
+    assert _register(app, invite_code=CODE).status_code == 201
     c = app.test_client()
+    assert c.post("/api/auth/login", json={"email": EMAIL, "password": PW}).status_code == 200
     resp = c.get("/")
-    assert resp.status_code == 302
-    assert resp.headers["Location"] == "/login"
-    assert c.get("/", follow_redirects=True).status_code == 200
+    assert (resp.status_code, resp.headers["Location"]) == (302, "/wizard")
+    assert c.post("/api/auth/logout").status_code == 200
+    assert c.get("/").status_code == 200
 
 
 @pytest.mark.parametrize("value", [None, "", "   "])
