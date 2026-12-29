@@ -1,4 +1,6 @@
+import hmac
 import logging
+import os
 from flask import Blueprint, jsonify, make_response, request, render_template, redirect, url_for
 from flask_login import login_user, logout_user, login_required, current_user
 from sqlalchemy.exc import SQLAlchemyError
@@ -7,14 +9,37 @@ from app.models import Users
 from app.invites import InviteError, accept_invite, find_invite
 logger = logging.getLogger(__name__)
 auth_bp = Blueprint("auth", __name__, template_folder="templates")
+@auth_bp.route("/", methods=["GET"])
+def root():
+    """accredoflow.com itself: the login page, which sends a signed-in user on to the wizard."""
+    return redirect(url_for("auth.login_page"))
 @auth_bp.route("/login", methods=["GET"])
 def login_page():
     if current_user.is_authenticated:
         return redirect(url_for("wizard.wizard_page"))
     return render_template("login.html")
+def _registration_refusal(submitted):
+    """Error code if sign-up must be refused, else None. Fails closed when ACCREDO_INVITE_CODE is unset or blank."""
+    expected = os.environ.get("ACCREDO_INVITE_CODE", "").strip()
+    if not expected:
+        return "registration_disabled"
+    # Bytes: compare_digest raises TypeError on a str with non-ASCII characters.
+    if not isinstance(submitted, str) or not hmac.compare_digest(submitted.strip().encode("utf-8", "replace"),
+                                                                 expected.encode("utf-8", "replace")):
+        return "invalid_invite_code"
+    return None
+
+
 @auth_bp.route("/api/auth/register", methods=["POST"])
 def register():
-    data = request.get_json() or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        data = {}
+    # Checked before anything else, so a caller without the code cannot probe which emails exist.
+    refusal = _registration_refusal(data.get("invite_code"))
+    if refusal:
+        logger.warning(f"Registration refused: {refusal}")
+        return jsonify({"error": refusal}), 403
     email = data.get("email", "").strip().lower()
     password = data.get("password", "")
     if not email or not password:
