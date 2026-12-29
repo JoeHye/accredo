@@ -43,6 +43,7 @@ async function initializeApplication() {
         currentApplicationInfo = currentApp;
     }
     setToolbarEnabled(true);
+    showDeleteButton(Boolean(currentApp && currentApp.is_owner));
     renderDueDateDisplay();
 
     await loadCompleteness();
@@ -53,6 +54,7 @@ function renderNoApplicationState() {
     document.getElementById("app-id-display").textContent = "-";
     document.getElementById("subsections-sidebar").innerHTML = "<h3>Application Sections</h3><p style='padding: 10px; font-size: 13px; color: #64748b;'>No sections yet.</p>";
     setToolbarEnabled(false);
+    showDeleteButton(false);
     const strip = document.getElementById("kpi-strip");
     if (strip) strip.hidden = true;
     renderOnboardingCard();
@@ -1082,6 +1084,87 @@ function setToolbarEnabled(enabled) {
         const b = document.getElementById(id);
         if (b) b.disabled = !enabled;
     });
+}
+
+// ---------- Delete application (owner only): typed confirmation, then a clean start ----------
+
+function showDeleteButton(visible) {
+    const b = document.getElementById("btn-delete-application");
+    if (!b) return;
+    b.hidden = !visible;
+    b.disabled = !visible;
+}
+
+function isDeleteConfirmed(typed, appId) {
+    return String(typed == null ? "" : typed).trim() === String(appId);
+}
+
+function deleteDialogHtml(appInfo, counts) {
+    const info = appInfo || {};
+    const c = counts || {};
+    const n = (v) => escapeHtml(String(Number.isFinite(v) ? v : 0));
+    const id = escapeHtml(String(info.id));
+    const institution = info.institution_name ? ` for ${escapeHtml(info.institution_name)}` : "";
+    return `
+        <p>This permanently deletes <strong>Application #${id}</strong>${institution} (status: ${escapeHtml(info.status || "draft")}).</p>
+        <ul>
+            <li>${n(c.answered)} answered items (${n(c.responses)} responses saved)</li>
+            <li>${n(c.exhibits)} uploaded exhibits, including the stored files</li>
+            <li>${n(c.table_rows)} table rows</li>
+            <li>${n(c.members)} team members and ${n(c.assignments)} subsection assignments</li>
+        </ul>
+        <p>Your institution profile is kept. This cannot be undone.</p>
+        <label for="delete-app-confirm">Type <strong>${id}</strong> to confirm:</label>
+        <input type="text" id="delete-app-confirm" autocomplete="off" inputmode="numeric" oninput="onDeleteConfirmInput()">
+        <div style="margin-top: 12px; display: flex; gap: 8px;">
+            <button type="button" class="btn-danger" id="delete-app-submit" onclick="submitDeleteApplication()" disabled>Delete application</button>
+            <button type="button" class="btn-light" onclick="closeModal()">Cancel</button>
+        </div>
+        <div id="delete-app-status" class="save-indicator"></div>`;
+}
+
+function onDeleteConfirmInput() {
+    const input = document.getElementById("delete-app-confirm");
+    const btn = document.getElementById("delete-app-submit");
+    if (btn) btn.disabled = !isDeleteConfirmed(input ? input.value : "", applicationId);
+}
+
+async function openDeleteApplication() {
+    if (!applicationId) return;
+    openModal("Delete application", `<p class="save-indicator save-saving">Loading…</p>`);
+    try {
+        const res = await fetch(`/api/applications/${applicationId}/delete-preview`);
+        if (!res.ok) throw await readApiError(res, "Could not load the application");
+        const counts = await res.json();
+        document.getElementById("modal-body").innerHTML = deleteDialogHtml(currentApplicationInfo || { id: applicationId }, counts);
+    } catch (err) {
+        document.getElementById("modal-body").innerHTML = `<p class="save-error">${escapeHtml(err.message)}</p>`;
+    }
+}
+
+async function submitDeleteApplication() {
+    const input = document.getElementById("delete-app-confirm");
+    const typed = input ? input.value : "";
+    if (!isDeleteConfirmed(typed, applicationId)) return;
+    const btn = document.getElementById("delete-app-submit");
+    if (btn) btn.disabled = true;
+    setModalStatus("delete-app-status", "Deleting…");
+    try {
+        const res = await fetch(`/api/applications/${applicationId}`, {
+            method: "DELETE", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ confirm_application_id: applicationId }),
+        });
+        if (!res.ok) throw await readApiError(res, "The application could not be deleted");
+        closeModal();
+        applicationId = null;
+        currentApplicationInfo = null;
+        const main = document.getElementById("main-content");
+        if (main) main.innerHTML = "<p>Select a section from the sidebar to begin.</p>";
+        await initializeApplication();
+    } catch (err) {
+        setModalStatus("delete-app-status", err.message, "error");
+        if (btn) btn.disabled = false;
+    }
 }
 
 function openModal(title, html) {
