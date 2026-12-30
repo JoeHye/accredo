@@ -43,16 +43,18 @@ def test_column_is_jsonb_with_object_check(pg):
     e = sa.create_engine(pg)
     try:
         with e.begin() as c:
-            assert c.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one() == "0006_portfolio_grounding"
+            assert c.execute(sa.text("SELECT version_num FROM alembic_version")).scalar_one() == "0007_portfolio_rls"
             assert c.execute(sa.text(
                 "SELECT data_type FROM information_schema.columns "
                 "WHERE table_name = 'portfolios' AND column_name = 'grounding_profile'")).scalar_one() == "jsonb"
+            c.execute(sa.text("SELECT set_config('app.rls_system', 'on', true)"))   # portfolios has RLS since 0007
             uid = c.execute(sa.text("INSERT INTO users (email) VALUES ('pg@school.edu') RETURNING id")).scalar_one()
             c.execute(sa.text("INSERT INTO portfolios (owner_user_id, name, grounding_profile) "
                               "VALUES (:u, 'ok', '{\"programs\": []}'::jsonb)"), {"u": uid})
             c.execute(sa.text("INSERT INTO portfolios (owner_user_id, name) VALUES (:u, 'null ok')"), {"u": uid})
         with pytest.raises(sa.exc.IntegrityError, match="ck_portfolios_grounding_profile_object"):
             with e.begin() as c:
+                c.execute(sa.text("SELECT set_config('app.rls_system', 'on', true)"))
                 c.execute(sa.text("INSERT INTO portfolios (owner_user_id, name, grounding_profile) "
                                   "VALUES ((SELECT id FROM users LIMIT 1), 'bad', '[]'::jsonb)"))
     finally:
