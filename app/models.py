@@ -92,18 +92,39 @@ class Application(db.Model):
 
     responses = db.relationship("Response", backref="application", cascade="all, delete-orphan", lazy=True)
     status_history = db.relationship("StatusHistory", backref="application", cascade="all, delete-orphan", lazy=True)
-    members = db.relationship("ApplicationMember", backref="application", cascade="all, delete-orphan", lazy=True)
+    members = db.relationship("ApplicationMember", backref="application", cascade="all, delete-orphan", lazy=True,
+                              primaryjoin="Application.id == ApplicationMember.application_id",
+                              foreign_keys="ApplicationMember.application_id")
     subsection_assignments = db.relationship("SubsectionAssignment", backref="application", cascade="all, delete-orphan", lazy=True)
+
+    __table_args__ = (
+        # Target of application_members' composite foreign key (migration 0007).
+        db.UniqueConstraint("id", "portfolio_id", name="uq_applications_id_portfolio"),
+    )
+
+
+def _member_portfolio_id(context):
+    """The application's own portfolio_id, for an ApplicationMember created without one."""
+    application_id = context.get_current_parameters()["application_id"]
+    return context.connection.execute(
+        db.select(Application.portfolio_id).where(Application.id == application_id)).scalar()
+
 
 class ApplicationMember(db.Model):
     __tablename__ = "application_members"
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     application_id = db.Column(db.Integer, db.ForeignKey("applications.id"), nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    # The application's school, kept equal to it by the composite foreign key. The row-level security
+    # policy on portfolios reads it (migration 0007).
+    portfolio_id = db.Column(db.Integer, nullable=False, default=_member_portfolio_id)
     role = db.Column(db.String(50), nullable=False, default="editor")
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     __table_args__ = (
         db.UniqueConstraint("application_id", "user_id", name="uq_application_member"),
+        db.ForeignKeyConstraint(["application_id", "portfolio_id"], ["applications.id", "applications.portfolio_id"],
+                                name="fk_application_members_application_portfolio", onupdate="CASCADE"),
+        db.Index("ix_application_members_user_portfolio", "user_id", "portfolio_id"),
     )
 
 class SubsectionAssignment(db.Model):

@@ -11,6 +11,10 @@ Revisions
   0001_baseline            the schema create_all() built before migrations existed.
   0002_jsonb_checks_rls    PostgreSQL only: JSONB shape CHECKs, tenant RLS (ENABLE + FORCE).
   0003_compliance_events   Pub/Sub statutory-event inbox (unique message_id).
+  0004_invite_tokens       single-use invite links.
+  0005_cfr_scanner         34 CFR index, rescinded-guidance registry, citation_scan_logs (with RLS).
+  0006_portfolio_grounding portfolios.grounding_profile (the institution profile).
+  0007_portfolio_rls       PostgreSQL: RLS on portfolios. application_members.portfolio_id.
 
 Existing databases (built by db.create_all() at startup)
   0001 adopts them: if every baseline table already exists it creates nothing and Alembic
@@ -23,15 +27,19 @@ it refuses to start unless the database is at the Alembic head, so a rollout mus
 SQLite (local runs, tests): create_app() still runs create_all(), and the Postgres-only DDL in
 0002 is skipped.
 
-Row-level security (0002)
+Row-level security (0002, 0005, 0007)
   Tenant key: there is no tenant/organization column. Ownership is portfolios.owner_user_id,
   plus application_members for invited users, so app.current_tenant_id is the signed-in user's
   users.id. The app sets it per transaction (app/tenancy.py). With FORCE and no setting, the
   protected tables return no rows.
   Protected: applications, subsection_assignments, responses, table_row_data,
-  evidence_documents, status_histories.
-  Not protected: users, portfolios, application_members (the access-control data the policies
-  read; protecting them would make the policies recursive), standard_packs and criteria
-  (shared reference data), compliance_events (system feed).
+  evidence_documents, status_histories, citation_scan_logs, portfolios.
+  portfolios (one row per school): the owner reads and writes; a user invited to one of its
+  applications only reads. That policy uses application_members.portfolio_id, not applications,
+  so the two policies do not depend on each other.
+  Not protected: users, application_members (access-control data the policies and sign-in read),
+  invite_tokens, standard_packs and criteria (shared reference data), compliance_events (system feed).
+  A migration that reads or changes a protected table must first run
+  SELECT set_config('app.rls_system', 'on', true); otherwise it silently sees no rows.
   Batch jobs that must read every tenant (scripts/send_digest.py) enter app.tenancy.system_context(),
   which sets app.rls_system = 'on' for their transaction.
