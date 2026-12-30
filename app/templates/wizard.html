@@ -80,6 +80,10 @@
 
     <div id="content-area">
         <div id="top-header">
+            <div id="school-switcher">
+                <select id="application-select" aria-label="School and application" onchange="switchApplication(this.value)" hidden disabled></select>
+                <button type="button" id="btn-add-school" class="link-btn" onclick="openAddSchool()" hidden>+ Add a school</button>
+            </div>
             <div>
                 <span style="font-size: 12px; color: #64748b;">Application ID: <strong id="app-id-display">-</strong></span>
             </div>

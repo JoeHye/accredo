@@ -30,11 +30,15 @@ async function initializeApplication() {
     allUserApplications = apps || [];
 
     if (!apps || apps.length === 0) {
+        renderApplicationSwitcher();
         renderNoApplicationState();
         return;
     }
 
-    applicationId = apps[0].id;
+    // ?app=<id> picks the application; anything not in the user's own list falls back to the newest.
+    const requested = requestedApplicationId();
+    applicationId = (apps.find(a => a.id === requested) || apps[0]).id;
+    renderApplicationSwitcher();
     document.getElementById("app-id-display").textContent = applicationId;
 
     const currentApp = apps.find(a => a.id === applicationId);
@@ -48,6 +52,78 @@ async function initializeApplication() {
 
     await loadCompleteness();
     await loadSubsections();
+}
+
+// ---------- School / application switcher ----------
+
+function requestedApplicationId() {
+    const search = typeof window !== "undefined" && window.location ? window.location.search || "" : "";
+    const m = /[?&]app=(\d+)(?:&|$)/.exec(search);
+    return m ? Number(m[1]) : null;
+}
+
+function applicationLabel(app) {
+    return `${app.institution_name || "Unnamed school"} · Application #${app.id}${app.is_owner ? "" : " (shared with you)"}`;
+}
+
+function renderApplicationSwitcher() {
+    const select = document.getElementById("application-select");
+    if (!select) return;
+    select.innerHTML = allUserApplications.map(a =>
+        `<option value="${Number(a.id)}" ${a.id === applicationId ? "selected" : ""}>${escapeHtml(applicationLabel(a))}</option>`).join("");
+    select.hidden = allUserApplications.length === 0;
+    select.disabled = allUserApplications.length < 2;
+    const add = document.getElementById("btn-add-school");
+    if (add) add.hidden = allUserApplications.length === 0;   // the start card already asks for the school
+}
+
+// Waits for every save in progress. False if an edit still on screen could not be saved.
+async function flushPendingSaves() {
+    const unsavedTables = () => Object.keys(tableSaveState).filter(id =>
+        (tableSaveState[id].dirty || tableSaveState[id].inFlight) && collectTableRows(id) !== null);
+    for (let attempt = 0; attempt < 3 && unsavedTables().length; attempt++) {
+        await Promise.all(unsavedTables().map(id => saveTableRows(applicationId, id)));
+    }
+    await Promise.all(Object.values(narrativeSaves).map(n => n.promise));
+    const unsavedNarratives = Object.keys(narrativeSaves).filter(id =>
+        narrativeSaves[id].failed && document.getElementById(`response-${id}`));
+    return unsavedTables().length === 0 && unsavedNarratives.length === 0;
+}
+
+// A page load, not an in-place swap: a draft or save still running for one school must never land in
+// another school's report (applications on the same standard share criterion ids).
+function openApplication(id) {
+    window.location.assign(`/wizard?app=${Number(id)}`);
+}
+
+async function switchApplication(id) {
+    const target = Number(id);
+    if (target === applicationId || !allUserApplications.some(a => a.id === target)) return;
+    const select = document.getElementById("application-select");
+    if (select) select.disabled = true;
+    if (await flushPendingSaves()) {
+        openApplication(target);
+        return;
+    }
+    renderApplicationSwitcher();
+    alert("Some answers on this page could not be saved, so the application was not switched. Save them and try again.");
+}
+
+async function openAddSchool() {
+    if (!(await flushPendingSaves())) {
+        alert("Some answers on this page could not be saved. Save them before adding a school.");
+        return;
+    }
+    await renderOnboardingCard(true);
+}
+
+function cancelAddSchool() {
+    onboardingState.adding = false;
+    if (currentSectionCode && currentSubsectionCode) {
+        selectSubsection(currentSectionCode, currentSubsectionCode);
+    } else {
+        document.getElementById("main-content").innerHTML = "<p>Select a section from the sidebar to begin.</p>";
+    }
 }
 
 function renderNoApplicationState() {
@@ -251,7 +327,9 @@ function renderSubsectionContent(data) {
     outer.appendChild(grid);
     renderVault(data);
 
-    const otherApps = allUserApplications.filter(a => a.id !== applicationId);
+    // Only the same school's applications: another school's answers must not be copied into this report.
+    const schoolId = currentApplicationInfo ? currentApplicationInfo.portfolio_id : null;
+    const otherApps = allUserApplications.filter(a => a.id !== applicationId && a.portfolio_id === schoolId);
     if (isCurrentAppEmpty && otherApps.length > 0) {
         const cloneBanner = document.createElement("div");
         cloneBanner.id = "clone-from-banner";
@@ -352,7 +430,7 @@ async function executeCloneFrom() {
 
         const result = await response.json();
         if (!response.ok) {
-            throw new Error(result.error || result.message || "Cloning failed");
+            throw new Error(result.message || result.error || "Cloning failed");
         }
 
         if (result.cloned_criteria) {
@@ -1004,10 +1082,21 @@ function escapeHtml(str) {
         .replace(/'/g, "&#039;");
 }
 
-async function saveResponse(criterionId) {
+const narrativeSaves = {};   // criterion id -> {promise, failed} of its latest save
+
+function saveResponse(criterionId) {
+    const entry = { failed: false };
+    entry.promise = sendResponse(criterionId).then(ok => { entry.failed = ok === false; });
+    narrativeSaves[criterionId] = entry;
+    return entry.promise;
+}
+
+// Resolves to false when the save failed (the error is shown next to the answer).
+async function sendResponse(criterionId) {
     if (!applicationId) return;
     const textarea = document.getElementById(`response-${criterionId}`);
     const statusDiv = document.getElementById(`status-${criterionId}`);
+    if (!textarea || !statusDiv) return;
     const narrativeText = textarea.value;
     statusDiv.className = "save-indicator save-saving";
     statusDiv.textContent = "Saving...";
@@ -1026,6 +1115,7 @@ async function saveResponse(criterionId) {
     } catch (err) {
         statusDiv.className = "save-indicator save-error";
         statusDiv.textContent = `Save failed — retry (${err.message})`;
+        return false;
     }
 }
 
@@ -1382,6 +1472,10 @@ async function saveInstitutionProfile() {
         }
         setModalStatus("gp-status", `Saved ✓ ${new Date().toLocaleTimeString()}`, "ok");
         groundingCache = null;
+        // Every application of this school shows the new name.
+        const schoolId = currentApplicationInfo && currentApplicationInfo.portfolio_id;
+        allUserApplications.filter(a => a.portfolio_id === schoolId).forEach(a => { a.institution_name = (body.profile || {}).institution_name || null; });
+        renderApplicationSwitcher();
         if (currentSubsectionData) renderVault(currentSubsectionData);
     } catch (err) {
         setModalStatus("gp-status", err.message, "error");
@@ -1917,22 +2011,45 @@ function previewExhibit(criterionId, evidenceId) {
 
 // ---------- 2-step institutional onboarding ----------
 
-let onboardingState = { step: 1, packs: [], packId: null, dueDate: "" };
+// schoolId: "new", or the id of a school the user owns. adding: opened from "Add a school".
+let onboardingState = { step: 1, packs: [], packId: null, dueDate: "", schools: [], schoolId: "new", adding: false };
 
-async function renderOnboardingCard() {
+async function renderOnboardingCard(adding) {
+    onboardingState.adding = Boolean(adding);
     const panel = document.getElementById("main-content");
     panel.innerHTML = `<div class="onboard-card"><p class="muted">Loading accreditation standards…</p></div>`;
     try {
         const res = await fetch("/api/standard-packs");
         if (!res.ok) throw await readApiError(res, "Could not load the accreditation standards");
         onboardingState.packs = await res.json();
+        const schoolsRes = await fetch("/api/schools");
+        if (!schoolsRes.ok) throw await readApiError(schoolsRes, "Could not load your schools");
+        onboardingState.schools = await schoolsRes.json();
     } catch (err) {
         panel.innerHTML = `<div class="onboard-card"><p class="save-error">${escapeHtml(err.message)}</p></div>`;
         return;
     }
     if (!onboardingState.packId && onboardingState.packs.length) onboardingState.packId = onboardingState.packs[0].id;
+    onboardingState.schoolId = !adding && onboardingState.schools.length ? onboardingState.schools[0].id : "new";
+    if (adding) onboardingState.dueDate = "";
     onboardingState.step = 1;
     drawOnboarding();
+}
+
+function chosenSchool(state) {
+    return (state.schools || []).find(x => x.id === state.schoolId) || null;
+}
+
+function schoolOptionsHtml(state) {
+    if (!(state.schools || []).length) return "";
+    const option = (value, title, note) => `<label class="pack-option ${state.schoolId === value ? "selected" : ""}">
+        <input type="radio" name="onboard-school" value="${value}" ${state.schoolId === value ? "checked" : ""} onchange="onboardingState.schoolId = ${value === "new" ? "'new'" : value}; drawOnboarding()">
+        <span><b>${escapeHtml(title)}</b><br><span class="muted">${escapeHtml(note)}</span></span></label>`;
+    const count = (n) => n === 0 ? "No applications yet" : n === 1 ? "1 application" : `${n} applications`;
+    return `<p style="margin-top: 0;">Which school is this for?</p>
+        <div class="pack-options" id="school-options">${state.schools.map(x =>
+            option(Number(x.id), x.institution_name || "Unnamed school", count(Number(x.application_count) || 0))).join("")}
+            ${option("new", "Add a new school", "It gets its own profile")}</div>`;
 }
 
 function packLabel(p) {
@@ -1944,7 +2061,7 @@ function onboardingStep1Html(state) {
     if (!state.packs.length) {
         return `<p class="save-error">No accreditation standard is loaded yet. An administrator must load a standard pack first.</p>`;
     }
-    return `<p style="margin-top: 0;">Which self-evaluation are you preparing?</p>
+    return `${schoolOptionsHtml(state)}<p style="margin-top: 0;">Which self-evaluation are you preparing?</p>
         <div class="pack-options">${state.packs.map(p => {
             const l = packLabel(p);
             return `<label class="pack-option ${state.packId === p.id ? "selected" : ""}">
@@ -1955,7 +2072,17 @@ function onboardingStep1Html(state) {
             <input type="date" id="onboard-due" value="${escapeHtml(state.dueDate)}" onchange="onboardingState.dueDate = this.value"></div>`;
 }
 
-function onboardingStep2Html() {
+const OFFERINGS_HTML = `<div class="modal-section">
+            <label style="display: block; margin-bottom: 4px;"><input type="checkbox" id="ob-dist-ed"> We offer distance education</label>
+            <label style="display: block; margin-bottom: 4px;"><input type="checkbox" id="ob-esl"> We offer ESL programs</label>
+            <label style="display: block;"><input type="checkbox" id="ob-grad"> We offer graduate degrees</label>
+            <p class="muted" style="margin: 6px 0 0;">Unchecked offerings mark their SER subsections Not Applicable (you can change that later).</p></div>`;
+
+function onboardingStep2Html(state = onboardingState) {
+    const school = chosenSchool(state);
+    if (school && school.has_profile) {
+        return `<p style="margin-top: 0;">This report uses the saved profile for <b>${escapeHtml(school.institution_name || "this school")}</b>. You can edit it later under <b>Institution Profile</b>.</p>${OFFERINGS_HTML}`;
+    }
     return `<p style="margin-top: 0;">Tell Accredo about your school. These facts ground every AI draft; you can edit them later under <b>Institution Profile</b>.</p>
         <div class="modal-grid">
             <div class="modal-field"><label for="ob-name">Institution name</label><input id="ob-name" maxlength="255"></div>
@@ -1971,29 +2098,28 @@ function onboardingStep2Html() {
             <table class="row-table" id="gp-programs"><thead><tr><th>Program name</th><th>Credential</th><th>Clock hrs</th><th>Credit hrs</th><th>Delivery</th><th></th></tr></thead><tbody>
             ${programRowHtml({}, "")}</tbody></table>
             <button type="button" class="btn-light" style="margin-top: 6px;" onclick="addProfileRow('gp-programs', programRowHtml({}, ''))">+ Add program</button></div>
-        <div class="modal-section">
-            <label style="display: block; margin-bottom: 4px;"><input type="checkbox" id="ob-dist-ed"> We offer distance education</label>
-            <label style="display: block; margin-bottom: 4px;"><input type="checkbox" id="ob-esl"> We offer ESL programs</label>
-            <label style="display: block;"><input type="checkbox" id="ob-grad"> We offer graduate degrees</label>
-            <p class="muted" style="margin: 6px 0 0;">Unchecked offerings mark their SER subsections Not Applicable (you can change that later).</p></div>`;
+        ${OFFERINGS_HTML}`;
 }
 
 function drawOnboarding() {
     const panel = document.getElementById("main-content");
     const s = onboardingState;
+    const saved = Boolean(chosenSchool(s) && chosenSchool(s).has_profile);
+    // A user with several schools has to be able to tell them apart, so an added school needs a name.
+    const canSkip = !saved && !(s.schools.length && s.schoolId === "new");
     panel.innerHTML = `<div class="onboard-card" id="onboarding-card">
-        <h2>Start your Self-Evaluation Report</h2>
+        <h2>${s.adding ? "Add a school or application" : "Start your Self-Evaluation Report"}</h2>
         <p class="muted" style="margin: 0;">Two quick steps, about two minutes.</p>
         <div class="onboard-steps">
             <div class="onboard-step ${s.step === 1 ? "active" : ""}">Step 1 · Standard &amp; due date</div>
             <div class="onboard-step ${s.step === 2 ? "active" : ""}">Step 2 · Institutional profile</div>
         </div>
-        <div id="onboard-body">${s.step === 1 ? onboardingStep1Html(s) : onboardingStep2Html()}</div>
+        <div id="onboard-body">${s.step === 1 ? onboardingStep1Html(s) : onboardingStep2Html(s)}</div>
         <div class="onboard-actions">
-            ${s.step === 1 ? `<span></span><button type="button" class="btn-primary" id="onboard-next" onclick="onboardingNext()" ${s.packs.length ? "" : "disabled"}>Continue</button>`
+            ${s.step === 1 ? `${s.adding ? `<button type="button" class="btn-light" onclick="cancelAddSchool()">Cancel</button>` : "<span></span>"}<button type="button" class="btn-primary" id="onboard-next" onclick="onboardingNext()" ${s.packs.length ? "" : "disabled"}>Continue</button>`
                            : `<button type="button" class="btn-light" onclick="onboardingState.step = 1; drawOnboarding()">Back</button>
                               <span style="display: flex; gap: 8px; align-items: center;">
-                                <button type="button" class="link-btn" onclick="finishOnboarding(false)">Skip profile for now</button>
+                                ${canSkip ? `<button type="button" class="link-btn" onclick="finishOnboarding(false)">Skip profile for now</button>` : ""}
                                 <button type="button" class="btn-primary" id="onboard-finish" onclick="finishOnboarding(true)">Create my SER workspace</button></span>`}
         </div>
         <div id="create-app-status" class="save-indicator"></div></div>`;
@@ -2029,27 +2155,38 @@ async function finishOnboarding(withProfile) {
     if (!pack) return;
     const status = (msg, kind) => setModalStatus("create-app-status", msg, kind);
     const btn = document.getElementById("onboard-finish");
-    if (btn) btn.disabled = true;
+    const school = chosenSchool(s);
     let profile = null, onboarding = null;
     if (withProfile) {
-        profile = collectOnboardingProfile(pack);
+        if (!(school && school.has_profile)) {
+            profile = collectOnboardingProfile(pack);
+            if (s.schools.length && !school && !profile.institution_name) {
+                status("Enter the institution name so you can tell your schools apart.", "error");
+                return;
+            }
+        }
         onboarding = {
-            institution_name: profile.institution_name, founding_year: profile.founding_year,
-            mission_statement: profile.mission_statement,
+            ...(profile ? { institution_name: profile.institution_name, founding_year: profile.founding_year,
+                            mission_statement: profile.mission_statement } : {}),
             offers_distance_education: document.getElementById("ob-dist-ed").checked,
             offers_esl: document.getElementById("ob-esl").checked,
             offers_graduate_degrees: document.getElementById("ob-grad").checked,
         };
     }
+    if (btn) btn.disabled = true;
+    const request = { standard_pack_id: pack.id, ...(school ? { portfolio_id: school.id } : { new_school: true }),
+                      ...(onboarding ? { onboarding: onboarding } : {}) };
     status("Creating your SER workspace…");
+    let createdId = null;
     const problems = [];
     try {
         const res = await fetch("/api/applications", {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(onboarding ? { standard_pack_id: pack.id, onboarding: onboarding } : { standard_pack_id: pack.id }),
+            body: JSON.stringify(request),
         });
         const created = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(created.details || created.error || `HTTP ${res.status}`);
+        createdId = created.id;
         if (s.dueDate) {
             const r = await fetch(`/api/applications/${created.id}/due-date`, {
                 method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ due_date: s.dueDate }) });
@@ -2071,6 +2208,10 @@ async function finishOnboarding(withProfile) {
     groundingCache = null;
     if (problems.length) {
         alert(`Your SER workspace was created, but ${problems.join(" and ")}. You can fix this from the toolbar.`);
+    }
+    if (applicationId) {            // added next to an open application
+        openApplication(createdId);
+        return;
     }
     document.getElementById("main-content").innerHTML = "<p>Select a section from the sidebar to begin.</p>";
     await initializeApplication();

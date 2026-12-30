@@ -101,6 +101,12 @@ body { background: var(--acc-surface); color: var(--acc-text); }
 .finding { background: var(--acc-crimson-bg); border-color: var(--acc-crimson-border); }
 .finding-ok { background: var(--acc-surface); border: 1px solid var(--acc-border); }
 
+/* school / application switcher */
+#top-header { flex-wrap: wrap; row-gap: 10px; }
+#school-switcher { flex: 1 0 100%; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#application-select { max-width: 100%; padding: 5px 8px; border: 1px solid var(--acc-border); border-radius: 6px; background: var(--acc-card); color: var(--acc-primary); font-size: 13px; font-weight: 600; }
+#application-select:disabled { opacity: 1; background: var(--acc-surface); }
+
 /* onboarding card */
 .onboard-card { max-width: 640px; margin: 30px auto; background: var(--acc-card); border: 1px solid var(--acc-border); border-radius: 10px; padding: 24px 28px; text-align: left; }
 .onboard-card h2 { margin: 0 0 4px; color: var(--acc-primary); font-size: 20px; }
