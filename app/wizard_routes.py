@@ -461,10 +461,74 @@ def _mark_subsection_not_applicable(application_id, section_code, subsection_cod
             db.session.add(new_resp)
 
 
+# A portfolio is one school. A user can own several; every application of a school shares its profile.
+SCHOOL_PROFILE_FIELDS = ("institution_name", "founding_year", "mission_statement")
+
+
+def _has_saved_profile(portfolio):
+    """True once a school has any profile data; from then on only the Institution Profile screen edits it."""
+    return bool(portfolio.institution_name or portfolio.founding_year is not None
+                or portfolio.mission_statement or portfolio.grounding_profile)
+
+
+def _school_json(portfolio, application_count):
+    return {"id": portfolio.id, "institution_name": portfolio.institution_name, "name": portfolio.name,
+            "has_profile": _has_saved_profile(portfolio), "application_count": application_count}
+
+
+def _owned_schools():
+    """[(portfolio, number of applications)] for the signed-in user, oldest first."""
+    portfolios = Portfolio.query.filter_by(owner_user_id=current_user.id).order_by(Portfolio.id).all()
+    return [(p, Application.query.filter_by(portfolio_id=p.id).count()) for p in portfolios]
+
+
+def _choose_school(data):
+    """(portfolio or None for a new school, None), else (None, (json, status)).
+
+    {"portfolio_id": <id>} uses a school the user owns; {"new_school": true} adds one. With neither, the
+    only automatic choices are the user's first school and a single school that is still blank. Anything
+    else is refused with the list: guessing would file one school's report under another's profile.
+    """
+    portfolio_id, new_school = data.get("portfolio_id"), data.get("new_school", False)
+    if not isinstance(new_school, bool) or (portfolio_id is not None and (
+            new_school or isinstance(portfolio_id, bool) or not isinstance(portfolio_id, int))):
+        return None, (jsonify({"error": "invalid_school_choice",
+                               "details": "Send either portfolio_id (a number) or new_school: true."}), 400)
+    if new_school:
+        return None, None
+    if portfolio_id is not None:
+        # The same answer whether the school does not exist or belongs to someone else.
+        portfolio = Portfolio.query.filter_by(id=portfolio_id, owner_user_id=current_user.id).first()
+        if not portfolio:
+            return None, (jsonify({"error": "school_not_found", "details": "You do not have a school with that id."}), 404)
+        return portfolio, None
+    schools = _owned_schools()
+    if not schools:
+        return None, None
+    if len(schools) == 1 and schools[0][1] == 0 and not _has_saved_profile(schools[0][0]):
+        return schools[0][0], None
+    return None, (jsonify({"error": "school_choice_required",
+                           "details": "Choose one of your schools, or add a new one.",
+                           "available_schools": [_school_json(p, n) for p, n in schools]}), 409)
+
+
+@wizard_bp.route("/api/schools", methods=["GET"])
+@login_required
+def list_schools():
+    """The schools the signed-in user owns, including any without an application."""
+    try:
+        return jsonify([_school_json(p, n) for p, n in _owned_schools()]), 200
+    except SQLAlchemyError as e:
+        logger.error(f"Database error listing schools for user {current_user.id}: {e}", exc_info=True)
+        return jsonify({"error": "Database error listing schools"}), 500
+
+
 @wizard_bp.route("/api/applications", methods=["POST"])
 @login_required
 def create_application():
     data = request.get_json(silent=True) or {}
+    if not isinstance(data, dict) or not isinstance(data.get("onboarding") or {}, dict):
+        return jsonify({"error": "invalid_json", "details": "Send the application as a JSON object."}), 400
     requested_pack_id = data.get("standard_pack_id")
     portfolio_name = data.get("name")
     onboarding_data = data.get("onboarding")
@@ -495,23 +559,25 @@ def create_application():
                 }), 400
             pack = all_packs[0]
 
-        portfolio = Portfolio.query.filter_by(owner_user_id=current_user.id).first()
+        portfolio, refusal = _choose_school(data)
+        if refusal:
+            return refusal
+        profile_fields = {k: v for k in SCHOOL_PROFILE_FIELDS
+                          if (v := (onboarding_data or {}).get(k)) not in (None, "")}
+        if portfolio and profile_fields and _has_saved_profile(portfolio):
+            return jsonify({"error": "school_profile_exists",
+                            "details": "This school already has a profile. Edit it under Institution Profile."}), 409
         if not portfolio:
             portfolio = Portfolio(
                 owner_user_id=current_user.id,
-                name=portfolio_name or f"{current_user.email}'s Portfolio"
+                name=portfolio_name or profile_fields.get("institution_name") or f"{current_user.email}'s Portfolio"
             )
             db.session.add(portfolio)
             db.session.flush()
             logger.info(f"Created new Portfolio {portfolio.id} for user {current_user.id}")
 
-        if onboarding_data:
-            if onboarding_data.get("institution_name"):
-                portfolio.institution_name = onboarding_data.get("institution_name")
-            if onboarding_data.get("founding_year") is not None:
-                portfolio.founding_year = onboarding_data.get("founding_year")
-            if onboarding_data.get("mission_statement"):
-                portfolio.mission_statement = onboarding_data.get("mission_statement")
+        for field, value in profile_fields.items():
+            setattr(portfolio, field, value)
 
         new_application = Application(
             portfolio_id=portfolio.id,
@@ -1119,6 +1185,12 @@ def clone_from_application(target_application_id, source_application_id):
         source_app, err_resp, err_code = verify_application_ownership(source_application_id)
         if err_resp:
             return err_resp, err_code
+
+        if source_app.portfolio_id != target_app.portfolio_id:
+            return jsonify({
+                "error": "different_school",
+                "message": "Answers can only be cloned between applications of the same school."
+            }), 409
 
         target_responses = Response.query.filter_by(application_id=target_application_id).all()
         if any(r.narrative_text and r.narrative_text.strip() for r in target_responses):
